@@ -65,6 +65,27 @@ async function fetchJson(url) {
   return res.json();
 }
 
+// Hidden/flagged/deleted posts are listed in the topic stream but /posts/{id}.json
+// returns 404 for them. Return null so callers can skip past the post instead of
+// retrying it forever.
+async function fetchPost(pid) {
+  const url = `${FORUM_BASE}/posts/${pid}.json`;
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
+  return res.json();
+}
+
+function isUnavailablePost(post) {
+  return (
+    post.post_type !== 1 ||
+    post.deleted_at ||
+    post.hidden ||
+    post.cooked_hidden ||
+    post.user_deleted
+  );
+}
+
 async function main() {
   let state = { topics: {} };
   try {
@@ -119,13 +140,17 @@ async function main() {
           if (posted >= MAX_TOTAL) break;
           let p;
           try {
-            p = await fetchJson(`${FORUM_BASE}/posts/${pid}.json`);
+            p = await fetchPost(pid);
           } catch (err) {
             log({ message: 'post fetch failed', topicId: t.id, postId: pid, error: String(err) });
             process.exitCode = 1;
             break;
           }
-          if (p.post_type !== 1 || p.deleted_at || new Date(p.created_at).getTime() < cutoff) continue;
+          if (!p) {
+            log({ message: 'post unavailable, skipping', topicId: t.id, postId: pid });
+            continue;
+          }
+          if (isUnavailablePost(p) || new Date(p.created_at).getTime() < cutoff) continue;
           if (!(await forward(p, detail.title, t.id))) {
             failed += 1;
             break;
@@ -145,13 +170,18 @@ async function main() {
         if (posted >= MAX_TOTAL) break;
         let p;
         try {
-          p = await fetchJson(`${FORUM_BASE}/posts/${pid}.json`);
+          p = await fetchPost(pid);
         } catch (err) {
           log({ message: 'post fetch failed', topicId: t.id, postId: pid, error: String(err) });
           process.exitCode = 1;
           break;
         }
-        if (p.post_type !== 1 || p.deleted_at) {
+        if (!p) {
+          log({ message: 'post unavailable, skipping', topicId: t.id, postId: pid });
+          state.topics[t.id] = { lastId: pid, title: detail.title };
+          continue;
+        }
+        if (isUnavailablePost(p)) {
           state.topics[t.id] = { lastId: pid, title: detail.title };
           continue;
         }
