@@ -4,8 +4,8 @@
 
 	const links = [
 		{ href: '/', label: 'TEP Hub' },
-		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
 		{ href: 'https://theeastpacific.com', label: 'News', external: true },
+		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
 		{ href: 'https://chat.tep.one', label: 'ChatTEP', external: true }
 	];
 

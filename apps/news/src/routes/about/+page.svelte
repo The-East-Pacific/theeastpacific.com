@@ -3,10 +3,10 @@
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const links = [
-		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'News' },
-		{ href: '/about', label: 'About' },
-		{ href: 'https://tep.one', label: 'TEP Hub', external: true }
+		{ href: 'https://tep.one', label: 'TEP Hub', external: true },
+		{ href: '/', label: 'News' },
+		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
+		{ href: 'https://chat.tep.one', label: 'ChatTEP', external: true }
 	];
 </script>
 
@@ -15,7 +15,7 @@
 	<meta name="description" content="About The East Pacific community." />
 </svelte:head>
 
-<SiteHeader label="TheEastPacific.com" {links} active="/about" />
+<SiteHeader label="TheEastPacific.com" {links} active="" />
 
 <main>
 	<section class="head">

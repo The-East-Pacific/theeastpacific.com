@@ -8,10 +8,10 @@
 	const post = $derived(data.post);
 
 	const links = [
-		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'News' },
-		{ href: '/about', label: 'About' },
-		{ href: 'https://tep.one', label: 'TEP Hub', external: true }
+		{ href: 'https://tep.one', label: 'TEP Hub', external: true },
+		{ href: '/', label: 'News' },
+		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
+		{ href: 'https://chat.tep.one', label: 'ChatTEP', external: true }
 	];
 </script>
 
@@ -20,7 +20,7 @@
 	<meta name="description" content={post.excerpt} />
 </svelte:head>
 
-<SiteHeader label="TheEastPacific.com" {links} active="/blog" />
+<SiteHeader label="TheEastPacific.com" {links} active="/" />
 
 <main>
 	<article class="article">

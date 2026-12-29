@@ -16,11 +16,10 @@
 	} = $props();
 
 	const links = [
-		{ href: '/', label: 'Home' },
-		{ href: '/worlds/tep/overview', label: 'Worlds' },
-		{ href: '/community/forum', label: 'Community' },
+		{ href: '/', label: 'TEP Hub' },
 		{ href: 'https://theeastpacific.com', label: 'News', external: true },
-		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true }
+		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
+		{ href: 'https://chat.tep.one', label: 'ChatTEP', external: true }
 	];
 </script>
 

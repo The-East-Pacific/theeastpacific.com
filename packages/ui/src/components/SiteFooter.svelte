@@ -32,6 +32,7 @@
 					<a href="https://tep.network">Tep Network</a>
 					<span class="footnote">Nonprofit managing TEP infrastructure</span>
 					<a href="https://tep.one/brand">Brand guide</a>
+					<a href="https://theeastpacific.com/about">About TheEastPacific.com</a>
 				</div>
 			</div>
 		</div>
