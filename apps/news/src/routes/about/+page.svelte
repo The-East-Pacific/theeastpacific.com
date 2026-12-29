@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-	<title>About - TheEastPacific.com</title>
+	<title>Getting Started - TheEastPacific.com</title>
 	<meta name="description" content="How the TEP news site works and where the content comes from." />
 </svelte:head>
 
@@ -22,7 +22,7 @@
 	<section class="head">
 		<div class="container">
 			<span class="pill">About</span>
-			<h1 class="title">News from<br /><span>the source.</span></h1>
+			<h1 class="title">Getting<br /><span>started.</span></h1>
 			<p class="desc">
 				This site collects news from The East Pacific forum into a readable
 				archive. The forum thread remains the canonical version and the place to reply.

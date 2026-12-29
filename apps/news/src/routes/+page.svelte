@@ -80,7 +80,7 @@
 		<div class="container about-strip">
 			<div>
 				<span class="eyebrow">About</span>
-				<h2 class="h2">News from the source.</h2>
+				<h2 class="h2">Getting started.</h2>
 				<p class="lede">
 					Posts on this site are generated from forum posts, so the article and the
 					discussion stay in sync. Read here, then reply on the forum.
