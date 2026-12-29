@@ -201,7 +201,7 @@
 
 				<div class="donate-panel">
 					<span class="panel-label">Donate to Tep Network</span>
-					{@html '<div id="bnte_i_ou4boUQv" href="#bnte_i_ou4boUQv"></div>'}
+					<div id="bu-checkout"></div>
 					<noscript>
 						<a class="button button-primary" href="https://www.betterunite.com/tep/Donate">
 							Donate via BetterUnite
@@ -743,6 +743,10 @@
 		font-weight: 600;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
+	}
+
+	.donate-panel #bu-checkout {
+		min-height: 460px;
 	}
 
 	.donate-fallback {
