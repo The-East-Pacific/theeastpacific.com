@@ -1,0 +1,12 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "tep-network",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+		"directory": "./build"
+	},
+	"routes": [
+		{ "pattern": "tep.network/*", "zone_name": "tep.network" },
+		{ "pattern": "www.tep.network/*", "zone_name": "tep.network" }
+	]
+}

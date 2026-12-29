@@ -29,7 +29,7 @@
 		<a class="brand" href="/" onclick={() => (open = false)}>
 			<img class="logo" src="/logo.png" alt="TEP" />
 			<span class="brand-text">
-				<strong>{#if name.startsWith('TEP')}<span class="brand-tep">TEP</span>{name.slice(3)}{:else}{name}{/if}</strong>
+				<strong>{#if name.slice(0, 3).toLowerCase() === 'tep'}<span class="brand-tep">{name.slice(0, 3)}</span>{name.slice(3)}{:else}{name}{/if}</strong>
 				<span>{label}</span>
 			</span>
 		</a>
