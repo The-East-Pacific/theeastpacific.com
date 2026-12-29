@@ -29,7 +29,7 @@
 		<a class="brand" href="/" onclick={() => (open = false)}>
 			<img class="logo" src="/logo.png" alt="TEP" />
 			<span class="brand-text">
-				<strong>{name}</strong>
+				<strong>{#if name.startsWith('TEP')}<span class="brand-tep">TEP</span>{name.slice(3)}{:else}{name}{/if}</strong>
 				<span>{label}</span>
 			</span>
 		</a>
@@ -137,14 +137,25 @@
 	}
 
 	.brand-text strong {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 4px;
 		font-family: var(--font-display);
-		font-size: 17px;
+		font-size: 18px;
 		font-weight: 900;
 		letter-spacing: -0.02em;
 	}
 
-	.brand-text span {
-		font-size: 10px;
+	.brand-tep {
+		font-family: var(--font-accent);
+		font-size: 22px;
+		font-weight: 400;
+		line-height: 0.8;
+		letter-spacing: -0.01em;
+	}
+
+	.brand-text > span {
+		font-size: 11px;
 		letter-spacing: 0.02em;
 		font-weight: 700;
 		color: var(--muted);
