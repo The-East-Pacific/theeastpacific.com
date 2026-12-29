@@ -201,7 +201,7 @@
 
 				<div class="donate-panel">
 					<span class="panel-label">Donate to Tep Network</span>
-					{@html '<div href="#bnte_i_ou4boUQv"></div>'}
+					{@html '<div id="bnte_i_ou4boUQv" href="#bnte_i_ou4boUQv"></div>'}
 					<noscript>
 						<a class="button button-primary" href="https://www.betterunite.com/tep/Donate">
 							Donate via BetterUnite
