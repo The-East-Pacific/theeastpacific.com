@@ -1,6 +1,12 @@
 <script lang="ts">
 	const sites = [
 		{
+			name: 'TEP Forum',
+			type: 'Discourse',
+			href: 'https://forum.theeastpacific.com',
+			desc: 'The home of TEP government, community discussion, and roleplay.'
+		},
+		{
 			name: 'TEP Hub',
 			type: 'Community Portal',
 			href: 'https://tep.one',
@@ -17,6 +23,18 @@
 			type: 'Community Assistant',
 			href: 'https://chat.tep.one',
 			desc: 'An AI assistant for questions, guides, and community information.'
+		},
+		{
+			name: 'TEPwiki Network',
+			type: 'Encyclopedia',
+			href: 'https://tep.wiki',
+			desc: 'Community encyclopedia for Urth, Valsora, and TEP lore.'
+		},
+		{
+			name: 'UrthMaps',
+			type: 'Cartography',
+			href: 'https://urthmaps.com',
+			desc: 'The official Urth map, claims, downloads, and documentation.'
 		},
 		{
 			name: 'TEP Links',
