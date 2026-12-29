@@ -8,7 +8,7 @@ SvelteKit rebuild of the main TEP community sites, in one monorepo with a shared
 
 The renewal palette and fonts are the shared brand system:
 
-- Paper `#FCFCF8`, ink `#121212`, green `#1B5E2A`, green dark `#143F1D`, yellow `#F9E030`, line `#E8E6DD`, muted `#6B6B6B`
+- Official TEP palette: Desert Storm `#F2F2F0` (light), Ripe Lemon `#F5E423` (light accent), Jewel `#1A6F34` (main brand), Sea Nymph `#6EA7A1` (dark accent), Thunder `#281F24` (dark). Brand guide at `https://tep.one/brand`.
 - Sora for body, League Spartan for headings, Climate Crisis for display lockups
 
 Each app keeps its own information architecture; the shared package only provides tokens, primitives and site chrome.

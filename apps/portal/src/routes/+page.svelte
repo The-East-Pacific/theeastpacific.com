@@ -424,17 +424,18 @@
 	}
 
 	.yellow p {
-		color: rgba(18, 18, 18, 0.72);
+		color: var(--ink);
+		opacity: 0.75;
 	}
 
 	.yellow .tile-url {
-		color: var(--green2, #143f1d);
+		color: var(--green2);
 		font-weight: 800;
 	}
 
 	.forest {
-		border-color: #143f1d;
-		background: #143f1d;
+		border-color: var(--green2);
+		background: var(--green2);
 		color: white;
 	}
 
@@ -450,8 +451,8 @@
 	}
 
 	.mint {
-		border-color: #cfe0d3;
-		background: #e7f0e9;
+		border-color: #5a948e;
+		background: var(--teal);
 		color: var(--ink);
 	}
 
@@ -460,13 +461,19 @@
 		opacity: 0.6;
 	}
 
+	.mint p,
+	.butter p {
+		color: var(--ink);
+		opacity: 0.78;
+	}
+
 	.mint .tile-url {
-		color: var(--green);
+		color: var(--ink);
 	}
 
 	.butter {
-		border-color: #eadf9e;
-		background: #fff8c9;
+		border-color: #e8dc9c;
+		background: var(--yellow-soft);
 		color: var(--ink);
 	}
 
@@ -476,6 +483,6 @@
 	}
 
 	.butter .tile-url {
-		color: #6b5300;
+		color: var(--green2);
 	}
 </style>

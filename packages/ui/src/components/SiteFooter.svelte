@@ -31,6 +31,7 @@
 					<span class="footnote">Founded 2003</span>
 					<a href="https://tep.network">Tep Network</a>
 					<span class="footnote">Nonprofit managing TEP infrastructure</span>
+					<a href="https://tep.one/brand">Brand guide</a>
 				</div>
 			</div>
 		</div>

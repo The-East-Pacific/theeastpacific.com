@@ -1,13 +1,19 @@
 :root {
-	--paper: #fcfcf8;
-	--ink: #121212;
-	--green: #1b5e2a;
-	--green2: #143f1d;
-	--yellow: #f9e030;
-	--line: #e8e6dd;
-	--muted: #6b6b6b;
-	--soft: #f0f0ea;
-	--dark: #242420;
+	/* Official TEP brand palette */
+	--paper: #f2f2f0; /* Desert Storm - light shades */
+	--ink: #281f24; /* Thunder - dark shades */
+	--green: #1a6f34; /* Jewel - main brand color */
+	--yellow: #f5e423; /* Ripe Lemon - light accent */
+	--teal: #6ea7a1; /* Sea Nymph - dark accent */
+
+	/* Derived tints and shades */
+	--green2: #134f25;
+	--green-soft: #e2efe5;
+	--yellow-soft: #fbf6c8;
+	--line: #dcdad4;
+	--muted: #6d6469;
+	--soft: #e9e8e4;
+	--dark: #281f24;
 
 	--radius-pill: 999px;
 	--radius-sm: 12px;
