@@ -55,7 +55,7 @@
 	<title>Tep Network - Nonprofit managing TEP infrastructure</title>
 	<meta
 		name="description"
-		content="Tep Network is a nonprofit managing shared digital infrastructure for The East Pacific community."
+		content="Tep Network is a nonprofit managing shared digital infrastructure for The East Pacific, Urth, and Valsora."
 	/>
 </svelte:head>
 
@@ -82,7 +82,7 @@
 			<div class="container hero-grid">
 				<div class="hero-copy">
 					<span class="overline">Nonprofit organization</span>
-					<h1>Shared infrastructure for <span>The East Pacific.</span></h1>
+					<h1>Shared infrastructure for <span>The East Pacific, Urth &amp; Valsora.</span></h1>
 					<p class="hero-lead">
 						Tep Network is a nonprofit that manages digital infrastructure for the TEP
 						community. We keep essential sites, tools, and services available, secure, and
@@ -99,7 +99,7 @@
 					<dl>
 						<div>
 							<dt>Community</dt>
-							<dd>The East Pacific</dd>
+							<dd>The East Pacific, Urth &amp; Valsora</dd>
 						</div>
 						<div>
 							<dt>Focus</dt>
@@ -225,7 +225,7 @@
 					<img class="brand-icon" src="/icon.png" alt="" width="34" height="34" />
 					<span class="brand-name">Tep Network</span>
 				</a>
-				<p>Nonprofit managing shared infrastructure for The East Pacific community.</p>
+				<p>Nonprofit managing shared infrastructure for The East Pacific, Urth, and Valsora.</p>
 			</div>
 
 			<div class="footer-col">
@@ -388,7 +388,7 @@
 	.hero h1 {
 		max-width: 720px;
 		margin-top: 18px;
-		font-size: clamp(40px, 7vw, 66px);
+		font-size: clamp(38px, 6vw, 58px);
 		font-weight: 600;
 		line-height: 1.04;
 		letter-spacing: -0.04em;
