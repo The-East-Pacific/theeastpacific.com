@@ -143,8 +143,7 @@
 
 	.brand-text span {
 		font-size: 10px;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+		letter-spacing: 0.02em;
 		font-weight: 700;
 		color: var(--muted);
 		white-space: nowrap;

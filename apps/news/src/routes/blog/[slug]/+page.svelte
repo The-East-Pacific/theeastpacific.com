@@ -9,25 +9,24 @@
 
 	const links = [
 		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'Blog' },
+		{ href: '/blog', label: 'News' },
 		{ href: '/about', label: 'About' },
-		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true }
+		{ href: 'https://tep.one', label: 'Portal', external: true }
 	];
 </script>
 
 <svelte:head>
-	<title>{post.title} - The East Pacific</title>
+	<title>{post.title} - TheEastPacific.com</title>
 	<meta name="description" content={post.excerpt} />
 </svelte:head>
 
-<SiteHeader label="News" {links} active="/blog" />
+<SiteHeader label="TheEastPacific.com" {links} active="/blog" />
 
 <main>
 	<article class="article">
 		<div class="container article-inner">
-			<a class="back" href="/blog">&larr; All posts</a>
+			<a class="back" href="/blog">&larr; All news</a>
 			<div class="meta">
-				<span class="badge">{post.category}</span>
 				<span class="date">{formatDate(post.date)}</span>
 				<span class="author">{post.author}</span>
 			</div>
@@ -45,7 +44,7 @@
 				{#if post.discourseUrl}
 					<a class="btn btn-dark" href={post.discourseUrl}>Discuss on the forum</a>
 				{/if}
-				<a class="btn btn-light" href="/blog">Back to blog</a>
+				<a class="btn btn-light" href="/blog">Back to news</a>
 			</div>
 		</div>
 	</article>
@@ -57,7 +56,7 @@
 				<h2 class="h2">More from TEP.</h2>
 			</div>
 			<div class="next-actions">
-				<a class="btn btn-light" href="/blog">All posts</a>
+				<a class="btn btn-light" href="/blog">All news</a>
 				<a class="btn btn-light" href="https://tep.one">Community portal</a>
 				<a class="btn btn-light" href="https://ledger.theeastpacific.com">Search the Ledger</a>
 			</div>

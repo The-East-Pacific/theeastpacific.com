@@ -6,7 +6,6 @@ export interface BlogPost {
 	date: string;
 	author: string;
 	excerpt: string;
-	category: string;
 	body: string;
 	discourseUrl: string;
 	replies: number;
@@ -35,7 +34,6 @@ export const posts: BlogPost[] = Object.entries(files)
 			date: String(data.date ?? ''),
 			author: String(data.author ?? 'TEP'),
 			excerpt: String(data.excerpt ?? '').replace(/\s+/g, ' ').trim(),
-			category: String(data.category ?? 'Announcements'),
 			body: cleanBody(content),
 			discourseUrl: String(data.discourseUrl ?? ''),
 			replies: Number(data.replies ?? 0)
@@ -44,7 +42,6 @@ export const posts: BlogPost[] = Object.entries(files)
 	.filter((post) => post.slug)
 	.sort((a, b) => (a.date < b.date ? 1 : -1));
 
-export const categories = Array.from(new Set(posts.map((post) => post.category)));
 
 export function getPost(slug: string): BlogPost | undefined {
 	return posts.find((post) => post.slug === slug);

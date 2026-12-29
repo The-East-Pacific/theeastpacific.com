@@ -10,37 +10,36 @@
 
 	const links = [
 		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'Blog' },
+		{ href: '/blog', label: 'News' },
 		{ href: '/about', label: 'About' },
-		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true }
+		{ href: 'https://tep.one', label: 'Portal', external: true }
 	];
 </script>
 
 <svelte:head>
-	<title>Blog - The East Pacific</title>
-	<meta name="description" content="All news and announcements from The East Pacific." />
+	<title>News - TheEastPacific.com</title>
+	<meta name="description" content="All news from The East Pacific." />
 </svelte:head>
 
-<SiteHeader label="News" {links} active="/blog" />
+<SiteHeader label="TheEastPacific.com" {links} active="/blog" />
 
 <main>
 	<section class="head">
 		<div class="container">
 			<span class="pill">Archive</span>
 			<h1 class="title">All posts</h1>
-			<p class="desc">Everything synced from the forum's Administrative Announcements category.</p>
+			<p class="desc">Everything synced from the TEP forum.</p>
 		</div>
 	</section>
 
 	<section class="section">
 		<div class="container">
-			<SectionHeader eyebrow="Blog" title="Latest first" />
+			<SectionHeader eyebrow="News" title="Latest first" />
 			<div class="list">
 				{#each posts as post}
 					<a class="row" href={`/blog/${post.slug}`}>
 						<span class="row-date">{formatDate(post.date)}</span>
 						<span class="row-title">{post.title}</span>
-						<span class="badge">{post.category}</span>
 						<span class="row-arrow">-></span>
 					</a>
 				{:else}
@@ -115,9 +114,6 @@
 
 	@media (max-width: 700px) {
 		.row-date {
-			display: none;
-		}
-		.row .badge {
 			display: none;
 		}
 	}

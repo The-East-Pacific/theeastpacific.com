@@ -5,18 +5,18 @@
 
 	const links = [
 		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'Blog' },
+		{ href: '/blog', label: 'News' },
 		{ href: '/about', label: 'About' },
-		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true }
+		{ href: 'https://tep.one', label: 'Portal', external: true }
 	];
 </script>
 
 <svelte:head>
-	<title>About - The East Pacific News</title>
+	<title>About - TheEastPacific.com</title>
 	<meta name="description" content="How the TEP news site works and where the content comes from." />
 </svelte:head>
 
-<SiteHeader label="News" {links} active="/about" />
+<SiteHeader label="TheEastPacific.com" {links} active="/about" />
 
 <main>
 	<section class="head">
@@ -24,7 +24,7 @@
 			<span class="pill">About</span>
 			<h1 class="title">News from<br /><span>the source.</span></h1>
 			<p class="desc">
-				This site collects announcements from The East Pacific forum into a readable
+				This site collects news from The East Pacific forum into a readable
 				archive. The forum thread remains the canonical version and the place to reply.
 			</p>
 		</div>
@@ -36,9 +36,8 @@
 				<SectionHeader eyebrow="How it works" title="Synced, not rewritten." />
 				<div class="prose">
 					<p>
-						A scheduled job reads the Administrative Announcements category on the TEP
-						forum and commits each post to this site. New announcements appear here
-						without anyone copying and pasting.
+						A scheduled job reads the TEP forum and commits each new post to this site.
+						New posts appear here without anyone copying and pasting.
 					</p>
 					<p>
 						Articles are rendered with the same text and links as the forum. The forum

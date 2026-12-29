@@ -7,46 +7,32 @@
 
 	let { data }: PageProps = $props();
 	const posts = $derived(data.posts);
-	const categories = $derived(data.categories);
 	const featured = $derived(data.featured);
 	const rest = $derived(data.rest);
 
 	const links = [
 		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'Blog' },
+		{ href: '/blog', label: 'News' },
 		{ href: '/about', label: 'About' },
-		{ href: 'https://forum.theeastpacific.com/c/community/administrative-announcements/34', label: 'Announcements', external: true }
+		{ href: 'https://tep.one', label: 'Portal', external: true }
 	];
-
 </script>
 
 <svelte:head>
-	<title>The East Pacific - News and announcements</title>
-	<meta name="description" content="News, announcements and stories from The East Pacific, Urth and Valsora." />
+	<title>TheEastPacific.com</title>
+	<meta name="description" content="News and stories from The East Pacific, Urth and Valsora." />
 </svelte:head>
 
-<SiteHeader label="News" {links} active="/" />
+<SiteHeader label="TheEastPacific.com" {links} active="/" />
 
 <main>
 	<section class="hero">
-		<div class="container hero-grid">
-			<div>
-				<span class="pill">TEP News</span>
-				<h1 class="title">What's happening<br /><span>across TEP.</span></h1>
-				<p class="desc">
-					Announcements, community updates and stories from The East Pacific, Urth and
-					Valsora. Every post links back to the forum discussion.
-				</p>
-			</div>
-			<div class="hero-rail">
-				<span class="eyebrow">Categories</span>
-				{#each categories as category}
-					<a class="rail-item" href="/blog">{category}</a>
-				{/each}
-				<a class="rail-item" href="https://forum.theeastpacific.com/c/community/administrative-announcements/34">
-					Forum announcements
-				</a>
-			</div>
+		<div class="container">
+			<h1 class="title">What's happening<br /><span>across TEP.</span></h1>
+			<p class="desc">
+				Community updates and stories from The East Pacific, Urth and Valsora. Every
+				post links back to the forum discussion.
+			</p>
 		</div>
 	</section>
 
@@ -55,7 +41,6 @@
 			<div class="container">
 				<a class="feature" href={`/blog/${featured.slug}`}>
 					<div class="feature-meta">
-						<span class="badge">{featured.category}</span>
 						<span class="date">{formatDate(featured.date)}</span>
 					</div>
 					<h2>{featured.title}</h2>
@@ -71,13 +56,12 @@
 			<SectionHeader
 				eyebrow="Latest"
 				title="Recent posts"
-				description="Synced from the forum's Administrative Announcements category."
+				description="Synced from the TEP forum."
 			/>
 			<div class="grid grid-2 posts">
 				{#each rest as post}
 					<a class="card card-pad post" href={`/blog/${post.slug}`}>
 						<div class="post-meta">
-							<span class="badge">{post.category}</span>
 							<span class="date">{formatDate(post.date)}</span>
 						</div>
 						<h3>{post.title}</h3>
@@ -88,7 +72,7 @@
 					<p class="lede">More posts will appear here as they are published on the forum.</p>
 				{/each}
 			</div>
-			<a class="btn btn-light archive" href="/blog">Browse the archive</a>
+			<a class="btn btn-light archive" href="/blog">Browse all news</a>
 		</div>
 	</section>
 
@@ -98,12 +82,13 @@
 				<span class="eyebrow">About</span>
 				<h2 class="h2">News from the source.</h2>
 				<p class="lede">
-					Posts on this site are generated from forum announcements, so the article and
-					the discussion stay in sync. Read here, then reply on the forum.
+					Posts on this site are generated from forum posts, so the article and the
+					discussion stay in sync. Read here, then reply on the forum.
 				</p>
 			</div>
 			<div class="about-actions">
 				<a class="btn btn-dark" href="https://forum.theeastpacific.com">Visit the forum</a>
+				<a class="btn btn-yellow" href="https://tep.one">TEP portal</a>
 				<a class="btn btn-light" href="/about">About this site</a>
 			</div>
 		</div>
@@ -123,21 +108,7 @@
 		}
 	}
 
-	.hero-grid {
-		display: grid;
-		gap: 28px;
-	}
-
-	@media (min-width: 900px) {
-		.hero-grid {
-			grid-template-columns: 1fr 260px;
-			align-items: end;
-			gap: 48px;
-		}
-	}
-
 	.title {
-		margin-top: 18px;
 		font-size: clamp(44px, 12vw, 64px);
 		line-height: 0.82;
 		letter-spacing: -0.04em;
@@ -160,25 +131,6 @@
 		color: var(--muted);
 		font-size: 14.5px;
 		line-height: 1.65;
-	}
-
-	.hero-rail {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		padding-top: 16px;
-		border-top: 1px solid var(--line);
-	}
-
-	.rail-item {
-		padding: 10px 0;
-		border-bottom: 1px solid var(--line);
-		font-size: 13px;
-		font-weight: 600;
-	}
-
-	.rail-item:hover {
-		color: var(--green);
 	}
 
 	.feature-wrap {
@@ -204,11 +156,6 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-	}
-
-	.feature .badge {
-		background: var(--yellow);
-		color: var(--ink);
 	}
 
 	.date {
