@@ -1,0 +1,12 @@
+﻿{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "tep-portal",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+		"directory": "./build"
+	},
+	"routes": [
+		{ "pattern": "tep.one/*", "zone_name": "tep.one" },
+		{ "pattern": "www.tep.one/*", "zone_name": "tep.one" }
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "tep-news",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+		"directory": "./build"
+	},
+	"routes": [
+		{ "pattern": "theeastpacific.com/*", "zone_name": "theeastpacific.com" },
+		{ "pattern": "www.theeastpacific.com/*", "zone_name": "theeastpacific.com" }
+	]
+}

@@ -1,21 +1,14 @@
 {
-  "name": "theeastpacific-com",
-  "type": "module",
-  "version": "0.1.0",
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "npm run sync && astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "sync": "node scripts/sync-discourse.mjs"
-  },
-  "dependencies": {
-    "astro": "^5.0.0",
-    "@astrojs/starlight": "^0.30.0",
-    "@astrojs/mdx": "^4.0.0",
-    "@astrojs/sitemap": "^3.2.0",
-    "@astrojs/rss": "^4.0.10",
-    "sharp": "^0.35.5"
-  }
+	"name": "tep-web",
+	"private": true,
+	"type": "module",
+	"workspaces": ["apps/*", "packages/*"],
+	"scripts": {
+		"dev:news": "npm run dev --workspace @tep/news",
+		"dev:portal": "npm run dev --workspace @tep/portal",
+		"build": "npm run build --workspaces --if-present",
+		"check": "npm run check --workspaces --if-present",
+		"build:news": "npm run build --workspace @tep/news",
+		"build:portal": "npm run build --workspace @tep/portal"
+	}
 }

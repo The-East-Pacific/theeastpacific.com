@@ -1,0 +1,30 @@
+:root {
+	--paper: #fcfcf8;
+	--ink: #121212;
+	--green: #1b5e2a;
+	--green2: #143f1d;
+	--yellow: #f9e030;
+	--line: #e8e6dd;
+	--muted: #6b6b6b;
+	--soft: #f0f0ea;
+	--dark: #242420;
+
+	--radius-pill: 999px;
+	--radius-sm: 12px;
+	--radius: 16px;
+	--radius-lg: 20px;
+	--radius-xl: 24px;
+
+	--max: 1200px;
+	--gutter: 20px;
+
+	--font-body: 'Sora', system-ui, -apple-system, sans-serif;
+	--font-display: 'League Spartan', system-ui, sans-serif;
+	--font-accent: 'Climate Crisis', system-ui, sans-serif;
+}
+
+@media (min-width: 900px) {
+	:root {
+		--gutter: 32px;
+	}
+}

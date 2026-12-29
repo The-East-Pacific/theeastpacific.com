@@ -1,7 +1,11 @@
 node_modules/
-dist/
-.astro/
+.svelte-kit/
+build/
+.wrangler/
+.dev.vars
 .env
-.env.production
-.DS_Store
+.env.*
+!.env.example
 *.log
+.DS_Store
+Thumbs.db

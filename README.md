@@ -1,24 +1,73 @@
-# TEP — News & Blog
+# TEP Web
 
-The official news site for Urth, Valsora, The East Pacific, built with [Astro](https://astro.build) + [Starlight](https://starlight.astro.build).
+SvelteKit rebuild of the main TEP community sites, in one monorepo with a shared design system.
 
-## How content works
+- `apps/news` - theeastpacific.com (blog and announcements)
+- `apps/portal` - tep.one (community portal and docs)
+- `packages/ui` - shared tokens, base styles, header/footer/section components
 
-Blog posts are automatically synced from a Discourse forum category:
+The renewal palette and fonts are the shared brand system:
 
-- Source: `https://forum.theeastpacific.com/c/community/administrative-announcements/34`
-- Sync runs every 30 minutes via GitHub Action
-- Each topic becomes a Markdown file in `src/content/blog/`
-- Posts are rendered as full articles at `theeastpacific.com/blog/[slug]/`
-- Each post links back to the original forum thread for discussion
+- Paper `#FCFCF8`, ink `#121212`, green `#1B5E2A`, green dark `#143F1D`, yellow `#F9E030`, line `#E8E6DD`, muted `#6B6B6B`
+- Sora for body, League Spartan for headings, Climate Crisis for display lockups
 
-## Adding content
-
-To add a blog post, simply create a new topic in the [Administrative Announcements category](https://forum.theeastpacific.com/c/community/administrative-announcements/34) on the forum. The site will pick it up within 30 minutes.
+Each app keeps its own information architecture; the shared package only provides tokens, primitives and site chrome.
 
 ## Local development
 
 ```bash
 npm install
-node scripts/sync-discourse.js   # fetch latest forum posts
-npm run dev                      # start dev server
+
+# Run one site
+npm run dev:news
+npm run dev:portal
+
+# Build / check everything
+npm run build
+npm run check
+```
+
+Each app is a SvelteKit 3 project using `adapter-static` and prerendering.
+
+## Content
+
+News posts live in `apps/news/src/content/blog/*.md` and are synced from the forum's Administrative Announcements category:
+
+```bash
+cd apps/news
+node scripts/sync-discourse.mjs
+```
+
+The sync writes frontmatter + Discourse HTML. It is safe to run repeatedly; posts that leave the category are pruned.
+
+Portal docs live in `apps/portal/src/content/docs/**/*.md` (`worlds/<world>/<page>.md`, `community/<page>.md`). They are rendered with `marked`.
+
+## Live sites
+
+- News: `https://theeastpacific.com` and `https://www.theeastpacific.com` - live on Worker `tep-news`, routed through the existing Cloudflare zone (`theeastpacific.com/*`, `www.theeastpacific.com/*`). Existing DNS stays in place; removing the routes reverts to the old origin.
+- Portal: `https://tep.one` and `https://www.tep.one` - live tile hub on Worker `tep-portal` (`tep.one/*`, `www.tep.one/*` routes). Tiles link out to the Forum, TheEastPacific.com, TEPwiki Network (Urth + Valsora), ChatTEP, TEP Links, Ledger and Discord.
+
+Deploy from each app directory:
+
+```bash
+cd apps/news   && npm run build && npx wrangler deploy
+cd apps/portal && npm run build && npx wrangler deploy
+```
+
+Worker names and zone routes live in each app's `wrangler.jsonc`. Earlier `tep-news-preview` / `tep-portal-preview` Workers still exist as previews. `tep.li` remains on its Jekyll/GitHub Pages setup.
+
+## Updating a site
+
+- Copy or layout: `apps/<app>/src/routes/*.svelte`
+- Shared header/footer: `packages/ui/src/components/*`
+- Shared tokens/base CSS: `packages/ui/src/tokens.css`, `packages/ui/src/base.css`
+- News post content: forum sync or direct edits in `apps/news/src/content/blog`
+- Portal docs: edit Markdown in `apps/portal/src/content/docs`
+- Then run `npm run check && npm run build` and deploy the app.
+
+## Next steps
+
+- Move the real domains (`theeastpacific.com`, `tep.one`) onto these previews once approved
+- Migrate the docs sidebar/search (Pagefind) and the forum feed components from the Astro sites
+- Port `tep.li` only if it ever moves off Jekyll; the Jekyll redirects can stay as-is
+- Add Cloudflare deploy workflows or dashboard Git integration
