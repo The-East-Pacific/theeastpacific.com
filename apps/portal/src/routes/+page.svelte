@@ -15,7 +15,7 @@
 		href: string;
 		desc: string;
 		url: string;
-		tone?: 'green' | 'dark' | 'yellow';
+		tone?: 'green' | 'dark' | 'yellow' | 'forest' | 'mint' | 'butter';
 		wide?: boolean;
 	}
 
@@ -47,7 +47,8 @@
 					kicker: 'News',
 					href: 'https://theeastpacific.com',
 					desc: 'Announcements and stories from TEP, Urth and Valsora.',
-					url: 'theeastpacific.com'
+					url: 'theeastpacific.com',
+					tone: 'yellow'
 				}
 			]
 		},
@@ -70,21 +71,24 @@
 					kicker: 'Shortlinks',
 					href: 'https://tep.li',
 					desc: 'Short, memorable links to the things people ask for most.',
-					url: 'tep.li'
+					url: 'tep.li',
+					tone: 'mint'
 				},
 				{
 					title: 'Ledger',
 					kicker: 'Archive',
 					href: 'https://ledger.theeastpacific.com',
 					desc: 'Search the public archive of TEP Discord messages.',
-					url: 'ledger.theeastpacific.com'
+					url: 'ledger.theeastpacific.com',
+					tone: 'butter'
 				},
 				{
 					title: 'Discord',
 					kicker: 'Live chat',
 					href: 'https://discord.gg/m85JRj7aXE',
 					desc: 'Daily chatter, events and roleplay.',
-					url: 'Join the server'
+					url: 'Join the server',
+					tone: 'forest'
 				}
 			]
 		},
@@ -98,21 +102,24 @@
 					kicker: 'Cartography',
 					href: 'https://urthmaps.com',
 					desc: 'The official Urth map, claims, downloads and documentation.',
-					url: 'urthmaps.com'
+					url: 'urthmaps.com',
+					tone: 'forest'
 				},
 				{
 					title: 'Urth Atlas',
 					kicker: 'Interactive map',
 					href: 'https://atlas.urthmaps.com',
 					desc: 'Browse the political map, layers and community markers.',
-					url: 'atlas.urthmaps.com'
+					url: 'atlas.urthmaps.com',
+					tone: 'mint'
 				},
 				{
-					title: 'TEPwiki Network',
+					title: 'TEPwiki',
 					kicker: 'Encyclopedia',
 					href: 'https://tep.wiki',
 					desc: "Urth's Encyclopedia",
-					url: 'tep.wiki'
+					url: 'tep.wiki',
+					tone: 'butter'
 				}
 			]
 		},
@@ -366,5 +373,52 @@
 	.yellow .tile-url {
 		color: var(--green2, #143f1d);
 		font-weight: 800;
+	}
+
+	.forest {
+		border-color: #143f1d;
+		background: #143f1d;
+		color: white;
+	}
+
+	.forest .tile-kicker,
+	.forest .tile-arrow,
+	.forest p {
+		color: rgba(255, 255, 255, 0.74);
+		opacity: 1;
+	}
+
+	.forest .tile-url {
+		color: var(--yellow);
+	}
+
+	.mint {
+		border-color: #cfe0d3;
+		background: #e7f0e9;
+		color: var(--ink);
+	}
+
+	.mint .tile-kicker,
+	.mint .tile-arrow {
+		opacity: 0.6;
+	}
+
+	.mint .tile-url {
+		color: var(--green);
+	}
+
+	.butter {
+		border-color: #eadf9e;
+		background: #fff8c9;
+		color: var(--ink);
+	}
+
+	.butter .tile-kicker,
+	.butter .tile-arrow {
+		opacity: 0.6;
+	}
+
+	.butter .tile-url {
+		color: #6b5300;
 	}
 </style>
