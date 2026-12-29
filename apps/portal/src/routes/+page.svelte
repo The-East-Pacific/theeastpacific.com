@@ -29,9 +29,9 @@
 
 	const groups: Group[] = [
 		{
-			id: 'government',
-			eyebrow: 'Official',
-			title: 'Government',
+			id: 'community',
+			eyebrow: 'People and tools',
+			title: 'Community',
 			tiles: [
 				{
 					title: 'TEP Forum',
@@ -49,22 +49,15 @@
 					desc: 'Announcements and stories from TEP, Urth and Valsora.',
 					url: 'theeastpacific.com',
 					tone: 'yellow'
-				}
-			]
-		},
-		{
-			id: 'community',
-			eyebrow: 'People and tools',
-			title: 'Community',
-			columns: 4,
-			tiles: [
+				},
 				{
 					title: 'ChatTEP',
 					kicker: 'AI Assistant',
 					href: 'https://chat.tep.one',
 					desc: 'Community Assistant',
 					url: 'chat.tep.one',
-					tone: 'dark'
+					tone: 'dark',
+					wide: true
 				},
 				{
 					title: 'TEP Links',
@@ -88,7 +81,56 @@
 					href: 'https://discord.gg/m85JRj7aXE',
 					desc: 'Daily chatter, events and roleplay.',
 					url: 'Join the server',
+					tone: 'forest',
+					wide: true
+				}
+			]
+		},
+		{
+			id: 'east-pacific',
+			eyebrow: 'Government',
+			title: 'The East Pacific',
+			tiles: [
+				{
+					title: 'The Magisterium',
+					kicker: 'Legislature',
+					href: 'https://forum.theeastpacific.com/c/the-magisterium/26',
+					desc: 'Laws, resolutions and votes from the legislature.',
+					url: 'forum.theeastpacific.com/c/the-magisterium',
+					tone: 'green'
+				},
+				{
+					title: 'The Executive',
+					kicker: 'Delegate and ministries',
+					href: 'https://forum.theeastpacific.com/c/the-executive/27',
+					desc: 'The Delegate, ministries and executive announcements.',
+					url: 'forum.theeastpacific.com/c/the-executive',
+					tone: 'yellow'
+				},
+				{
+					title: 'The Praesidium',
+					kicker: 'Security',
+					href: 'https://forum.theeastpacific.com/c/the-praesidium/25',
+					desc: 'Regional security and the East Pacific Police Service.',
+					url: 'forum.theeastpacific.com/c/the-praesidium',
 					tone: 'forest'
+				},
+				{
+					title: 'The Conclave',
+					kicker: 'Judiciary',
+					href: 'https://forum.theeastpacific.com/c/the-conclave/29',
+					desc: "Viceroy's office, Archon elections and judicial matters.",
+					url: 'forum.theeastpacific.com/c/the-conclave',
+					tone: 'mint'
+				},
+				{
+					title: 'World Assembly Center',
+					kicker: 'World Assembly',
+					href: 'https://forum.theeastpacific.com/c/world-assembly-center/28',
+					desc: 'General Assembly, Security Council and WA voting.',
+					url: 'forum.theeastpacific.com/c/world-assembly-center',
+					tone: 'butter',
+					wide: true
 				}
 			]
 		},
