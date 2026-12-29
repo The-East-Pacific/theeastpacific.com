@@ -29,13 +29,14 @@
 					<span class="eyebrow">About</span>
 					<span class="footnote">The East Pacific</span>
 					<span class="footnote">Founded 2003</span>
-					<span class="footnote">TEP Network</span>
+					<a href="https://tep.network">Tep Network</a>
+					<span class="footnote">Nonprofit managing TEP infrastructure</span>
 				</div>
 			</div>
 		</div>
 
 		<div class="footer-bottom">
-			<span>© 2026 The East Pacific and TEP Network.</span>
+			<span>© 2026 The East Pacific and Tep Network.</span>
 			<span>Built with SvelteKit.</span>
 		</div>
 	</div>

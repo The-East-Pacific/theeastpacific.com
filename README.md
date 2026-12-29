@@ -45,7 +45,7 @@ Portal docs live in `apps/portal/src/content/docs/**/*.md` (`worlds/<world>/<pag
 ## Live sites
 
 - News: `https://theeastpacific.com` and `https://www.theeastpacific.com` - live on Worker `tep-news`, routed through the existing Cloudflare zone (`theeastpacific.com/*`, `www.theeastpacific.com/*`). Existing DNS stays in place; removing the routes reverts to the old origin.
-- Portal: `https://tep.one` and `https://www.tep.one` - live tile hub on Worker `tep-portal` (`tep.one/*`, `www.tep.one/*` routes). Tiles link out to the Forum, TheEastPacific.com, TEPwiki Network (Urth + Valsora), ChatTEP, TEP Links, Ledger and Discord.
+- Portal: `https://tep.one` and `https://www.tep.one` - live tile hub on Worker `tep-portal` (`tep.one/*`, `www.tep.one/*` routes). Tiles link out to the Forum, TheEastPacific.com, TEPwiki, ChatTEP, TEP Links, Ledger, Discord, Tep Network and the East Pacific government areas.
 
 Deploy from each app directory:
 

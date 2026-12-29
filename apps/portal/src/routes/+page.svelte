@@ -81,8 +81,14 @@
 					href: 'https://discord.gg/m85JRj7aXE',
 					desc: 'Daily chatter, events and roleplay.',
 					url: 'Join the server',
-					tone: 'forest',
-					wide: true
+					tone: 'forest'
+				},
+				{
+					title: 'Tep Network',
+					kicker: 'Nonprofit',
+					href: 'https://tep.network',
+					desc: "The nonprofit that manages TEP's infrastructure.",
+					url: 'tep.network'
 				}
 			]
 		},
@@ -176,7 +182,16 @@
 					href: 'https://valsora.tep.wiki',
 					desc: 'Lore and records from the Valsora RMB roleplay.',
 					url: 'valsora.tep.wiki',
-					tone: 'yellow'
+					tone: 'yellow',
+					wide: true
+				},
+				{
+					title: 'Valsora Dispatch',
+					kicker: 'NationStates dispatch',
+					href: 'https://www.nationstates.net/page=dispatch/id=1861129',
+					desc: 'Official Valsora RMB dispatch and map.',
+					url: 'nationstates.net/page=dispatch/id=1861129',
+					tone: 'mint'
 				}
 			]
 		}
