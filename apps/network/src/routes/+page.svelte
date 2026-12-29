@@ -63,7 +63,7 @@
 	<header class="topbar">
 		<div class="container topbar-inner">
 			<a class="brand" href="/">
-				<span class="brand-mark" aria-hidden="true">TN</span>
+				<img class="brand-icon" src="/icon.png" alt="" width="34" height="34" />
 				<span class="brand-name">Tep Network</span>
 			</a>
 
@@ -222,7 +222,7 @@
 		<div class="container footer-main">
 			<div class="footer-about">
 				<a class="brand footer-brand" href="/">
-					<span class="brand-mark" aria-hidden="true">TN</span>
+					<img class="brand-icon" src="/icon.png" alt="" width="34" height="34" />
 					<span class="brand-name">Tep Network</span>
 				</a>
 				<p>Nonprofit managing shared infrastructure for The East Pacific community.</p>
@@ -307,17 +307,12 @@
 		flex: none;
 	}
 
-	.brand-mark {
-		display: grid;
-		place-items: center;
+	.brand-icon {
+		display: block;
+		flex: none;
 		width: 34px;
 		height: 34px;
 		border-radius: 8px;
-		background: var(--green);
-		color: #f2f2f0;
-		font-size: 12px;
-		font-weight: 700;
-		letter-spacing: 0.02em;
 	}
 
 	.brand-name {
@@ -787,10 +782,9 @@
 		max-width: 340px;
 	}
 
-	.footer-brand .brand-mark {
+	.footer-brand .brand-icon {
 		width: 28px;
 		height: 28px;
-		font-size: 10px;
 	}
 
 	.footer-brand .brand-name {
