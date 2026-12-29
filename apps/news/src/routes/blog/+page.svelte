@@ -12,7 +12,7 @@
 		{ href: '/', label: 'Home' },
 		{ href: '/blog', label: 'News' },
 		{ href: '/about', label: 'About' },
-		{ href: 'https://tep.one', label: 'Portal', external: true }
+		{ href: 'https://tep.one', label: 'TEP Hub', external: true }
 	];
 </script>
 

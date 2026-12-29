@@ -6,12 +6,14 @@
 	}
 
 	let {
+		name = 'TEP',
 		label,
 		links,
 		active = '',
 		ctaHref = 'https://discord.gg/m85JRj7aXE',
 		ctaLabel = 'Join Discord'
 	}: {
+		name?: string;
 		label: string;
 		links: NavLink[];
 		active?: string;
@@ -27,7 +29,7 @@
 		<a class="brand" href="/" onclick={() => (open = false)}>
 			<img class="logo" src="/logo.png" alt="TEP" />
 			<span class="brand-text">
-				<strong>TEP</strong>
+				<strong>{name}</strong>
 				<span>{label}</span>
 			</span>
 		</a>

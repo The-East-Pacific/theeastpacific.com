@@ -7,7 +7,7 @@
 		{ href: '/', label: 'Home' },
 		{ href: '/blog', label: 'News' },
 		{ href: '/about', label: 'About' },
-		{ href: 'https://tep.one', label: 'Portal', external: true }
+		{ href: 'https://tep.one', label: 'TEP Hub', external: true }
 	];
 </script>
 
@@ -55,12 +55,12 @@
 					</p>
 					<p>
 						For community spaces, guides and roleplay, start at the
-						<a href="https://tep.one">TEP portal</a>.
+						<a href="https://tep.one">TEP Hub</a>.
 					</p>
 				</div>
 				<div class="about-actions">
 					<a class="btn btn-dark" href="https://forum.theeastpacific.com">Open the forum</a>
-					<a class="btn btn-yellow" href="https://tep.one">TEP portal</a>
+					<a class="btn btn-yellow" href="https://tep.one">TEP Hub</a>
 					<a class="btn btn-light" href="https://chat.tep.one">ChatTEP</a>
 				</div>
 			</article>

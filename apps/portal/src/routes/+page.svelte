@@ -3,7 +3,7 @@
 	import SiteFooter from '../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const links = [
-		{ href: '/', label: 'Portal' },
+		{ href: '/', label: 'TEP Hub' },
 		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
 		{ href: 'https://theeastpacific.com', label: 'News', external: true },
 		{ href: 'https://chat.tep.one', label: 'ChatTEP', external: true }
@@ -199,11 +199,11 @@
 </script>
 
 <svelte:head>
-	<title>TEP - Community Portal</title>
-	<meta name="description" content="The East Pacific community portal - forum, news, wiki, Urth maps, Valsora, Ledger, ChatTEP and more." />
+	<title>TEP Hub - Community Portal</title>
+	<meta name="description" content="TEP Hub is the community portal for The East Pacific: forum, news, wiki, Urth maps, Valsora, Ledger, ChatTEP and more." />
 </svelte:head>
 
-<SiteHeader label="Community Portal" {links} active="/" />
+<SiteHeader name="TEP Hub" label="Community Portal" {links} active="/" />
 
 <main>
 	{#each groups as group (group.id)}

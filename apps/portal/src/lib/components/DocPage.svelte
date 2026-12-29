@@ -25,15 +25,15 @@
 </script>
 
 <svelte:head>
-	<title>{doc.title} - TEP</title>
+	<title>{doc.title} - TEP Hub</title>
 	<meta name="description" content={doc.description} />
 </svelte:head>
 
-<SiteHeader label="Tep Worlds" {links} active="/" />
+<SiteHeader name="TEP Hub" label="Community Portal" {links} active="/" />
 
 <main>
 	<div class="container doc-head">
-		<a class="back" href="/">&larr; Back to portal</a>
+		<a class="back" href="/">&larr; Back to TEP Hub</a>
 		<span class="eyebrow">{breadcrumb}</span>
 		<h1>{doc.title}</h1>
 		{#if doc.description}

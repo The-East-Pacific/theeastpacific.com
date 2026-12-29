@@ -3,7 +3,7 @@
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const links = [
-		{ href: '/', label: 'Portal' },
+		{ href: '/', label: 'TEP Hub' },
 		{ href: 'https://forum.theeastpacific.com', label: 'Forum', external: true },
 		{ href: 'https://theeastpacific.com', label: 'News', external: true },
 		{ href: 'https://chat.tep.one', label: 'ChatTEP', external: true }
@@ -53,7 +53,7 @@
 	<meta name="description" content="Official TEP brand colors and typography." />
 </svelte:head>
 
-<SiteHeader label="Brand Guide" {links} active="" />
+<SiteHeader name="TEP Hub" label="Brand Guide" {links} active="" />
 
 <main>
 	<section class="hero">
@@ -62,7 +62,7 @@
 			<h1>Colors and type<br /><span>for TEP.</span></h1>
 			<p class="desc">
 				The official palette and typography used across TEP websites and services, including
-				the community portal, news site and ChatTEP.
+				TEP Hub, the news site and ChatTEP.
 			</p>
 		</div>
 	</section>

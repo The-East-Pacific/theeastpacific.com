@@ -13,7 +13,7 @@
 			<div class="footer-cols">
 				<div>
 					<span class="eyebrow">Sites</span>
-					<a href="https://tep.one">Portal</a>
+					<a href="https://tep.one">TEP Hub</a>
 					<a href="https://theeastpacific.com">News</a>
 					<a href="https://ledger.theeastpacific.com">Ledger</a>
 					<a href="https://tep.li">Shortlinks</a>
