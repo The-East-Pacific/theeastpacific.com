@@ -24,8 +24,8 @@
 			<span class="pill">About</span>
 			<h1 class="title">Getting<br /><span>started.</span></h1>
 			<p class="desc">
-				This site collects news from The East Pacific forum into a readable
-				archive. The forum thread remains the canonical version and the place to reply.
+				We’re an online gaming community founded in 2003. We play NationStates gameplay as
+				The East Pacific, Urth forum roleplay, Valsora TEP RMB roleplay, and more!
 			</p>
 		</div>
 	</section>
@@ -60,7 +60,8 @@
 				</div>
 				<div class="about-actions">
 					<a class="btn btn-dark" href="https://forum.theeastpacific.com">Open the forum</a>
-					<a class="btn btn-light" href="https://tep.one">TEP portal</a>
+					<a class="btn btn-yellow" href="https://tep.one">TEP portal</a>
+					<a class="btn btn-light" href="https://chat.tep.one">ChatTEP</a>
 				</div>
 			</article>
 		</div>

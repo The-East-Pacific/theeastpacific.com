@@ -89,6 +89,7 @@
 			<div class="about-actions">
 				<a class="btn btn-dark" href="https://forum.theeastpacific.com">Visit the forum</a>
 				<a class="btn btn-yellow" href="https://tep.one">TEP portal</a>
+				<a class="btn btn-light" href="https://chat.tep.one">ChatTEP</a>
 				<a class="btn btn-light" href="/about">About this site</a>
 			</div>
 		</div>
