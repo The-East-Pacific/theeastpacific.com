@@ -14,35 +14,35 @@
 			name: 'Desert Storm',
 			hex: '#F2F2F0',
 			role: 'Light shades',
-			desc: 'Use this colour as the background for dark-on-light designs, or as the text colour of an inverted design.',
+			desc: 'Use this color as the background for dark-on-light designs, or as the text color of an inverted design.',
 			fg: '#281F24'
 		},
 		{
 			name: 'Ripe Lemon',
 			hex: '#F5E423',
 			role: 'Light accent',
-			desc: 'Accent colours can be used to bring attention to design elements by contrasting with the rest of the palette.',
+			desc: 'Accent colors can be used to bring attention to design elements by contrasting with the rest of the palette.',
 			fg: '#281F24'
 		},
 		{
 			name: 'Jewel',
 			hex: '#1A6F34',
-			role: 'Main brand colour',
-			desc: 'This colour should be eye-catching but not harsh. Apply it liberally to the layout as the main identity.',
+			role: 'Main brand color',
+			desc: 'This color should be eye-catching but not harsh. Apply it liberally to the layout as the main identity.',
 			fg: '#F2F2F0'
 		},
 		{
 			name: 'Sea Nymph',
 			hex: '#6EA7A1',
 			role: 'Dark accent',
-			desc: 'Another accent colour to consider. Not all colours have to be used - sometimes a simple colour scheme works best.',
+			desc: 'Another accent color to consider. Not all colors have to be used - sometimes a simple color scheme works best.',
 			fg: '#281F24'
 		},
 		{
 			name: 'Thunder',
 			hex: '#281F24',
 			role: 'Dark shades',
-			desc: 'Use as the text colour for dark-on-light designs, or as the background for inverted designs.',
+			desc: 'Use as the text color for dark-on-light designs, or as the background for inverted designs.',
 			fg: '#F2F2F0'
 		}
 	];
@@ -50,7 +50,7 @@
 
 <svelte:head>
 	<title>Brand guide - TEP</title>
-	<meta name="description" content="Official TEP brand colours and typography." />
+	<meta name="description" content="Official TEP brand colors and typography." />
 </svelte:head>
 
 <SiteHeader label="Brand Guide" {links} active="" />
@@ -59,7 +59,7 @@
 	<section class="hero">
 		<div class="container">
 			<span class="pill">Brand guidelines</span>
-			<h1>Colours and type<br /><span>for TEP.</span></h1>
+			<h1>Colors and type<br /><span>for TEP.</span></h1>
 			<p class="desc">
 				The official palette and typography used across TEP websites and services, including
 				the community portal, news site and ChatTEP.
@@ -70,7 +70,7 @@
 	<section class="section">
 		<div class="container">
 			<span class="eyebrow">Palette</span>
-			<h2>The five colours.</h2>
+			<h2>The five colors.</h2>
 			<div class="grid">
 				{#each colors as color}
 					<article class="swatch-card">
