@@ -9,6 +9,7 @@
 	const posts = $derived(data.posts);
 	const featured = $derived(data.featured);
 	const rest = $derived(data.rest);
+	const forumTopics = $derived(data.forumTopics);
 
 	const links = [
 		{ href: '/', label: 'Home' },
@@ -73,6 +74,38 @@
 				{/each}
 			</div>
 			<a class="btn btn-light archive" href="/blog">Browse all news</a>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<SectionHeader
+				eyebrow="Forum"
+				title="Latest from the forum."
+				description="Recent topics from across TEP."
+			/>
+			{#if forumTopics.length}
+				<div class="forum-list">
+					{#each forumTopics as topic}
+						<a
+							class="forum-row"
+							href={topic.url}
+							target="_blank"
+							rel="noopener"
+						>
+							<span class="forum-title">{topic.title}</span>
+							<span class="forum-meta">
+								{topic.author}{#if topic.date} &middot; {formatDate(topic.date)}{/if}
+							</span>
+						</a>
+					{/each}
+				</div>
+			{:else}
+				<p class="lede">Recent topics will appear here once the forum feed updates.</p>
+			{/if}
+			<a class="btn btn-light forum-btn" href="https://forum.theeastpacific.com">
+				Visit the forum
+			</a>
 		</div>
 	</section>
 
@@ -229,6 +262,49 @@
 
 	.archive {
 		margin-top: 24px;
+	}
+
+	.forum-list {
+		margin-top: 20px;
+		border-top: 1px solid var(--line);
+	}
+
+	.forum-row {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	@media (min-width: 700px) {
+		.forum-row {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			align-items: baseline;
+			gap: 16px;
+		}
+	}
+
+	.forum-title {
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.35;
+		transition: color 0.15s ease;
+	}
+
+	.forum-row:hover .forum-title {
+		color: var(--green);
+	}
+
+	.forum-meta {
+		font-size: 11px;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+
+	.forum-btn {
+		margin-top: 20px;
 	}
 
 	.about-strip {
