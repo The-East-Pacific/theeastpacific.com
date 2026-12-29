@@ -196,6 +196,12 @@
 						<li>Secure donations processed by BetterUnite</li>
 						<li>Funds support shared TEP services</li>
 						<li>Every contribution helps with recurring costs</li>
+						<li>
+							Recurring subscriptions can be set up on the
+							<a href="https://forum.theeastpacific.com/s" target="_blank" rel="noopener">
+								TEP forum</a
+							>
+						</li>
 					</ul>
 				</div>
 
@@ -724,6 +730,13 @@
 		height: 5px;
 		border-radius: 50%;
 		background: var(--yellow);
+	}
+
+	.donate-points a {
+		color: var(--yellow);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.donate-panel {
