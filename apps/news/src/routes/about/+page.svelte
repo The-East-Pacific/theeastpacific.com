@@ -1,7 +1,6 @@
 <script lang="ts">
 	import SiteHeader from '../../../../../packages/ui/src/components/SiteHeader.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import SectionHeader from '../../../../../packages/ui/src/components/SectionHeader.svelte';
 
 	const links = [
 		{ href: '/', label: 'Home' },
@@ -12,8 +11,8 @@
 </script>
 
 <svelte:head>
-	<title>Getting Started - TheEastPacific.com</title>
-	<meta name="description" content="How the TEP news site works and where the content comes from." />
+	<title>About - TheEastPacific.com</title>
+	<meta name="description" content="About The East Pacific community." />
 </svelte:head>
 
 <SiteHeader label="TheEastPacific.com" {links} active="/about" />
@@ -21,49 +20,18 @@
 <main>
 	<section class="head">
 		<div class="container">
-			<span class="pill">About</span>
-			<h1 class="title">Getting<br /><span>started.</span></h1>
-			<p class="desc">
-				We’re an online gaming community founded in 2003. We play NationStates gameplay as
-				The East Pacific, Urth forum roleplay, Valsora TEP RMB roleplay, and more!
-			</p>
+			<h1 class="title">About</h1>
 		</div>
 	</section>
 
 	<section class="section">
-		<div class="container grid grid-2 about-grid">
-			<article class="card card-pad">
-				<SectionHeader eyebrow="How it works" title="Synced, not rewritten." />
-				<div class="prose">
-					<p>
-						A scheduled job reads the TEP forum and commits each new post to this site.
-						New posts appear here without anyone copying and pasting.
-					</p>
-					<p>
-						Articles are rendered with the same text and links as the forum. The forum
-						thread is always the authoritative version.
-					</p>
-				</div>
-			</article>
-
-			<article class="card card-pad">
-				<SectionHeader eyebrow="Get involved" title="Talk back on the forum." />
-				<div class="prose">
-					<p>
-						Every article links to its forum thread. Questions, corrections and
-						discussion belong there, where the community can see them.
-					</p>
-					<p>
-						For community spaces, guides and roleplay, start at the
-						<a href="https://tep.one">TEP Hub</a>.
-					</p>
-				</div>
-				<div class="about-actions">
-					<a class="btn btn-dark" href="https://forum.theeastpacific.com">Open the forum</a>
-					<a class="btn btn-yellow" href="https://tep.one">TEP Hub</a>
-					<a class="btn btn-light" href="https://chat.tep.one">ChatTEP</a>
-				</div>
-			</article>
+		<div class="container">
+			<div class="card card-pad about-box">
+				<p>
+					We’re an online gaming community founded in 2003. We play NationStates gameplay
+					as The East Pacific, Urth forum roleplay, Valsora TEP RMB roleplay, and more!
+				</p>
+			</div>
 		</div>
 	</section>
 </main>
@@ -76,7 +44,6 @@
 	}
 
 	.title {
-		margin-top: 18px;
 		font-size: clamp(44px, 12vw, 64px);
 		line-height: 0.84;
 		letter-spacing: -0.04em;
@@ -88,26 +55,18 @@
 		}
 	}
 
-	.title span {
-		color: var(--green);
+	.about-box {
+		max-width: 760px;
 	}
 
-	.desc {
-		max-width: 600px;
-		margin-top: 18px;
-		color: var(--muted);
-		font-size: 14.5px;
+	.about-box p {
+		font-size: 18px;
 		line-height: 1.65;
 	}
 
-	.about-grid {
-		margin-top: 12px;
-	}
-
-	.about-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		margin-top: 20px;
+	@media (min-width: 900px) {
+		.about-box p {
+			font-size: 20px;
+		}
 	}
 </style>
