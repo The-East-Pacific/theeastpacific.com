@@ -6,17 +6,21 @@
 	const tools = [
 		{
 			id: 'passport',
+			index: 'LIVE NOW',
 			name: 'Urth Passport',
-			badge: 'Next up',
-			badgeClass: 'badge-next',
-			body: 'The first tool built for people who have no nation, no wiki page, and no idea where to begin. A two-minute quiz matches what someone enjoys to nations, regions and roles worth exploring — including roles that are not “found a nation.” No account, no signup, no writing required.',
-			status: 'In development. This is the next thing we want to put in front of newcomers.'
+			badge: 'Live preview',
+			badgeClass: 'badge-live',
+			body: 'The first tool built for people who have no nation, no wiki page, and no idea where to begin. A two-minute quiz matches what someone enjoys to nations, regions and roles worth exploring — including roles that are not “found a nation.” No account, no signup, no writing, and it runs entirely in the browser.',
+			status: 'Live in the preview. Start with the two-minute quiz.',
+			href: '/passport',
+			linkLabel: 'Take the Urth Passport'
 		},
 		{
 			id: 'snapshot',
+			index: 'PILOT',
 			name: 'Urth Snapshot',
 			badge: 'Pilot preview',
-			badgeClass: 'badge-live',
+			badgeClass: 'badge-next',
 			body: 'A source-linked reference for Urth’s nations and territories. The first pilot covers eight TEPwiki pages: Free Pax States, Packilvania, Great Morstaybishlia, Tarseen, Iseul, Hoopland, Kuter Kebir and East Gemica. Every value keeps its raw infobox text and revision link; arithmetic and format checks raise questions instead of changing data.',
 			status: 'Pilot open for review. Values are not approved canon yet.',
 			href: '/snapshot',
@@ -24,6 +28,7 @@
 		},
 		{
 			id: 'founding-office',
+			index: 'LATER',
 			name: 'Founding Office',
 			badge: 'In design',
 			badgeClass: 'badge-plan',
@@ -32,6 +37,7 @@
 		},
 		{
 			id: 'chronicle',
+			index: 'LATER',
 			name: 'The Chronicle',
 			badge: 'In design',
 			badgeClass: 'badge-plan',
@@ -40,6 +46,7 @@
 		},
 		{
 			id: 'conlang-forge',
+			index: 'LATER',
 			name: 'Conlang Forge',
 			badge: 'Exploring',
 			badgeClass: 'badge-plan',
@@ -74,8 +81,8 @@
 				public sources, visible review, and a small enough footprint that you can check our work.
 			</p>
 			<div class="head-actions">
-				<a class="btn btn-dark btn-sm" href="/snapshot">Open the pilot preview</a>
-				<a class="btn btn-light btn-sm" href="/">Back to Urth</a>
+				<a class="btn btn-yellow btn-sm" href="/passport">Take the Urth Passport</a>
+				<a class="btn btn-light btn-sm" href="/snapshot">Open the pilot preview</a>
 			</div>
 		</div>
 	</section>
@@ -134,8 +141,8 @@
 					<span class="rule-num">06</span>
 					<h3>Works with the model switched off</h3>
 					<p>
-						The pilot build is deterministic code and calls no language model at all. The tools should
-						remain useful even if every model-assisted feature is removed.
+						Urth Passport and the Snapshot pilot are deterministic code and call no language model at
+						all. The tools should remain useful even if every model-assisted feature is removed.
 					</p>
 				</article>
 			</div>
@@ -147,15 +154,16 @@
 			<span class="urth-kicker">Status</span>
 			<h2 class="section-title">What exists, and what comes next.</h2>
 			<p class="section-lede">
-				The order is deliberate: build the newcomer on-ramp first, then the nation-building and
-				historical tools that sit on top of the same source-linked data.
+				The newcomer on-ramp comes first: Urth Passport is live in the preview. Urth Snapshot is the
+				source-linked data layer underneath the rest, and the nation-building and history tools wait
+				until both are reviewed and useful.
 			</p>
 			<div class="status-list">
 				{#each tools as tool}
 					<article class="tool-row" id={tool.id}>
 						<div class="tool-row-head">
 							<div>
-								<span class="tool-index">{tool.id === 'passport' ? 'FIRST' : tool.id === 'snapshot' ? 'LIVE' : 'LATER'}</span>
+								<span class="tool-index">{tool.index}</span>
 								<h3>{tool.name}</h3>
 							</div>
 							<span class="urth-badge {tool.badgeClass}">{tool.badge}</span>
@@ -244,8 +252,8 @@
 				</p>
 			</div>
 			<div class="closing-actions">
-				<a class="btn btn-yellow" href="/snapshot">Open the pilot preview</a>
-				<a class="btn btn-light" href="https://forum.theeastpacific.com" target="_blank" rel="noopener">TEP Forum ↗</a>
+				<a class="btn btn-yellow" href="/passport">Take the Urth Passport</a>
+				<a class="btn btn-light" href="/snapshot">Open the pilot preview</a>
 			</div>
 		</div>
 	</section>

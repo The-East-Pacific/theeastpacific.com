@@ -4,6 +4,7 @@
 
 	const links = [
 		{ href: '/', label: 'Home' },
+		{ href: '/passport', label: 'Passport' },
 		{ href: '/snapshot', label: 'Urth Snapshot' },
 		{ href: '/how-it-works', label: 'How it works' }
 	];

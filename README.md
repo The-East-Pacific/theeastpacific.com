@@ -8,7 +8,7 @@ SvelteKit monorepo for TEP's main websites.
 - `apps/portal` - tep.one (TEP Hub)
 - `apps/network` - tep.network (Tep Network)
 - `apps/ledger` - ledger.theeastpacific.com (public Discord archive)
-- `apps/urth` - urth.tep.one (Urth tools preview, password-gated)
+- `apps/urth` - urth.tep.one (Urth Passport + Urth Snapshot pilot preview, password-gated)
 - `packages/ui` - shared colors, fonts and site components
 
 Brand colors and typography: https://tep.one/brand

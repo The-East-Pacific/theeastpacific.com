@@ -24,13 +24,14 @@
 		{
 			name: 'Urth Passport',
 			kicker: 'For newcomers',
-			badge: 'Next up',
-			badgeClass: 'badge-next',
+			badge: 'Live preview',
+			badgeClass: 'badge-live',
 			summary: 'Find your place in Urth in about two minutes.',
 			detail:
-				'A short quiz that matches what you enjoy to nations, regions and roles worth exploring. No account, no nation, no wiki editing — and you do not have to arrive as a ruler.',
+				'Five quick choices match what you enjoy to three places and three roles worth exploring. No account, no nation, no wiki editing — and you do not have to arrive as a ruler.',
+			href: '/passport',
 			featured: true,
-			action: 'In development — the first newcomer tool'
+			action: 'Take the Urth Passport'
 		},
 		{
 			name: 'Urth Snapshot',
@@ -81,20 +82,30 @@
 		{
 			num: '01',
 			title: 'Find your corner',
-			body: 'Urth Passport will ask what you enjoy — politics, trade, court intrigue, exploration, a quiet character scene — and point you to places and roles worth a look. No signup. No nation required.',
-			tag: 'Next up'
+			body: 'Urth Passport asks what you enjoy — politics, trade, court intrigue, exploration, a quiet character scene — and points you to three places and three roles worth a look. No signup. No nation required.',
+			tag: 'Start here',
+			badgeClass: 'badge-next',
+			href: '/passport',
+			linkLabel: 'Take the two-minute quiz'
 		},
 		{
 			num: '02',
 			title: 'Meet the world',
 			body: 'Browse Urth Snapshot’s pilot profiles to see who is who, what is known, and what still needs a volunteer’s eyes. Every fact links back to its TEPwiki source.',
-			tag: 'Pilot open'
+			tag: 'Pilot open',
+			badgeClass: 'badge-live',
+			href: '/snapshot',
+			linkLabel: 'Open the pilot preview'
 		},
 		{
 			num: '03',
 			title: 'Step onto the map',
 			body: 'Open Urth Atlas to explore the political map, terrain, cities and measurements. When you are ready, the forum and Discord are there — at your pace, not as a prerequisite.',
-			tag: 'Open now'
+			tag: 'Open now',
+			badgeClass: 'badge-plan',
+			href: 'https://atlas.urthmaps.com/',
+			external: true,
+			linkLabel: 'Open Urth Atlas'
 		}
 	];
 </script>
@@ -124,11 +135,12 @@
 					it, and join the story — without needing to know where to start.
 				</p>
 				<div class="hero-actions">
-					<a class="btn btn-yellow" href="/snapshot">Explore the pilot preview</a>
-					<a class="btn btn-light" href="/how-it-works">How the tools work</a>
+					<a class="btn btn-yellow" href="/passport">Take the Urth Passport</a>
+					<a class="btn btn-light" href="/snapshot">Explore the pilot preview</a>
 				</div>
 				<p class="hero-note">
-					New here? <strong>Urth Passport</strong> — a two-minute way in — is the next tool we are building.
+					Two minutes, no signup, no nation required. Or read
+					<a class="urth-link" href="/how-it-works">how the tools work</a>.
 				</p>
 			</div>
 
@@ -168,10 +180,18 @@
 					<article class="step">
 						<div class="step-top">
 							<span class="step-num">{step.num}</span>
-							<span class="urth-badge {step.num === '01' ? 'badge-next' : step.num === '02' ? 'badge-live' : 'badge-plan'}">{step.tag}</span>
+							<span class="urth-badge {step.badgeClass}">{step.tag}</span>
 						</div>
 						<h3>{step.title}</h3>
 						<p>{step.body}</p>
+						<a
+							class="step-link"
+							href={step.href}
+							target={step.external ? '_blank' : undefined}
+							rel={step.external ? 'noopener' : undefined}
+						>
+							{step.linkLabel} <span aria-hidden="true">→</span>
+						</a>
 					</article>
 				{/each}
 			</div>
@@ -258,16 +278,16 @@
 	<section class="closing">
 		<div class="container closing-inner">
 			<div>
-				<span class="urth-kicker">The next step</span>
-				<h2 class="section-title">Not sure where you fit? That’s the point.</h2>
+				<span class="urth-kicker">Start here</span>
+				<h2 class="section-title">Not sure where you fit? That’s what the Passport is for.</h2>
 				<p class="section-lede">
-					Urth Passport is being designed for exactly that feeling. Until it is ready, explore the
-					pilot and the map — or read how the tools are meant to work.
+					Five quick choices, three places, three roles — no signup and nothing to write. Or read how
+					the tools are meant to work and why they are built carefully.
 				</p>
 			</div>
 			<div class="closing-actions">
-				<a class="btn btn-yellow" href="/how-it-works">How the tools work</a>
-				<a class="btn btn-dark" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Open Urth Atlas ↗</a>
+				<a class="btn btn-yellow" href="/passport">Take the Urth Passport</a>
+				<a class="btn btn-dark" href="/how-it-works">How the tools work</a>
 			</div>
 		</div>
 	</section>
@@ -343,10 +363,6 @@
 	.hero-note {
 		font-size: 12.5px;
 		color: var(--muted);
-	}
-
-	.hero-note strong {
-		color: var(--ink);
 	}
 
 	.hero-card {
@@ -485,6 +501,8 @@
 	}
 
 	.step {
+		display: flex;
+		flex-direction: column;
 		padding: 22px 20px 24px;
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
@@ -518,6 +536,21 @@
 		color: var(--muted);
 		font-size: 13px;
 		line-height: 1.65;
+	}
+
+	.step-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 14px;
+		color: var(--green);
+		font-size: 12px;
+		font-weight: 800;
+	}
+
+	.step-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.toolkit {
