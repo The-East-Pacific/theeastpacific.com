@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-29T19:41:47.500Z",
+  "updated": "2026-12-30T05:22:36.232Z",
   "source": "https://forum.theeastpacific.com/latest.rss",
   "items": [
+    {
+      "title": "[JUDICIAL REVIEW] Disclosure Powers of the Archon",
+      "url": "https://forum.theeastpacific.com/t/judicial-review-disclosure-powers-of-the-archon/20332",
+      "author": "Dremaur",
+      "date": "2026-12-30"
+    },
     {
       "title": "ChatTEP Community Assistant: let's chat about it.",
       "url": "https://forum.theeastpacific.com/t/chattep-community-assistant-lets-chat-about-it/20327",
@@ -55,12 +61,6 @@
       "url": "https://forum.theeastpacific.com/t/passed-communicable-disease-notification-act/20312",
       "author": "Bai_Lung",
       "date": "2026-12-19"
-    },
-    {
-      "title": "[DEFEATED] Universal Emergency Number Act",
-      "url": "https://forum.theeastpacific.com/t/defeated-universal-emergency-number-act/20309",
-      "author": "Bai_Lung",
-      "date": "2026-12-18"
     }
   ]
 }
