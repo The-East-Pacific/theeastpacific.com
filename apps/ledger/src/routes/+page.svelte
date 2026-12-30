@@ -113,9 +113,12 @@
 	let advOpen = $state(false);
 	let recent = $state<RecentSearch[]>([]);
 	let channelOptions = $state<ChannelOption[]>([]);
+	let channelOpen = $state(false);
+	let channelActiveIndex = $state(-1);
 	let copied = $state(false);
 
 	let qInput: HTMLInputElement;
+	let channelWrap: HTMLDivElement;
 	let requestSeq = 0;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let recentTimer: ReturnType<typeof setTimeout> | undefined;
@@ -155,6 +158,14 @@
 	});
 
 	const activeHighlight = $derived(plainTerms(activeQuery));
+
+	const filteredChannels = $derived.by(() => {
+		const term = inChannel.trim().toLowerCase();
+		const matches = term
+			? channelOptions.filter((option) => option.channel.toLowerCase().includes(term))
+			: channelOptions;
+		return matches.slice(0, 60);
+	});
 
 	const activeFilters = $derived.by(() => {
 		const chips: FilterChip[] = [];
@@ -487,10 +498,62 @@
 		runSearch();
 	}
 
-	function applyChannel(channel: string) {
+	function chooseChannel(channel: string) {
 		inChannel = channel;
+		channelOpen = false;
+		channelActiveIndex = -1;
 		page = 1;
 		runSearch();
+	}
+
+	function applyChannel(channel: string) {
+		chooseChannel(channel);
+	}
+
+	function handleChannelFocus() {
+		channelOpen = true;
+		channelActiveIndex = -1;
+	}
+
+	function handleChannelInput() {
+		channelOpen = true;
+		channelActiveIndex = -1;
+		handleInput();
+	}
+
+	function handleChannelKeydown(event: KeyboardEvent) {
+		const count = filteredChannels.length;
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			channelOpen = true;
+			if (count > 0) {
+				channelActiveIndex = (channelActiveIndex + 1 + count) % count;
+			}
+		} else if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			channelOpen = true;
+			if (count > 0) {
+				channelActiveIndex = channelActiveIndex <= 0 ? count - 1 : channelActiveIndex - 1;
+			}
+		} else if (
+			event.key === 'Enter' &&
+			channelOpen &&
+			channelActiveIndex >= 0 &&
+			filteredChannels[channelActiveIndex]
+		) {
+			event.preventDefault();
+			chooseChannel(filteredChannels[channelActiveIndex].channel);
+		} else if (event.key === 'Escape') {
+			channelOpen = false;
+			channelActiveIndex = -1;
+		}
+	}
+
+	function handleWindowPointerDown(event: PointerEvent) {
+		if (channelWrap && !channelWrap.contains(event.target as Node)) {
+			channelOpen = false;
+			channelActiveIndex = -1;
+		}
 	}
 
 	async function loadChannels() {
@@ -647,9 +710,11 @@
 		loadChannels();
 		loadStats();
 		window.addEventListener('keydown', handleGlobalKeydown);
+		window.addEventListener('pointerdown', handleWindowPointerDown);
 		if (composedQuery.trim()) runSearch();
 		return () => {
 			window.removeEventListener('keydown', handleGlobalKeydown);
+			window.removeEventListener('pointerdown', handleWindowPointerDown);
 			clearTimeout(timer);
 			clearTimeout(recentTimer);
 			clearTimeout(copiedTimer);
@@ -733,24 +798,60 @@
 			{/each}
 		</select>
 
-		<input
-			id="fIn"
-			class="channel-input"
-			type="text"
-			list="channel-options"
-			placeholder="All channels"
-			aria-label="Filter by channel"
-			autocomplete="off"
-			bind:value={inChannel}
-			oninput={handleInput}
-		/>
-		<datalist id="channel-options">
-			{#each channelOptions as option}
-				<option value={option.channel}>
-					{option.channel} ({formatNumber(option.messages)})
-				</option>
-			{/each}
-		</datalist>
+		<div class="channel-combo" bind:this={channelWrap}>
+			<input
+				id="fIn"
+				class="channel-input"
+				type="text"
+				placeholder="All channels"
+				aria-label="Filter by channel"
+				role="combobox"
+				aria-autocomplete="list"
+				aria-expanded={channelOpen}
+				aria-controls="channel-menu"
+				autocomplete="off"
+				bind:value={inChannel}
+				onfocus={handleChannelFocus}
+				oninput={handleChannelInput}
+				onkeydown={handleChannelKeydown}
+			/>
+			{#if channelOpen}
+				<div class="channel-menu" id="channel-menu" role="listbox">
+					<button
+						type="button"
+						class="channel-option channel-option-all"
+						role="option"
+						aria-selected={!inChannel}
+						onmousedown={(event) => event.preventDefault()}
+						onclick={() => chooseChannel('')}
+					>
+						<span>All channels</span>
+					</button>
+					{#each filteredChannels as option, index (option.channel)}
+						<button
+							type="button"
+							class="channel-option"
+							class:active={index === channelActiveIndex}
+							role="option"
+							aria-selected={inChannel === option.channel}
+							onmousedown={(event) => event.preventDefault()}
+							onclick={() => chooseChannel(option.channel)}
+						>
+							<span class="channel-option-name">{option.channel}</span>
+							<span class="channel-option-count">{formatNumber(option.messages)}</span>
+						</button>
+					{:else}
+						<div class="channel-no-match">
+							{#if inChannel.trim()}
+								No channels match &ldquo;{inChannel.trim()}&rdquo;
+							{:else}
+								Channel suggestions unavailable. Type a channel name to filter.
+							{/if}
+						</div>
+					{/each}
+				</div>
+			{/if}
+		</div>
 
 		<button type="submit">Search</button>
 	</form>
@@ -1223,8 +1324,7 @@
 		}
 	}
 
-	.searchcard select,
-	.searchcard .channel-input {
+	.searchcard select {
 		flex: 1 1 150px;
 		height: 48px;
 		padding: 0 12px;
@@ -1236,14 +1336,102 @@
 		outline: none;
 	}
 
-	.searchcard .channel-input::placeholder {
+	.channel-combo {
+		position: relative;
+		flex: 1 1 170px;
+		min-width: 0;
+	}
+
+	.channel-combo .channel-input {
+		width: 100%;
+		height: 48px;
+		padding: 0 12px;
+		font-size: 13.5px;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		background: var(--paper);
+		color: var(--ink);
+		outline: none;
+		transition:
+			border-color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.channel-combo .channel-input::placeholder {
 		color: #958c90;
 	}
 
-	.searchcard .channel-input:focus {
+	.channel-combo .channel-input:focus {
 		border-color: var(--green);
 		background: #fff;
 		box-shadow: 0 0 0 3px rgba(26, 111, 52, 0.12);
+	}
+
+	.channel-menu {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		right: 0;
+		z-index: 30;
+		min-width: 260px;
+		max-height: 320px;
+		overflow-y: auto;
+		padding: 5px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: #fff;
+		box-shadow: 0 22px 50px -26px rgba(40, 31, 36, 0.45);
+	}
+
+	.channel-option {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 9px 10px;
+		border: 0;
+		border-radius: 8px;
+		background: transparent;
+		color: var(--ink);
+		font-size: 13px;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.channel-option:hover,
+	.channel-option.active {
+		background: var(--soft);
+	}
+
+	.channel-option-all {
+		margin-bottom: 3px;
+		border-bottom: 1px solid var(--line);
+		border-radius: 8px 8px 0 0;
+		font-weight: 600;
+	}
+
+	.channel-option[aria-selected='true'] {
+		color: var(--green2);
+		font-weight: 600;
+	}
+
+	.channel-option-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.channel-option-count {
+		flex: none;
+		color: var(--muted);
+		font-size: 10.5px;
+	}
+
+	.channel-no-match {
+		padding: 12px 10px;
+		color: var(--muted);
+		font-size: 12px;
 	}
 
 	.searchcard button[type='submit'] {
