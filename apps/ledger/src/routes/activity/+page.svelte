@@ -21,10 +21,13 @@
 		month: string;
 		total: number;
 		byBranch: Record<string, number>;
+		bySub?: Record<string, number>;
+		byBranchSub?: Record<string, number>;
 	}
 
 	interface ActivityData {
 		branches: string[];
+		subs?: string[];
 		months: ActivityMonth[];
 	}
 
@@ -74,6 +77,8 @@
 	let activity = $state<ActivityData | null>(null);
 	let activityState = $state<'loading' | 'ready' | 'error'>('loading');
 	let graphMode = $state<'month' | 'year'>('month');
+	let branchFilter = $state('all');
+	let subFilter = $state('all');
 	let hoveredBar = $state<string | null>(null);
 
 	function pretty(value?: string) {
@@ -102,20 +107,59 @@
 		return `${MONTH_NAMES[Number(month) - 1]} '${year.slice(2)}`;
 	}
 
-	function buildActivitySeries(data: ActivityData | null, mode: 'month' | 'year'): ActivityPoint[] {
+	function monthCounts(
+		data: ActivityData,
+		bin: ActivityMonth | undefined,
+		branchValue: string,
+		subValue: string
+	): { total: number; byBranch: Record<string, number> } {
+		if (!bin) return { total: 0, byBranch: {} };
+
+		if (branchValue !== 'all') {
+			const count =
+				subValue !== 'all'
+					? (bin.byBranchSub?.[`${branchValue}|${subValue}`] ?? 0)
+					: (bin.byBranch?.[branchValue] ?? 0);
+			return { total: count, byBranch: count ? { [branchValue]: count } : {} };
+		}
+
+		if (subValue !== 'all') {
+			const byBranch: Record<string, number> = {};
+			let total = 0;
+			for (const branch of data.branches) {
+				const count = bin.byBranchSub?.[`${branch}|${subValue}`] ?? 0;
+				if (count) {
+					byBranch[branch] = count;
+					total += count;
+				}
+			}
+			return { total, byBranch };
+		}
+
+		return { total: bin.total, byBranch: bin.byBranch ?? {} };
+	}
+
+	function buildActivitySeries(
+		data: ActivityData | null,
+		mode: 'month' | 'year',
+		branchValue: string,
+		subValue: string
+	): ActivityPoint[] {
 		if (!data?.months?.length) return [];
 
 		if (mode === 'year') {
 			const totals = new Map<string, ActivityPoint>();
 			for (const bin of data.months) {
 				const year = bin.month.slice(0, 4);
+				const counts = monthCounts(data, bin, branchValue, subValue);
+				if (!counts.total) continue;
 				let entry = totals.get(year);
 				if (!entry) {
 					entry = { key: year, label: year, total: 0, byBranch: {} };
 					totals.set(year, entry);
 				}
-				entry.total += bin.total;
-				for (const [branch, count] of Object.entries(bin.byBranch)) {
+				entry.total += counts.total;
+				for (const [branch, count] of Object.entries(counts.byBranch)) {
 					entry.byBranch[branch] = (entry.byBranch[branch] ?? 0) + count;
 				}
 			}
@@ -138,12 +182,12 @@
 
 		while (year < lastYear || (year === lastYear && month <= lastMonth)) {
 			const key = `${year}-${String(month).padStart(2, '0')}`;
-			const bin = byMonth.get(key);
+			const counts = monthCounts(data, byMonth.get(key), branchValue, subValue);
 			out.push({
 				key,
 				label: key,
-				total: bin?.total ?? 0,
-				byBranch: bin?.byBranch ?? {}
+				total: counts.total,
+				byBranch: counts.byBranch
 			});
 			month++;
 			if (month > 12) {
@@ -154,18 +198,37 @@
 		return out;
 	}
 
-	const activitySeries = $derived.by(() => buildActivitySeries(activity, graphMode));
+	const subOptions = $derived(activity?.subs ?? []);
+
+	const activitySeries = $derived.by(() =>
+		buildActivitySeries(activity, graphMode, branchFilter, subFilter)
+	);
+
+	const summary = $derived.by(() => {
+		if (!activitySeries.length) return null;
+		const total = activitySeries.reduce((sum, point) => sum + point.total, 0);
+		const peak = activitySeries.reduce(
+			(best, point) => (point.total > best.total ? point : best),
+			activitySeries[0]
+		);
+		return {
+			total,
+			peak,
+			average: Math.round(total / activitySeries.length),
+			period: graphMode === 'month' ? 'month' : 'year'
+		};
+	});
 
 	const chart = $derived.by(() => {
 		const data = activity;
 		if (!data || !activitySeries.length) return null;
 
-		const width = 900;
-		const height = 232;
-		const top = 14;
-		const bottom = 28;
-		const left = 42;
-		const right = 8;
+		const width = 1160;
+		const height = 420;
+		const top = 18;
+		const bottom = 36;
+		const left = 54;
+		const right = 12;
 		const plotW = width - left - right;
 		const plotH = height - top - bottom;
 		const maxTotal = Math.max(...activitySeries.map((point) => point.total), 1);
@@ -179,7 +242,7 @@
 		for (let value = 0; value <= yMax + step * 0.001; value += step) ticks.push(value);
 
 		const slotW = plotW / activitySeries.length;
-		const barW = Math.max(1.4, Math.min(28, slotW * 0.74));
+		const barW = Math.max(1.6, Math.min(36, slotW * 0.74));
 
 		const bars: ChartBar[] = activitySeries.map((point, index) => {
 			const x = left + index * slotW + (slotW - barW) / 2;
@@ -247,6 +310,16 @@
 		hoveredBar = null;
 	}
 
+	function setBranchFilter(value: string) {
+		branchFilter = value;
+		hoveredBar = null;
+	}
+
+	function setSubFilter(value: string) {
+		subFilter = value;
+		hoveredBar = null;
+	}
+
 	onMount(() => {
 		loadActivity();
 	});
@@ -304,6 +377,80 @@
 				</div>
 			</div>
 
+			<div class="filter-panel">
+				<div class="filter-row">
+					<span class="filter-label">Branch</span>
+					<div class="filter-chips" role="group" aria-label="Filter activity by branch">
+						<button
+							type="button"
+							class:active={branchFilter === 'all'}
+							onclick={() => setBranchFilter('all')}
+						>
+							All branches
+						</button>
+						{#each activity.branches as branch, index (branch)}
+							<button
+								type="button"
+								class:active={branchFilter === branch}
+								onclick={() => setBranchFilter(branch)}
+							>
+								<i style={`background:${branchColor(branch, index)}`}></i>
+								{pretty(branch)}
+							</button>
+						{/each}
+					</div>
+				</div>
+
+				{#if subOptions.length}
+					<div class="filter-row">
+						<span class="filter-label">Source</span>
+						<div class="filter-chips" role="group" aria-label="Filter activity by source">
+							<button
+								type="button"
+								class:active={subFilter === 'all'}
+								onclick={() => setSubFilter('all')}
+							>
+								All sources
+							</button>
+							{#each subOptions as option (option)}
+								<button
+									type="button"
+									class:active={subFilter === option}
+									onclick={() => setSubFilter(option)}
+								>
+									{pretty(option)}
+								</button>
+							{/each}
+						</div>
+					</div>
+				{/if}
+			</div>
+
+			{#if summary}
+				<div class="summary-grid">
+					<div class="summary-card">
+						<span>Messages in view</span>
+						<strong>{formatNumber(summary.total)}</strong>
+					</div>
+					<div class="summary-card">
+						<span>Peak {summary.period}</span>
+						<strong>{formatNumber(summary.peak.total)}</strong>
+						<small>
+							{summary.peak.total > 0
+								? graphMode === 'month'
+									? formatMonthLabel(summary.peak.label)
+									: summary.peak.label
+								: 'No activity'}
+						</small>
+					</div>
+					<div class="summary-card">
+						<span>Average per {summary.period}</span>
+						<strong>{formatNumber(summary.average)}</strong>
+					</div>
+				</div>
+			{/if}
+
+			{#if summary && summary.total > 0}
 			<div class="activity-readout" aria-live="polite">
 				{#if activeActivityBar}
 					<strong>{activeActivityBar.displayLabel}</strong>
@@ -377,13 +524,18 @@
 				</svg>
 			</div>
 
-			<div class="activity-legend" aria-label="Branches">
-				{#each activity.branches as branch, index (branch)}
-					<span class="legend-item">
-						<i style={`background:${branchColor(branch, index)}`}></i>{pretty(branch)}
-					</span>
-				{/each}
-			</div>
+			{#if branchFilter === 'all'}
+				<div class="activity-legend" aria-label="Branches">
+					{#each activity.branches as branch, index (branch)}
+						<span class="legend-item">
+							<i style={`background:${branchColor(branch, index)}`}></i>{pretty(branch)}
+						</span>
+					{/each}
+				</div>
+			{/if}
+			{:else}
+				<div class="no-activity">No messages for this branch and source selection.</div>
+			{/if}
 		</section>
 	{/if}
 </main>
@@ -393,7 +545,7 @@
 <style>
 	main {
 		width: 100%;
-		max-width: 980px;
+		max-width: 1180px;
 		margin: 0 auto;
 		padding: 0 var(--gutter) 64px;
 	}
@@ -487,7 +639,7 @@
 	}
 
 	.activity {
-		padding: 20px;
+		padding: 22px;
 		background: #fff;
 		border: 1px solid var(--line);
 		border-radius: 16px;
@@ -496,7 +648,7 @@
 
 	@media (min-width: 768px) {
 		.activity {
-			padding: 24px;
+			padding: 30px;
 		}
 	}
 
@@ -522,6 +674,122 @@
 		color: var(--muted);
 		font-size: 12.5px;
 		line-height: 1.6;
+	}
+
+	.filter-panel {
+		display: grid;
+		gap: 12px;
+		margin-top: 20px;
+		padding-top: 18px;
+		border-top: 1px solid var(--line);
+	}
+
+	.filter-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+	}
+
+	.filter-label {
+		width: 58px;
+		flex: none;
+		color: var(--muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.filter-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.filter-chips button {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 11px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--muted);
+		font-size: 11.5px;
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			background-color 140ms ease,
+			border-color 140ms ease,
+			color 140ms ease;
+	}
+
+	.filter-chips button:hover {
+		border-color: var(--ink);
+		color: var(--ink);
+	}
+
+	.filter-chips button.active {
+		border-color: var(--green);
+		background: var(--green);
+		color: #f2f2f0;
+	}
+
+	.filter-chips button i {
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		border-radius: 2px;
+		flex: none;
+	}
+
+	.summary-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 10px;
+		margin-top: 18px;
+	}
+
+	.summary-card {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 12px 14px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--paper);
+	}
+
+	.summary-card span {
+		color: var(--muted);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.summary-card strong {
+		color: var(--ink);
+		font-size: 22px;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+	}
+
+	.summary-card small {
+		color: var(--muted);
+		font-size: 11px;
+	}
+
+	.no-activity {
+		margin-top: 18px;
+		padding: 32px 18px;
+		border: 1px dashed var(--line);
+		border-radius: 12px;
+		color: var(--muted);
+		font-size: 13px;
+		text-align: center;
 	}
 
 	.graph-toggle {
@@ -600,12 +868,15 @@
 	}
 
 	.chart-wrap {
-		margin-top: 10px;
+		margin-top: 12px;
+		overflow-x: auto;
+		padding-bottom: 4px;
 	}
 
 	.activity-chart {
 		display: block;
 		width: 100%;
+		min-width: 760px;
 		height: auto;
 		overflow: visible;
 	}
@@ -618,7 +889,7 @@
 	.axis-label {
 		fill: var(--muted);
 		font-family: var(--font-body);
-		font-size: 10px;
+		font-size: 13px;
 	}
 
 	.bar {
@@ -643,8 +914,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 6px 14px;
-		margin-top: 8px;
+		margin-top: 10px;
 		color: var(--muted);
-		font-size: 11px;
+		font-size: 12px;
 	}
 </style>
