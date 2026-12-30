@@ -559,7 +559,7 @@
 
 	async function loadChannels() {
 		try {
-			const res = await fetch(CHANNELS_URL);
+			const res = await fetch(`${CHANNELS_URL}?t=${Date.now()}`, { cache: 'no-store' });
 			if (!res.ok) return;
 			const data = await res.json();
 			if (Array.isArray(data)) {

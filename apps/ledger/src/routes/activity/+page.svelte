@@ -292,7 +292,7 @@
 	async function loadActivity() {
 		activityState = 'loading';
 		try {
-			const res = await fetch(ACTIVITY_URL);
+			const res = await fetch(`${ACTIVITY_URL}?t=${Date.now()}`, { cache: 'no-store' });
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			const data = await res.json();
 			if (!data || !Array.isArray(data.branches) || !Array.isArray(data.months)) {
