@@ -337,12 +337,8 @@
 <SiteHeader name="TEP Ledger" label="Public Archive" {links} active="" />
 
 <main>
-	<section class="hero">
-		<a class="back-link" href="/">&larr; Search the Ledger</a>
-		<span class="hero-kicker"><span class="dot"></span>Public archive</span>
-		<h1>Message <span>activity.</span></h1>
-		<p>Messages recorded over time across the public archive, stacked by branch.</p>
-	</section>
+	<a class="back-link" href="/">&larr; Search the Ledger</a>
+
 
 	{#if activityState === 'error'}
 		<div class="activity-message">
@@ -355,14 +351,7 @@
 		</div>
 	{:else}
 		<section class="activity" aria-label="Message activity chart">
-			<div class="activity-head">
-				<div>
-					<h2>Archive activity.</h2>
-					<p>
-						Messages recorded per {graphMode === 'month' ? 'month' : 'year'} across the
-						archive, stacked by branch.
-					</p>
-				</div>
+			<div class="activity-toolbar">
 				<div class="graph-toggle" role="group" aria-label="Activity grouping">
 					<button
 						type="button"
@@ -554,16 +543,6 @@
 		padding: 0 var(--gutter) 64px;
 	}
 
-	.hero {
-		padding: 40px 0 24px;
-	}
-
-	@media (min-width: 768px) {
-		.hero {
-			padding: 56px 0 28px;
-		}
-	}
-
 	.back-link {
 		display: inline-block;
 		margin-bottom: 18px;
@@ -574,48 +553,6 @@
 
 	.back-link:hover {
 		color: var(--ink);
-	}
-
-	.hero-kicker {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 5px 12px;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		background: #fff;
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		line-height: 1;
-	}
-
-	.hero-kicker .dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--green);
-		flex: none;
-	}
-
-	.hero h1 {
-		margin-top: 16px;
-		font-size: clamp(42px, 9vw, 68px);
-		line-height: 0.84;
-		letter-spacing: -0.045em;
-	}
-
-	.hero h1 span {
-		color: var(--green);
-	}
-
-	.hero p {
-		max-width: 590px;
-		margin-top: 16px;
-		color: var(--muted);
-		font-size: 14.5px;
-		line-height: 1.65;
 	}
 
 	.activity-message {
@@ -656,144 +593,10 @@
 		}
 	}
 
-	.activity-head {
+	.activity-toolbar {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 16px;
-	}
-
-	.activity h2 {
-		font-family: var(--font-display);
-		font-size: clamp(24px, 3vw, 32px);
-		font-weight: 900;
-		line-height: 0.95;
-		letter-spacing: -0.03em;
-	}
-
-	.activity-head p {
-		max-width: 560px;
-		margin-top: 8px;
-		color: var(--muted);
-		font-size: 12.5px;
-		line-height: 1.6;
-	}
-
-	.filter-panel {
-		display: grid;
-		gap: 12px;
-		margin-top: 20px;
-		padding-top: 18px;
-		border-top: 1px solid var(--line);
-	}
-
-	.filter-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 8px 12px;
-	}
-
-	.filter-label {
-		width: 58px;
-		flex: none;
-		color: var(--muted);
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-
-	.filter-chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-	}
-
-	.filter-chips button {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		padding: 6px 11px;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		background: var(--paper);
-		color: var(--muted);
-		font-size: 11.5px;
-		font-weight: 600;
-		cursor: pointer;
-		transition:
-			background-color 140ms ease,
-			border-color 140ms ease,
-			color 140ms ease;
-	}
-
-	.filter-chips button:hover {
-		border-color: var(--ink);
-		color: var(--ink);
-	}
-
-	.filter-chips button.active {
-		border-color: var(--green);
-		background: var(--green);
-		color: #f2f2f0;
-	}
-
-	.filter-chips button i {
-		display: inline-block;
-		width: 8px;
-		height: 8px;
-		border-radius: 2px;
-		flex: none;
-	}
-
-	.summary-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-		gap: 10px;
-		margin-top: 18px;
-	}
-
-	.summary-card {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		padding: 12px 14px;
-		border: 1px solid var(--line);
-		border-radius: 12px;
-		background: var(--paper);
-	}
-
-	.summary-card span {
-		color: var(--muted);
-		font-size: 10px;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.summary-card strong {
-		color: var(--ink);
-		font-size: 22px;
-		font-weight: 600;
-		letter-spacing: -0.03em;
-		line-height: 1.1;
-	}
-
-	.summary-card small {
-		color: var(--muted);
-		font-size: 11px;
-	}
-
-	.no-activity {
-		margin-top: 18px;
-		padding: 32px 18px;
-		border: 1px dashed var(--line);
-		border-radius: 12px;
-		color: var(--muted);
-		font-size: 13px;
-		text-align: center;
+		justify-content: flex-end;
+		margin-bottom: 14px;
 	}
 
 	.graph-toggle {

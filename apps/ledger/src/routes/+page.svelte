@@ -735,7 +735,6 @@
 
 <main>
 	<section class="hero">
-		<span class="hero-kicker"><span class="dot"></span>Public archive</span>
 		<h1>Search the <span>Ledger.</span></h1>
 		<p>Public Discord messages from across The East Pacific community, archived and searchable.</p>
 		<a class="hero-link" href="/activity">View message activity <span aria-hidden="true">&rarr;</span></a>
@@ -1168,29 +1167,6 @@
 		.hero {
 			padding: 64px 0 8px;
 		}
-	}
-
-	.hero-kicker {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 5px 12px;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		background: #fff;
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		line-height: 1;
-	}
-
-	.hero-kicker .dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--green);
-		flex: none;
 	}
 
 	.hero h1 {
