@@ -214,8 +214,8 @@
 		<section class="group" id={group.id}>
 			<div class="container">
 				<div class="group-head">
-					<span class="eyebrow">{group.eyebrow}</span>
 					<h2>{group.title}</h2>
+					<span class="eyebrow">{group.eyebrow}</span>
 				</div>
 
 				<div class="tiles" class:four={group.columns === 4}>
