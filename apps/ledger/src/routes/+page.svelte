@@ -111,6 +111,7 @@
 	let activeQuery = $state('');
 	let searching = $state(false);
 	let errorMessage = $state('');
+	let advOpen = $state(false);
 	let recent = $state<RecentSearch[]>([]);
 	let channelOptions = $state<ChannelOption[]>([]);
 	let channelOpen = $state(false);
@@ -182,6 +183,10 @@
 		if (pinned) chips.push({ key: 'pinned', label: `Pinned: ${pinned}` });
 		return chips;
 	});
+
+	const activeAdvancedCount = $derived(
+		[from, mentions, after, before, during, has, pinned].filter((value) => value.trim()).length
+	);
 
 	const statScope = $derived.by(() => {
 		if (!stats) return null;
@@ -281,6 +286,9 @@
 		has = url.searchParams.get('has') ?? '';
 		pinned = url.searchParams.get('pinned') ?? '';
 		page = parseInt(url.searchParams.get('page') ?? '1', 10) || 1;
+		if (from || mentions || inChannel || after || before || during || has || pinned) {
+			advOpen = true;
+		}
 	}
 
 	function writeUrl() {
@@ -846,7 +854,14 @@
 		<button type="submit">Search</button>
 		</div>
 
-			<div class="adv-grid">
+			<details class="adv" id="adv" bind:open={advOpen}>
+				<summary>
+					Advanced filters
+					{#if activeAdvancedCount}
+						<span class="count-badge">{activeAdvancedCount}</span>
+					{/if}
+				</summary>
+				<div class="adv-grid">
 				<label>
 					Author
 					<input
@@ -909,13 +924,14 @@
 						<option value="false">not pinned</option>
 					</select>
 				</label>
-			</div>
-			<div class="date-presets">
-				<span>Quick dates</span>
-				<button type="button" onclick={() => setDatePreset(7)}>Last 7 days</button>
-				<button type="button" onclick={() => setDatePreset(30)}>Last 30 days</button>
-				<button type="button" onclick={() => setDatePreset(null)}>This year</button>
-			</div>
+				</div>
+				<div class="date-presets">
+					<span>Quick dates</span>
+					<button type="button" onclick={() => setDatePreset(7)}>Last 7 days</button>
+					<button type="button" onclick={() => setDatePreset(30)}>Last 30 days</button>
+					<button type="button" onclick={() => setDatePreset(null)}>This year</button>
+				</div>
+			</details>
 	</form>
 
 	{#if recent.length && !activeFilters.length && !searching}
@@ -1196,7 +1212,7 @@
 
 	.search-field {
 		position: relative;
-		flex: 1 1 280px;
+		flex: 1 1 240px;
 		min-width: 0;
 		display: flex;
 		align-items: center;
@@ -1296,10 +1312,11 @@
 		}
 	}
 
-	.searchcard select {
-		flex: 1 1 150px;
+	.search-row select {
+		flex: 1 1 120px;
+		min-width: 0;
 		height: 48px;
-		padding: 0 12px;
+		padding: 0 10px;
 		font-size: 13.5px;
 		border: 1px solid var(--line);
 		border-radius: 10px;
@@ -1310,7 +1327,7 @@
 
 	.channel-combo {
 		position: relative;
-		flex: 1 1 170px;
+		flex: 1 1 140px;
 		min-width: 0;
 	}
 
@@ -1406,9 +1423,10 @@
 		font-size: 12px;
 	}
 
-	.searchcard button[type='submit'] {
+	.search-row button[type='submit'] {
+		flex: 0 0 auto;
 		height: 48px;
-		padding: 0 22px;
+		padding: 0 18px;
 		font-size: 14px;
 		font-weight: 600;
 		border: 0;
@@ -1419,12 +1437,12 @@
 		transition: background-color 160ms ease;
 	}
 
-	.searchcard button[type='submit']:hover {
+	.search-row button[type='submit']:hover {
 		background: var(--green2);
 	}
 
-	@media (max-width: 600px) {
-		.searchcard button[type='submit'] {
+	@media (max-width: 700px) {
+		.search-row button[type='submit'] {
 			flex: 1 1 100%;
 		}
 	}
@@ -1547,6 +1565,41 @@
 	}
 
 
+	.adv {
+		margin: 0;
+		padding-top: 2px;
+		border-top: 1px solid var(--line);
+	}
+
+	.adv summary {
+		cursor: pointer;
+		color: var(--muted);
+		font-size: 12.5px;
+		font-weight: 600;
+		padding: 8px 2px 2px;
+		user-select: none;
+		width: max-content;
+	}
+
+	.adv summary:hover {
+		color: var(--ink);
+	}
+
+	.count-badge {
+		display: inline-grid;
+		place-items: center;
+		min-width: 17px;
+		height: 17px;
+		margin-left: 5px;
+		padding: 0 5px;
+		border-radius: 999px;
+		background: var(--green);
+		color: #f2f2f0;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 1;
+	}
+
 	.tips summary {
 		cursor: pointer;
 		color: var(--muted);
@@ -1561,13 +1614,11 @@
 		color: var(--ink);
 	}
 
-
 	.adv-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
 		gap: 10px;
-		padding-top: 12px;
-		border-top: 1px solid var(--line);
+		padding-top: 10px;
 	}
 
 	.adv-grid label {
@@ -1600,6 +1651,7 @@
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 6px;
+		margin-top: 10px;
 		font-size: 11px;
 		color: var(--muted);
 	}
