@@ -137,25 +137,25 @@
 
 <style>
 	.hero {
-		padding: 56px 0 28px;
+		padding: 44px 0 24px;
 	}
 
 	@media (min-width: 900px) {
 		.hero {
-			padding: 80px 0 40px;
+			padding: 60px 0 32px;
 		}
 	}
 
 	.title {
-		font-size: clamp(44px, 12vw, 64px);
-		line-height: 0.82;
-		letter-spacing: -0.04em;
+		font-size: clamp(36px, 8vw, 48px);
+		line-height: 0.95;
+		letter-spacing: -0.035em;
 	}
 
 	@media (min-width: 900px) {
 		.title {
-			font-size: clamp(72px, 8vw, 104px);
-			letter-spacing: -0.05em;
+			font-size: clamp(44px, 5vw, 60px);
+			letter-spacing: -0.04em;
 		}
 	}
 
@@ -179,14 +179,16 @@
 		display: flex;
 		flex-direction: column;
 		padding: 24px;
-		border-radius: var(--radius-xl);
-		background: var(--ink);
-		color: var(--paper);
+		border: 1px solid var(--line);
+		border-left: 4px solid var(--green);
+		border-radius: 14px;
+		background: #fff;
+		color: var(--ink);
 	}
 
 	@media (min-width: 900px) {
 		.feature {
-			padding: 40px;
+			padding: 28px 32px;
 		}
 	}
 
@@ -201,34 +203,26 @@
 		color: var(--muted);
 	}
 
-	.feature .date {
-		color: rgba(255, 255, 255, 0.45);
-	}
-
 	.feature h2 {
-		margin-top: 40px;
-		max-width: 18ch;
-		font-size: clamp(32px, 8vw, 56px);
-		line-height: 0.9;
+		margin-top: 18px;
+		max-width: 24ch;
+		font-size: clamp(26px, 4vw, 38px);
+		line-height: 1.02;
 	}
 
 	.feature p {
-		margin-top: 16px;
-		max-width: 58ch;
-		color: rgba(255, 255, 255, 0.68);
+		margin-top: 12px;
+		max-width: 62ch;
+		color: var(--muted);
 		font-size: 14px;
 		line-height: 1.65;
 	}
 
 	.read {
-		margin-top: 20px;
+		margin-top: 16px;
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--green);
-	}
-
-	.feature .read {
-		color: var(--yellow);
 	}
 
 	.posts {
@@ -252,9 +246,9 @@
 	}
 
 	.post h3 {
-		margin-top: 14px;
-		font-size: 24px;
-		line-height: 0.95;
+		margin-top: 12px;
+		font-size: 20px;
+		line-height: 1.05;
 	}
 
 	.post p {

@@ -1146,20 +1146,19 @@
 	}
 
 	.hero {
-		padding: 48px 0 8px;
+		padding: 40px 0 8px;
 	}
 
 	@media (min-width: 768px) {
 		.hero {
-			padding: 64px 0 8px;
+			padding: 52px 0 8px;
 		}
 	}
 
 	.hero h1 {
-		margin-top: 16px;
-		font-size: clamp(42px, 9vw, 68px);
-		line-height: 0.84;
-		letter-spacing: -0.045em;
+		font-size: clamp(34px, 6vw, 50px);
+		line-height: 0.95;
+		letter-spacing: -0.03em;
 	}
 
 	.hero h1 span {

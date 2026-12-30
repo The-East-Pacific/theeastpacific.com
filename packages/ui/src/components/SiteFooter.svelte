@@ -76,7 +76,7 @@
 
 	.wordmark {
 		font-family: var(--font-accent);
-		font-size: clamp(56px, 16vw, 120px);
+		font-size: clamp(48px, 11vw, 84px);
 		line-height: 0.8;
 		letter-spacing: -0.02em;
 	}
