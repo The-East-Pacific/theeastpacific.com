@@ -5,6 +5,8 @@
 
 	const API = 'https://tep-archive-search.webmaster-748.workers.dev';
 	const PER_PAGE = 10;
+	const RECENT_KEY = 'tep-ledger-recent-searches';
+	const EXAMPLES = ['ChatTEP', 'Urth Atlas', 'Magisterium', 'Community Renewal'];
 
 	interface StatsScope {
 		messages: number;
@@ -54,6 +56,25 @@
 		hits: Hit[];
 	}
 
+	interface RecentSearch {
+		q: string;
+		branch: string;
+		sub: string;
+		from: string;
+		mentions: string;
+		in: string;
+		after: string;
+		before: string;
+		during: string;
+		has: string;
+		pinned: string;
+	}
+
+	interface FilterChip {
+		key: string;
+		label: string;
+	}
+
 	const links = [
 		{ href: 'https://tep.one', label: 'TEP Hub', external: true },
 		{ href: 'https://theeastpacific.com', label: 'News', external: true },
@@ -69,6 +90,7 @@
 	let inChannel = $state('');
 	let after = $state('');
 	let before = $state('');
+	let during = $state('');
 	let has = $state('');
 	let pinned = $state('');
 	let page = $state(1);
@@ -79,12 +101,28 @@
 	let searching = $state(false);
 	let errorMessage = $state('');
 	let advOpen = $state(false);
+	let recent = $state<RecentSearch[]>([]);
+	let copied = $state(false);
 
+	let qInput: HTMLInputElement;
 	let requestSeq = 0;
 	let timer: ReturnType<typeof setTimeout> | undefined;
+	let recentTimer: ReturnType<typeof setTimeout> | undefined;
+	let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const branchOptions = $derived(Object.keys(stats?.byBranch ?? {}).sort());
-	const subOptions = $derived(Object.keys(stats?.bySub ?? {}).sort());
+
+	const subOptions = $derived.by(() => {
+		if (!stats) return [];
+		if (branch) {
+			const prefix = `${branch}|`;
+			return Object.keys(stats.byBranchSub ?? {})
+				.filter((key) => key.startsWith(prefix))
+				.map((key) => key.slice(prefix.length))
+				.sort();
+		}
+		return Object.keys(stats.bySub ?? {}).sort();
+	});
 
 	const composedQuery = $derived.by(() => {
 		const parts: string[] = [];
@@ -99,12 +137,34 @@
 		if (inValue) parts.push(`in:${qf(inValue)}`);
 		if (after) parts.push(`after:${after}`);
 		if (before) parts.push(`before:${before}`);
+		if (during) parts.push(`during:${during}`);
 		if (has) parts.push(`has:${has}`);
 		if (pinned) parts.push(`pinned:${pinned}`);
 		return parts.join(' ').trim();
 	});
 
 	const activeHighlight = $derived(plainTerms(activeQuery));
+
+	const activeFilters = $derived.by(() => {
+		const chips: FilterChip[] = [];
+		if (searchTerm.trim()) chips.push({ key: 'q', label: `“${searchTerm.trim()}”` });
+		if (branch) chips.push({ key: 'branch', label: `Branch: ${pretty(branch)}` });
+		if (sub) chips.push({ key: 'sub', label: `Source: ${pretty(sub)}` });
+		if (from.trim()) chips.push({ key: 'from', label: `Author: ${from.trim()}` });
+		if (mentions.trim()) chips.push({ key: 'mentions', label: `Mentions: ${mentions.trim()}` });
+		if (inChannel.trim()) chips.push({ key: 'in', label: `Channel: ${inChannel.trim()}` });
+		if (after) chips.push({ key: 'after', label: `After: ${after}` });
+		if (before) chips.push({ key: 'before', label: `Before: ${before}` });
+		if (during) chips.push({ key: 'during', label: `During: ${during}` });
+		if (has) chips.push({ key: 'has', label: `Has: ${has}` });
+		if (pinned) chips.push({ key: 'pinned', label: `Pinned: ${pinned}` });
+		return chips;
+	});
+
+	const activeAdvancedCount = $derived(
+		[from, mentions, inChannel, after, before, during, has, pinned].filter((value) => value.trim())
+			.length
+	);
 
 	const statScope = $derived.by(() => {
 		if (!stats) return null;
@@ -141,6 +201,15 @@
 		return (value ?? 0).toLocaleString();
 	}
 
+	function branchCount(option: string) {
+		return stats?.byBranch?.[option]?.messages ?? 0;
+	}
+
+	function subCount(option: string) {
+		if (branch) return stats?.byBranchSub?.[`${branch}|${option}`]?.messages ?? 0;
+		return stats?.bySub?.[option]?.messages ?? 0;
+	}
+
 	function escapeHtml(value: string) {
 		return value.replace(/[&<>"']/g, (c) => {
 			const map: Record<string, string> = {
@@ -156,7 +225,7 @@
 
 	function plainTerms(query: string) {
 		return query
-			.replace(/\b(from|in|before|after|during|has):("[^"]*"|\S+)/gi, ' ')
+			.replace(/\b(from|mentions|in|before|after|during|has):("[^"]*"|\S+)/gi, ' ')
 			.replace(/\s+/g, ' ')
 			.trim();
 	}
@@ -191,10 +260,13 @@
 		inChannel = url.searchParams.get('in') ?? '';
 		after = url.searchParams.get('after') ?? '';
 		before = url.searchParams.get('before') ?? '';
+		during = url.searchParams.get('during') ?? '';
 		has = url.searchParams.get('has') ?? '';
 		pinned = url.searchParams.get('pinned') ?? '';
 		page = parseInt(url.searchParams.get('page') ?? '1', 10) || 1;
-		if (from || mentions || inChannel || after || before || has || pinned) advOpen = true;
+		if (from || mentions || inChannel || after || before || during || has || pinned) {
+			advOpen = true;
+		}
 	}
 
 	function writeUrl() {
@@ -211,11 +283,249 @@
 		set('in', inChannel.trim());
 		set('after', after);
 		set('before', before);
+		set('during', during.trim());
 		set('has', has);
 		set('pinned', pinned);
 		if (page > 1) url.searchParams.set('page', String(page));
 		else url.searchParams.delete('page');
 		history.replaceState(null, '', url);
+	}
+
+	function loadRecent() {
+		try {
+			const saved = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]');
+			if (Array.isArray(saved)) recent = saved.slice(0, 6);
+		} catch {
+			recent = [];
+		}
+	}
+
+	function saveRecent(query: string) {
+		if (!query) return;
+		const snapshot: RecentSearch = {
+			q: query,
+			branch,
+			sub,
+			from: from.trim(),
+			mentions: mentions.trim(),
+			in: inChannel.trim(),
+			after,
+			before,
+			during: during.trim(),
+			has,
+			pinned
+		};
+		const next = [
+			snapshot,
+			...recent.filter(
+				(item) =>
+					!(
+						item.q === snapshot.q &&
+						item.branch === snapshot.branch &&
+						item.sub === snapshot.sub &&
+						item.from === snapshot.from &&
+						item.mentions === snapshot.mentions &&
+						item.in === snapshot.in &&
+						item.after === snapshot.after &&
+						item.before === snapshot.before &&
+						item.during === snapshot.during &&
+						item.has === snapshot.has &&
+						item.pinned === snapshot.pinned
+					)
+			)
+		].slice(0, 6);
+		recent = next;
+		try {
+			localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+		} catch {
+			// localStorage can be unavailable in private browsing.
+		}
+	}
+
+	function recentLabel(item: RecentSearch) {
+		const scope = [item.branch && pretty(item.branch), item.sub && pretty(item.sub)]
+			.filter(Boolean)
+			.join(' / ');
+		return scope ? `${item.q} · ${scope}` : item.q;
+	}
+
+	function applyRecent(item: RecentSearch) {
+		searchTerm = item.q;
+		branch = item.branch;
+		sub = item.sub;
+		from = item.from;
+		mentions = item.mentions;
+		inChannel = item.in;
+		after = item.after;
+		before = item.before;
+		during = item.during;
+		has = item.has;
+		pinned = item.pinned;
+		page = 1;
+		runSearch();
+	}
+
+	function clearRecent() {
+		recent = [];
+		try {
+			localStorage.removeItem(RECENT_KEY);
+		} catch {
+			// ignore
+		}
+	}
+
+	async function copyText(text: string) {
+		try {
+			if (navigator.clipboard && window.isSecureContext) {
+				await navigator.clipboard.writeText(text);
+				return true;
+			}
+		} catch {
+			// fall through to execCommand
+		}
+		const area = document.createElement('textarea');
+		area.value = text;
+		area.setAttribute('readonly', '');
+		area.style.position = 'fixed';
+		area.style.left = '-9999px';
+		document.body.appendChild(area);
+		area.select();
+		let ok = false;
+		try {
+			ok = document.execCommand('copy');
+		} catch {
+			ok = false;
+		}
+		document.body.removeChild(area);
+		return ok;
+	}
+
+	async function copySearchLink() {
+		writeUrl();
+		if (await copyText(location.href)) {
+			copied = true;
+			clearTimeout(copiedTimer);
+			copiedTimer = setTimeout(() => (copied = false), 1500);
+		}
+	}
+
+	function removeFilter(key: string) {
+		switch (key) {
+			case 'q':
+				searchTerm = '';
+				break;
+			case 'branch':
+				branch = '';
+				break;
+			case 'sub':
+				sub = '';
+				break;
+			case 'from':
+				from = '';
+				break;
+			case 'mentions':
+				mentions = '';
+				break;
+			case 'in':
+				inChannel = '';
+				break;
+			case 'after':
+				after = '';
+				break;
+			case 'before':
+				before = '';
+				break;
+			case 'during':
+				during = '';
+				break;
+			case 'has':
+				has = '';
+				break;
+			case 'pinned':
+				pinned = '';
+				break;
+		}
+		restartSearch();
+	}
+
+	function clearAllFilters() {
+		searchTerm = '';
+		branch = '';
+		sub = '';
+		from = '';
+		mentions = '';
+		inChannel = '';
+		after = '';
+		before = '';
+		during = '';
+		has = '';
+		pinned = '';
+		page = 1;
+		runSearch();
+		qInput?.focus();
+	}
+
+	function clearQuery() {
+		searchTerm = '';
+		restartSearch();
+		qInput?.focus();
+	}
+
+	function applyExample(example: string) {
+		searchTerm = example;
+		page = 1;
+		runSearch();
+	}
+
+	function setDatePreset(days: number | null) {
+		const today = new Date();
+		const end = today.toISOString().slice(0, 10);
+		if (days === null) {
+			after = `${today.getUTCFullYear()}-01-01`;
+		} else {
+			const start = new Date(today);
+			start.setUTCDate(start.getUTCDate() - days);
+			after = start.toISOString().slice(0, 10);
+		}
+		before = end;
+		restartSearch();
+	}
+
+	function handleBranchChange() {
+		if (sub && !subOptions.includes(sub)) sub = '';
+		restartSearch();
+	}
+
+	function isTypingTarget(target: EventTarget | null) {
+		const el = target as HTMLElement | null;
+		if (!el) return false;
+		return (
+			el.tagName === 'INPUT' ||
+			el.tagName === 'TEXTAREA' ||
+			el.tagName === 'SELECT' ||
+			el.isContentEditable
+		);
+	}
+
+	function handleGlobalKeydown(event: KeyboardEvent) {
+		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+			event.preventDefault();
+			qInput?.focus();
+			qInput?.select();
+			return;
+		}
+		if (event.key === '/' && !isTypingTarget(event.target)) {
+			event.preventDefault();
+			qInput?.focus();
+			return;
+		}
+		if (event.key === 'Escape' && document.activeElement === qInput) {
+			if (searchTerm) {
+				searchTerm = '';
+				restartSearch();
+			}
+			qInput?.blur();
+		}
 	}
 
 	async function loadStats() {
@@ -228,6 +538,8 @@
 	}
 
 	async function runSearch() {
+		clearTimeout(timer);
+		clearTimeout(recentTimer);
 		const query = composedQuery.trim();
 		const seq = ++requestSeq;
 		writeUrl();
@@ -258,6 +570,9 @@
 			if (seq !== requestSeq) return;
 			results = data;
 			activeQuery = query;
+			recentTimer = setTimeout(() => {
+				if (composedQuery.trim() === query) saveRecent(query);
+			}, 1000);
 		} catch {
 			if (seq !== requestSeq) return;
 			results = null;
@@ -279,25 +594,30 @@
 
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
-		clearTimeout(timer);
+		const query = composedQuery.trim();
+		if (query) saveRecent(query);
 		restartSearch();
-	}
-
-	function goPage(next: number) {
-		page = next;
-		runSearch();
-		window.scrollTo({ top: 0, behavior: 'smooth' });
 	}
 
 	function changePage(delta: number) {
 		if (!results) return;
-		goPage(results.page + delta);
+		page = results.page + delta;
+		runSearch();
+		window.scrollTo({ top: 0, behavior: 'smooth' });
 	}
 
 	onMount(() => {
 		readUrl();
+		loadRecent();
 		loadStats();
+		window.addEventListener('keydown', handleGlobalKeydown);
 		if (composedQuery.trim()) runSearch();
+		return () => {
+			window.removeEventListener('keydown', handleGlobalKeydown);
+			clearTimeout(timer);
+			clearTimeout(recentTimer);
+			clearTimeout(copiedTimer);
+		};
 	});
 </script>
 
@@ -318,33 +638,112 @@
 		<p>Public Discord messages from across The East Pacific community, archived and searchable.</p>
 	</section>
 
-	<form class="searchcard" id="searchForm" onsubmit={handleSubmit}>
-		<input
-			id="q"
-			type="search"
-			placeholder="Type something to search the public archive"
-			aria-label="Search the archive"
-			autocomplete="off"
-			bind:value={searchTerm}
-			oninput={handleInput}
-		/>
-		<select id="branch" aria-label="Filter by branch" bind:value={branch} onchange={restartSearch}>
+	<form class="searchcard" id="searchForm" role="search" onsubmit={handleSubmit}>
+		<div class="search-field">
+			{#if searching}
+				<span class="search-icon spinner" aria-hidden="true"></span>
+			{:else}
+				<span class="search-icon" aria-hidden="true">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<circle cx="11" cy="11" r="6" />
+						<path d="m21 21-4.3-4.3" />
+					</svg>
+				</span>
+			{/if}
+			<input
+				id="q"
+				type="search"
+				placeholder="Search messages…"
+				aria-label="Search the archive"
+				autocomplete="off"
+				spellcheck="false"
+				bind:this={qInput}
+				bind:value={searchTerm}
+				oninput={handleInput}
+			/>
+			{#if searchTerm}
+				<button
+					type="button"
+					class="search-clear"
+					aria-label="Clear search"
+					onclick={clearQuery}
+				>
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M18 6 6 18" />
+						<path d="m6 6 12 12" />
+					</svg>
+				</button>
+			{:else}
+				<kbd class="shortcut" aria-hidden="true">/</kbd>
+			{/if}
+		</div>
+
+		<select
+			id="branch"
+			aria-label="Filter by branch"
+			bind:value={branch}
+			onchange={handleBranchChange}
+		>
 			<option value="">All branches</option>
 			{#each branchOptions as option}
-				<option value={option}>{pretty(option)}</option>
+				<option value={option}>{pretty(option)} ({formatNumber(branchCount(option))})</option>
 			{/each}
 		</select>
+
 		<select id="sub" aria-label="Filter by source" bind:value={sub} onchange={restartSearch}>
 			<option value="">All sources</option>
 			{#each subOptions as option}
-				<option value={option}>{pretty(option)}</option>
+				<option value={option}>{pretty(option)} ({formatNumber(subCount(option))})</option>
 			{/each}
 		</select>
+
 		<button type="submit">Search</button>
 	</form>
 
+	{#if recent.length && !activeFilters.length && !searching}
+		<div class="recent-row">
+			<span class="recent-label">Recent</span>
+			<div class="recent-chips">
+				{#each recent as item}
+					<button type="button" class="recent-chip" onclick={() => applyRecent(item)}>
+						{recentLabel(item)}
+					</button>
+				{/each}
+			</div>
+			<button type="button" class="text-btn" onclick={clearRecent}>Clear</button>
+		</div>
+	{/if}
+
+	{#if activeFilters.length}
+		<div class="filters-bar">
+			<div class="chips">
+				{#each activeFilters as chip}
+					<button
+						type="button"
+						class="chip"
+						aria-label={`Remove filter ${chip.label}`}
+						onclick={() => removeFilter(chip.key)}
+					>
+						{chip.label}<span aria-hidden="true">×</span>
+					</button>
+				{/each}
+				<button type="button" class="clear-filters" onclick={clearAllFilters}>
+					Clear all
+				</button>
+			</div>
+			<button type="button" class="copy-link" onclick={copySearchLink}>
+				{copied ? 'Copied' : 'Copy link'}
+			</button>
+		</div>
+	{/if}
+
 	<details class="adv" id="adv" bind:open={advOpen}>
-		<summary>Advanced filters</summary>
+		<summary>
+			Advanced filters
+			{#if activeAdvancedCount}
+				<span class="count-badge">{activeAdvancedCount}</span>
+			{/if}
+		</summary>
 		<div class="adv-grid">
 			<label>
 				Author
@@ -388,6 +787,17 @@
 				<input id="fBefore" type="date" bind:value={before} onchange={restartSearch} />
 			</label>
 			<label>
+				During
+				<input
+					id="fDuring"
+					type="text"
+					placeholder="e.g. 2024 or 2024-05"
+					autocomplete="off"
+					bind:value={during}
+					oninput={handleInput}
+				/>
+			</label>
+			<label>
 				Has
 				<select id="fHas" bind:value={has} onchange={restartSearch}>
 					<option value="">anything</option>
@@ -409,21 +819,35 @@
 				</select>
 			</label>
 		</div>
+		<div class="date-presets">
+			<span>Quick dates</span>
+			<button type="button" onclick={() => setDatePreset(7)}>Last 7 days</button>
+			<button type="button" onclick={() => setDatePreset(30)}>Last 30 days</button>
+			<button type="button" onclick={() => setDatePreset(null)}>This year</button>
+		</div>
 	</details>
 
-	<p class="hint">
-		Operators also work in the box: <code>from:</code> <code>mentions:</code> <code>in:</code>
-		<code>before:</code> <code>after:</code> <code>during:</code> <code>has:image</code>
-		<code>has:video</code> <code>has:sound</code> <code>has:sticker</code> <code>has:file</code>
-		<code>has:link</code> <code>has:embed</code> <code>pinned:true</code> - and negate with
-		<code>-</code> (e.g. <code>-has:image</code>)
-	</p>
+	<details class="tips">
+		<summary>Search tips</summary>
+		<div class="tips-body">
+			<p>Use operators in the search box, or fill in the advanced filters above.</p>
+			<ul>
+				<li><code>from:alice</code> messages by an author</li>
+				<li><code>mentions:bob</code> messages mentioning someone</li>
+				<li><code>in:cabinet</code> messages from a channel</li>
+				<li><code>after:2025-01-01</code> or <code>during:2024</code> by date</li>
+				<li><code>has:image</code>, <code>has:file</code>, <code>pinned:true</code> by content</li>
+			</ul>
+			<p>Negate an operator with <code>-</code>, for example <code>-has:image</code>.</p>
+		</div>
+	</details>
 
-	<div id="status" aria-live="polite">
+	<div id="status" aria-live="polite" aria-busy={searching}>
 		{#if searching}
 			Searching…
 		{:else if errorMessage}
 			{errorMessage}
+			<button type="button" class="inline-btn" onclick={restartSearch}>Retry</button>
 		{:else if results && activeQuery}
 			{#if results.total > 0}
 				<strong>{formatNumber(results.total)}</strong> result{results.total === 1 ? '' : 's'} for
@@ -445,8 +869,31 @@
 		{/if}
 	</div>
 
-	{#if results && results.hits.length}
-		<div id="results">
+	{#if searching}
+		<div class="skeleton-list" aria-hidden="true">
+			{#each [0, 1, 2] as _, index (index)}
+				<div class="hit skeleton">
+					<div class="sk-line sk-short"></div>
+					<div class="sk-line"></div>
+					<div class="sk-line"></div>
+					<div class="sk-line sk-short"></div>
+				</div>
+			{/each}
+		</div>
+	{:else if results && results.total === 0 && activeQuery}
+		<div class="empty-state">
+			<p>Try fewer words, a different spelling, or remove a filter.</p>
+			<div class="example-row">
+				<span>Try:</span>
+				{#each EXAMPLES as example}
+					<button type="button" class="example-chip" onclick={() => applyExample(example)}>
+						{example}
+					</button>
+				{/each}
+			</div>
+		</div>
+	{:else if results && results.hits.length}
+		<div id="results" aria-busy={searching}>
 			{#each results.hits as hit (hit.id)}
 				<article class="hit">
 					<div class="hit-top">
@@ -602,7 +1049,7 @@
 	}
 
 	.searchcard {
-		margin: 26px 0 14px;
+		margin: 26px 0 12px;
 		padding: 14px;
 		background: #fff;
 		border: 1px solid var(--line);
@@ -613,12 +1060,45 @@
 		box-shadow: 0 16px 36px -30px rgba(40, 31, 36, 0.35);
 	}
 
-	.searchcard input {
-		flex: 1 1 300px;
+	.search-field {
+		position: relative;
+		flex: 1 1 280px;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+	}
+
+	.search-icon {
+		position: absolute;
+		left: 14px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--muted);
+		pointer-events: none;
+	}
+
+	.spinner {
+		width: 16px;
+		height: 16px;
+		border: 2px solid var(--line);
+		border-top-color: var(--green);
+		border-radius: 50%;
+		animation: spin 0.7s linear infinite;
+	}
+
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.search-field input {
+		width: 100%;
 		min-width: 0;
 		height: 48px;
-		padding: 0 14px;
-		font-size: 15px;
+		padding: 0 84px 0 42px;
+		font-size: 16px;
 		border: 1px solid var(--line);
 		border-radius: 10px;
 		background: var(--paper);
@@ -629,17 +1109,61 @@
 			box-shadow 160ms ease;
 	}
 
-	.searchcard input::placeholder {
+	.search-field input::placeholder {
 		color: #958c90;
 	}
 
-	.searchcard input:focus {
+	.search-field input:focus {
 		border-color: var(--green);
 		background: #fff;
 		box-shadow: 0 0 0 3px rgba(26, 111, 52, 0.12);
 	}
 
+	.search-field input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.search-clear {
+		position: absolute;
+		right: 9px;
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border: 0;
+		border-radius: 8px;
+		background: var(--soft);
+		color: var(--muted);
+		cursor: pointer;
+	}
+
+	.search-clear:hover {
+		color: var(--ink);
+		background: #e0ded9;
+	}
+
+	.shortcut {
+		position: absolute;
+		right: 12px;
+		padding: 2px 7px;
+		border: 1px solid var(--line);
+		border-radius: 5px;
+		background: #fff;
+		color: var(--muted);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 11px;
+		line-height: 1.4;
+		pointer-events: none;
+	}
+
+	@media (max-width: 700px) {
+		.shortcut {
+			display: none;
+		}
+	}
+
 	.searchcard select {
+		flex: 1 1 150px;
 		height: 48px;
 		padding: 0 12px;
 		font-size: 13.5px;
@@ -649,7 +1173,7 @@
 		color: var(--ink);
 	}
 
-	.searchcard button {
+	.searchcard button[type='submit'] {
 		height: 48px;
 		padding: 0 22px;
 		font-size: 14px;
@@ -662,26 +1186,165 @@
 		transition: background-color 160ms ease;
 	}
 
-	.searchcard button:hover {
+	.searchcard button[type='submit']:hover {
 		background: var(--green2);
 	}
 
-	.adv {
+	@media (max-width: 600px) {
+		.searchcard button[type='submit'] {
+			flex: 1 1 100%;
+		}
+	}
+
+	.recent-row {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 2px 10px;
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	.recent-label {
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.recent-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.recent-chip {
+		padding: 5px 10px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--ink);
+		font-size: 12px;
+		cursor: pointer;
+	}
+
+	.recent-chip:hover {
+		border-color: var(--green);
+		color: var(--green2);
+	}
+
+	.text-btn {
+		border: 0;
+		background: transparent;
+		color: var(--muted);
+		font-size: 11.5px;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		cursor: pointer;
+	}
+
+	.text-btn:hover {
+		color: var(--ink);
+	}
+
+	.filters-bar {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
 		margin: 0 0 12px;
 	}
 
-	.adv summary {
+	.chips {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		max-width: 100%;
+		padding: 5px 9px 5px 10px;
+		border: 1px solid #cfe2d4;
+		border-radius: 999px;
+		background: var(--green-soft);
+		color: var(--green2);
+		font-size: 11.5px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.chip span {
+		font-size: 14px;
+		line-height: 1;
+		opacity: 0.6;
+	}
+
+	.chip:hover {
+		border-color: var(--green);
+		background: #d4e9da;
+	}
+
+	.clear-filters,
+	.copy-link {
+		padding: 5px 10px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--muted);
+		font-size: 11.5px;
+		font-weight: 500;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.clear-filters:hover,
+	.copy-link:hover {
+		border-color: var(--ink);
+		color: var(--ink);
+	}
+
+	.copy-link {
+		flex: none;
+	}
+
+	.adv {
+		margin: 0 0 10px;
+	}
+
+	.adv summary,
+	.tips summary {
 		cursor: pointer;
 		color: var(--muted);
 		font-size: 12.5px;
 		font-weight: 600;
-		padding: 6px 2px;
+		padding: 5px 2px;
 		user-select: none;
 		width: max-content;
 	}
 
-	.adv summary:hover {
+	.adv summary:hover,
+	.tips summary:hover {
 		color: var(--ink);
+	}
+
+	.count-badge {
+		display: inline-grid;
+		place-items: center;
+		min-width: 17px;
+		height: 17px;
+		margin-left: 5px;
+		padding: 0 5px;
+		border-radius: 999px;
+		background: var(--green);
+		color: #f2f2f0;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 1;
 	}
 
 	.adv-grid {
@@ -720,19 +1383,62 @@
 		font-weight: 400;
 	}
 
-	.hint {
+	.date-presets {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 10px;
+		font-size: 11px;
 		color: var(--muted);
-		font-size: 12px;
-		line-height: 1.8;
-		margin: 0 2px 12px;
 	}
 
-	.hint code {
+	.date-presets span {
+		margin-right: 2px;
+		font-weight: 600;
+	}
+
+	.date-presets button {
+		padding: 5px 10px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--ink);
+		font-size: 11.5px;
+		cursor: pointer;
+	}
+
+	.date-presets button:hover {
+		border-color: var(--green);
+		color: var(--green2);
+	}
+
+	.tips {
+		margin: 0 0 14px;
+	}
+
+	.tips-body {
+		margin-top: 8px;
+		padding: 14px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: #fff;
+		color: var(--muted);
+		font-size: 12px;
+		line-height: 1.75;
+	}
+
+	.tips-body ul {
+		margin: 8px 0;
+		padding-left: 18px;
+	}
+
+	.tips-body code {
 		background: var(--soft);
 		padding: 1px 5px;
 		border-radius: 4px;
 		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-		font-size: 11.5px;
+		font-size: 11px;
 		color: var(--ink);
 	}
 
@@ -756,6 +1462,19 @@
 		height: 4px;
 	}
 
+	.inline-btn {
+		margin-left: 6px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--green);
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		cursor: pointer;
+	}
+
 	.hit {
 		background: #fff;
 		border: 1px solid var(--line);
@@ -763,6 +1482,85 @@
 		padding: 16px 18px;
 		margin: 12px 0;
 		box-shadow: 0 10px 26px -30px rgba(40, 31, 36, 0.35);
+	}
+
+	.skeleton-list {
+		margin-top: 4px;
+	}
+
+	.skeleton {
+		pointer-events: none;
+	}
+
+	.sk-line {
+		height: 11px;
+		margin: 9px 0;
+		border-radius: 999px;
+		background: linear-gradient(90deg, var(--soft) 25%, #f5f4f1 50%, var(--soft) 75%);
+		background-size: 200% 100%;
+		animation: shimmer 1.2s ease-in-out infinite;
+	}
+
+	.sk-line:first-child {
+		margin-top: 0;
+	}
+
+	.sk-short {
+		width: 35%;
+	}
+
+	@keyframes shimmer {
+		from {
+			background-position: 200% 0;
+		}
+		to {
+			background-position: -200% 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sk-line,
+		.spinner {
+			animation: none;
+		}
+	}
+
+	.empty-state {
+		padding: 22px;
+		border: 1px dashed var(--line);
+		border-radius: 14px;
+		background: #fff;
+		color: var(--muted);
+		font-size: 13px;
+	}
+
+	.empty-state p {
+		margin: 0;
+	}
+
+	.example-row {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 12px;
+		font-size: 11px;
+	}
+
+	.example-chip {
+		padding: 5px 10px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--ink);
+		font-size: 11.5px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.example-chip:hover {
+		border-color: var(--green);
+		color: var(--green2);
 	}
 
 	.hit-top {
