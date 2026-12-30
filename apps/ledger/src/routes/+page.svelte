@@ -4,6 +4,8 @@
 	import SiteFooter from '../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const API = 'https://tep-archive-search.webmaster-748.workers.dev';
+	const CHANNELS_URL =
+		'https://raw.githubusercontent.com/The-East-Pacific/ledger/main/channels.json';
 	const PER_PAGE = 10;
 	const RECENT_KEY = 'tep-ledger-recent-searches';
 	const EXAMPLES = ['ChatTEP', 'Urth Atlas', 'Magisterium', 'Community Renewal'];
@@ -70,6 +72,14 @@
 		pinned: string;
 	}
 
+	interface ChannelOption {
+		channel: string;
+		messages: number;
+		branches?: string[];
+		earliest?: string;
+		latest?: string;
+	}
+
 	interface FilterChip {
 		key: string;
 		label: string;
@@ -102,6 +112,7 @@
 	let errorMessage = $state('');
 	let advOpen = $state(false);
 	let recent = $state<RecentSearch[]>([]);
+	let channelOptions = $state<ChannelOption[]>([]);
 	let copied = $state(false);
 
 	let qInput: HTMLInputElement;
@@ -162,8 +173,7 @@
 	});
 
 	const activeAdvancedCount = $derived(
-		[from, mentions, inChannel, after, before, during, has, pinned].filter((value) => value.trim())
-			.length
+		[from, mentions, after, before, during, has, pinned].filter((value) => value.trim()).length
 	);
 
 	const statScope = $derived.by(() => {
@@ -477,6 +487,31 @@
 		runSearch();
 	}
 
+	function applyChannel(channel: string) {
+		inChannel = channel;
+		page = 1;
+		runSearch();
+	}
+
+	async function loadChannels() {
+		try {
+			const res = await fetch(CHANNELS_URL);
+			if (!res.ok) return;
+			const data = await res.json();
+			if (Array.isArray(data)) {
+				channelOptions = data
+					.filter((item) => item && typeof item.channel === 'string')
+					.sort(
+						(a, b) =>
+							(Number(b.messages) || 0) - (Number(a.messages) || 0) ||
+							a.channel.localeCompare(b.channel)
+					);
+			}
+		} catch {
+			// Channel suggestions are optional; the channel filter still works manually.
+		}
+	}
+
 	function setDatePreset(days: number | null) {
 		const today = new Date();
 		const end = today.toISOString().slice(0, 10);
@@ -609,6 +644,7 @@
 	onMount(() => {
 		readUrl();
 		loadRecent();
+		loadChannels();
 		loadStats();
 		window.addEventListener('keydown', handleGlobalKeydown);
 		if (composedQuery.trim()) runSearch();
@@ -697,8 +733,45 @@
 			{/each}
 		</select>
 
+		<input
+			id="fIn"
+			class="channel-input"
+			type="text"
+			list="channel-options"
+			placeholder="All channels"
+			aria-label="Filter by channel"
+			autocomplete="off"
+			bind:value={inChannel}
+			oninput={handleInput}
+		/>
+		<datalist id="channel-options">
+			{#each channelOptions as option}
+				<option value={option.channel}>
+					{option.channel} ({formatNumber(option.messages)})
+				</option>
+			{/each}
+		</datalist>
+
 		<button type="submit">Search</button>
 	</form>
+
+	{#if channelOptions.length && !activeFilters.length && !searching}
+		<div class="recent-row">
+			<span class="recent-label">Top channels</span>
+			<div class="recent-chips">
+				{#each channelOptions.slice(0, 6) as option}
+					<button
+						type="button"
+						class="recent-chip"
+						onclick={() => applyChannel(option.channel)}
+					>
+						{option.channel}
+						<span class="chip-count">{formatNumber(option.messages)}</span>
+					</button>
+				{/each}
+			</div>
+		</div>
+	{/if}
 
 	{#if recent.length && !activeFilters.length && !searching}
 		<div class="recent-row">
@@ -764,17 +837,6 @@
 					placeholder="e.g. bob"
 					autocomplete="off"
 					bind:value={mentions}
-					oninput={handleInput}
-				/>
-			</label>
-			<label>
-				Channel
-				<input
-					id="fIn"
-					type="text"
-					placeholder="e.g. cabinet"
-					autocomplete="off"
-					bind:value={inChannel}
 					oninput={handleInput}
 				/>
 			</label>
@@ -1020,8 +1082,7 @@
 		line-height: 1;
 	}
 
-	.hero-kicker .dot,
-	#status .dot {
+	.hero-kicker .dot {
 		width: 6px;
 		height: 6px;
 		border-radius: 50%;
@@ -1162,7 +1223,8 @@
 		}
 	}
 
-	.searchcard select {
+	.searchcard select,
+	.searchcard .channel-input {
 		flex: 1 1 150px;
 		height: 48px;
 		padding: 0 12px;
@@ -1171,6 +1233,17 @@
 		border-radius: 10px;
 		background: var(--paper);
 		color: var(--ink);
+		outline: none;
+	}
+
+	.searchcard .channel-input::placeholder {
+		color: #958c90;
+	}
+
+	.searchcard .channel-input:focus {
+		border-color: var(--green);
+		background: #fff;
+		box-shadow: 0 0 0 3px rgba(26, 111, 52, 0.12);
 	}
 
 	.searchcard button[type='submit'] {
@@ -1232,6 +1305,12 @@
 	.recent-chip:hover {
 		border-color: var(--green);
 		color: var(--green2);
+	}
+
+	.chip-count {
+		margin-left: 4px;
+		color: var(--muted);
+		font-size: 10.5px;
 	}
 
 	.text-btn {
@@ -1455,11 +1534,9 @@
 	}
 
 	#status .dot {
-		display: inline-block;
-		opacity: 0.45;
-		margin: 0 6px;
-		width: 4px;
-		height: 4px;
+		margin: 0 5px;
+		color: var(--muted);
+		opacity: 0.5;
 	}
 
 	.inline-btn {
