@@ -111,7 +111,6 @@
 	let activeQuery = $state('');
 	let searching = $state(false);
 	let errorMessage = $state('');
-	let advOpen = $state(false);
 	let recent = $state<RecentSearch[]>([]);
 	let channelOptions = $state<ChannelOption[]>([]);
 	let channelOpen = $state(false);
@@ -183,10 +182,6 @@
 		if (pinned) chips.push({ key: 'pinned', label: `Pinned: ${pinned}` });
 		return chips;
 	});
-
-	const activeAdvancedCount = $derived(
-		[from, mentions, after, before, during, has, pinned].filter((value) => value.trim()).length
-	);
 
 	const statScope = $derived.by(() => {
 		if (!stats) return null;
@@ -286,9 +281,6 @@
 		has = url.searchParams.get('has') ?? '';
 		pinned = url.searchParams.get('pinned') ?? '';
 		page = parseInt(url.searchParams.get('page') ?? '1', 10) || 1;
-		if (from || mentions || inChannel || after || before || during || has || pinned) {
-			advOpen = true;
-		}
 	}
 
 	function writeUrl() {
@@ -507,9 +499,6 @@
 		runSearch();
 	}
 
-	function applyChannel(channel: string) {
-		chooseChannel(channel);
-	}
 
 	function handleChannelFocus() {
 		channelOpen = true;
@@ -737,10 +726,10 @@
 	<section class="hero">
 		<h1>Search the <span>Ledger.</span></h1>
 		<p>Public Discord messages from across The East Pacific community, archived and searchable.</p>
-		<a class="hero-link" href="/activity">View message activity <span aria-hidden="true">&rarr;</span></a>
 	</section>
 
 	<form class="searchcard" id="searchForm" role="search" onsubmit={handleSubmit}>
+		<div class="search-row">
 		<div class="search-field">
 			{#if searching}
 				<span class="search-icon spinner" aria-hidden="true"></span>
@@ -855,25 +844,79 @@
 		</div>
 
 		<button type="submit">Search</button>
-	</form>
-
-	{#if channelOptions.length && !activeFilters.length && !searching}
-		<div class="recent-row">
-			<span class="recent-label">Top channels</span>
-			<div class="recent-chips">
-				{#each channelOptions.slice(0, 6) as option}
-					<button
-						type="button"
-						class="recent-chip"
-						onclick={() => applyChannel(option.channel)}
-					>
-						{option.channel}
-						<span class="chip-count">{formatNumber(option.messages)}</span>
-					</button>
-				{/each}
-			</div>
 		</div>
-	{/if}
+
+			<div class="adv-grid">
+				<label>
+					Author
+					<input
+						id="fFrom"
+						type="text"
+						placeholder="e.g. alice"
+						autocomplete="off"
+						bind:value={from}
+						oninput={handleInput}
+					/>
+				</label>
+				<label>
+					Mentions
+					<input
+						id="fMentions"
+						type="text"
+						placeholder="e.g. bob"
+						autocomplete="off"
+						bind:value={mentions}
+						oninput={handleInput}
+					/>
+				</label>
+				<label>
+					After
+					<input id="fAfter" type="date" bind:value={after} onchange={restartSearch} />
+				</label>
+				<label>
+					Before
+					<input id="fBefore" type="date" bind:value={before} onchange={restartSearch} />
+				</label>
+				<label>
+					During
+					<input
+						id="fDuring"
+						type="text"
+						placeholder="e.g. 2024 or 2024-05"
+						autocomplete="off"
+						bind:value={during}
+						oninput={handleInput}
+					/>
+				</label>
+				<label>
+					Has
+					<select id="fHas" bind:value={has} onchange={restartSearch}>
+						<option value="">anything</option>
+						<option value="image">image</option>
+						<option value="file">file</option>
+						<option value="link">link</option>
+						<option value="embed">embed</option>
+						<option value="video">video</option>
+						<option value="sound">sound</option>
+						<option value="sticker">sticker</option>
+					</select>
+				</label>
+				<label>
+					Pinned
+					<select id="fPinned" bind:value={pinned} onchange={restartSearch}>
+						<option value="">any</option>
+						<option value="true">pinned</option>
+						<option value="false">not pinned</option>
+					</select>
+				</label>
+			</div>
+			<div class="date-presets">
+				<span>Quick dates</span>
+				<button type="button" onclick={() => setDatePreset(7)}>Last 7 days</button>
+				<button type="button" onclick={() => setDatePreset(30)}>Last 30 days</button>
+				<button type="button" onclick={() => setDatePreset(null)}>This year</button>
+			</div>
+	</form>
 
 	{#if recent.length && !activeFilters.length && !searching}
 		<div class="recent-row">
@@ -911,85 +954,6 @@
 			</button>
 		</div>
 	{/if}
-
-	<details class="adv" id="adv" bind:open={advOpen}>
-		<summary>
-			Advanced filters
-			{#if activeAdvancedCount}
-				<span class="count-badge">{activeAdvancedCount}</span>
-			{/if}
-		</summary>
-		<div class="adv-grid">
-			<label>
-				Author
-				<input
-					id="fFrom"
-					type="text"
-					placeholder="e.g. alice"
-					autocomplete="off"
-					bind:value={from}
-					oninput={handleInput}
-				/>
-			</label>
-			<label>
-				Mentions
-				<input
-					id="fMentions"
-					type="text"
-					placeholder="e.g. bob"
-					autocomplete="off"
-					bind:value={mentions}
-					oninput={handleInput}
-				/>
-			</label>
-			<label>
-				After
-				<input id="fAfter" type="date" bind:value={after} onchange={restartSearch} />
-			</label>
-			<label>
-				Before
-				<input id="fBefore" type="date" bind:value={before} onchange={restartSearch} />
-			</label>
-			<label>
-				During
-				<input
-					id="fDuring"
-					type="text"
-					placeholder="e.g. 2024 or 2024-05"
-					autocomplete="off"
-					bind:value={during}
-					oninput={handleInput}
-				/>
-			</label>
-			<label>
-				Has
-				<select id="fHas" bind:value={has} onchange={restartSearch}>
-					<option value="">anything</option>
-					<option value="image">image</option>
-					<option value="file">file</option>
-					<option value="link">link</option>
-					<option value="embed">embed</option>
-					<option value="video">video</option>
-					<option value="sound">sound</option>
-					<option value="sticker">sticker</option>
-				</select>
-			</label>
-			<label>
-				Pinned
-				<select id="fPinned" bind:value={pinned} onchange={restartSearch}>
-					<option value="">any</option>
-					<option value="true">pinned</option>
-					<option value="false">not pinned</option>
-				</select>
-			</label>
-		</div>
-		<div class="date-presets">
-			<span>Quick dates</span>
-			<button type="button" onclick={() => setDatePreset(7)}>Last 7 days</button>
-			<button type="button" onclick={() => setDatePreset(30)}>Last 30 days</button>
-			<button type="button" onclick={() => setDatePreset(null)}>This year</button>
-		</div>
-	</details>
 
 	<details class="tips">
 		<summary>Search tips</summary>
@@ -1032,6 +996,12 @@
 			{/if}
 		{/if}
 	</div>
+
+	{#if !activeQuery && !searching}
+		<a class="activity-link" href="/activity">
+			View message activity <span aria-hidden="true">&rarr;</span>
+		</a>
+	{/if}
 
 	{#if searching}
 		<div class="skeleton-list" aria-hidden="true">
@@ -1188,23 +1158,21 @@
 		line-height: 1.65;
 	}
 
-	.hero-link {
+
+	.activity-link {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		margin-top: 16px;
-		padding: 7px 12px;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		background: #fff;
-		color: var(--ink);
-		font-size: 12px;
+		margin: 0 2px 16px;
+		color: var(--green);
+		font-size: 12.5px;
 		font-weight: 600;
 	}
 
-	.hero-link:hover {
-		border-color: var(--green);
+	.activity-link:hover {
 		color: var(--green2);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.searchcard {
@@ -1214,9 +1182,16 @@
 		border: 1px solid var(--line);
 		border-radius: 16px;
 		display: flex;
-		gap: 10px;
-		flex-wrap: wrap;
+		flex-direction: column;
+		gap: 12px;
 		box-shadow: 0 16px 36px -30px rgba(40, 31, 36, 0.35);
+	}
+
+	.search-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
 	}
 
 	.search-field {
@@ -1492,11 +1467,6 @@
 		color: var(--green2);
 	}
 
-	.chip-count {
-		margin-left: 4px;
-		color: var(--muted);
-		font-size: 10.5px;
-	}
 
 	.text-btn {
 		border: 0;
@@ -1576,11 +1546,7 @@
 		flex: none;
 	}
 
-	.adv {
-		margin: 0 0 10px;
-	}
 
-	.adv summary,
 	.tips summary {
 		cursor: pointer;
 		color: var(--muted);
@@ -1591,35 +1557,17 @@
 		width: max-content;
 	}
 
-	.adv summary:hover,
 	.tips summary:hover {
 		color: var(--ink);
 	}
 
-	.count-badge {
-		display: inline-grid;
-		place-items: center;
-		min-width: 17px;
-		height: 17px;
-		margin-left: 5px;
-		padding: 0 5px;
-		border-radius: 999px;
-		background: var(--green);
-		color: #f2f2f0;
-		font-size: 10px;
-		font-weight: 700;
-		line-height: 1;
-	}
 
 	.adv-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-		gap: 12px;
-		margin-top: 8px;
-		padding: 14px;
-		background: #fff;
-		border: 1px solid var(--line);
-		border-radius: 12px;
+		grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+		gap: 10px;
+		padding-top: 12px;
+		border-top: 1px solid var(--line);
 	}
 
 	.adv-grid label {
@@ -1652,7 +1600,6 @@
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 6px;
-		margin-top: 10px;
 		font-size: 11px;
 		color: var(--muted);
 	}
