@@ -521,7 +521,7 @@
 	}
 
 	.toolkit {
-		background: var(--urth-sand);
+		background: var(--soft);
 	}
 
 	.tool-grid {
@@ -552,8 +552,8 @@
 	.tool-card.featured {
 		background:
 			linear-gradient(115deg, rgba(245, 228, 35, 0.2), transparent 55%),
-			var(--urth-forest);
-		border-color: var(--urth-forest);
+			var(--green);
+		border-color: var(--green);
 		color: var(--paper);
 	}
 

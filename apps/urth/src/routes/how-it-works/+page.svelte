@@ -341,7 +341,7 @@
 	}
 
 	.status {
-		background: var(--urth-sand);
+		background: var(--soft);
 	}
 
 	.status-list {

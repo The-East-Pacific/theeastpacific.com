@@ -1,12 +1,13 @@
-:root {
-	--urth-sand: #f7f3e8;
-	--urth-forest: #164a2c;
-	--urth-forest-deep: #0e3220;
-	--urth-leaf: #2e8b57;
-	--urth-sky: #dfeef0;
-	--urth-sepia: #7b4b24;
-	--urth-gold: #d9a441;
-}
+/*
+ * Urth tools follow the official TEP brand guide (https://tep.one/brand):
+ * - Desert Storm #F2F2F0 (paper)
+ * - Ripe Lemon   #F5E423 (accent)
+ * - Jewel        #1A6F34 (main identity)
+ * - Sea Nymph    #6EA7A1 (accent)
+ * - Thunder      #281F24 (ink)
+ * Typography: Climate Crisis for display marks, League Spartan 900 for
+ * headings, Sora for body. Tokens come from @tep/ui/tokens.css.
+ */
 
 body {
 	background: var(--paper);
@@ -59,12 +60,6 @@ body {
 	background: var(--yellow);
 }
 
-.urth-card {
-	border: 1px solid var(--line);
-	border-radius: var(--radius-lg);
-	background: #fff;
-}
-
 .urth-badge {
 	display: inline-flex;
 	align-items: center;
@@ -79,13 +74,13 @@ body {
 }
 
 .badge-live {
-	background: var(--green-soft);
-	color: var(--green2);
+	background: var(--teal);
+	color: var(--ink);
 }
 
 .badge-next {
-	background: var(--yellow-soft);
-	color: #5d4a00;
+	background: var(--yellow);
+	color: var(--ink);
 }
 
 .badge-plan {

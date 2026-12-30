@@ -406,17 +406,17 @@
 		text-transform: uppercase;
 	}
 
-	.summary-card.sev-high .summary-num { color: #9b2c21; }
-	.summary-card.sev-medium .summary-num { color: #93600d; }
-	.summary-card.sev-low .summary-num { color: #37618e; }
-	.summary-card.sev-info .summary-num { color: #586670; }
+	.summary-card.sev-high { border-top: 4px solid var(--ink); }
+	.summary-card.sev-medium { border-top: 4px solid var(--yellow); }
+	.summary-card.sev-low { border-top: 4px solid var(--teal); }
+	.summary-card.sev-info { border-top: 4px solid var(--line); }
 
 	.method-note {
 		margin-top: 14px;
 		padding: 13px 15px;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
-		background: var(--urth-sand);
+		background: var(--soft);
 		color: var(--muted);
 		font-size: 12.5px;
 		line-height: 1.65;
@@ -588,20 +588,20 @@
 		overflow-wrap: anywhere;
 	}
 
-	.issue-card.sev-high { border-left-color: #a53024; }
-	.issue-card.sev-medium { border-left-color: #c18a23; }
-	.issue-card.sev-low { border-left-color: #4d78a8; }
-	.issue-card.sev-info { border-left-color: #7f8b93; }
+	.issue-card.sev-high { border-left-color: var(--ink); }
+	.issue-card.sev-medium { border-left-color: var(--yellow); }
+	.issue-card.sev-low { border-left-color: var(--teal); }
+	.issue-card.sev-info { border-left-color: var(--line); }
 
-	.sev-badge-high { background: #f8e1df; color: #8a1f14; }
-	.sev-badge-medium { background: #fdf0d5; color: #7a4b05; }
-	.sev-badge-low { background: #edf2f8; color: #284e7a; }
-	.sev-badge-info { background: #eef0f1; color: #46535c; }
+	.sev-badge-high { background: var(--ink); color: var(--paper); }
+	.sev-badge-medium { background: var(--yellow); color: var(--ink); }
+	.sev-badge-low { background: var(--teal); color: var(--ink); }
+	.sev-badge-info { background: var(--soft); color: var(--muted); }
 
-	.sev-text-high { color: #9b2c21; }
-	.sev-text-medium { color: #93600d; }
-	.sev-text-low { color: #37618e; }
-	.sev-text-info { color: #586670; }
+	.sev-text-high { background: var(--ink); color: var(--paper); }
+	.sev-text-medium { background: var(--yellow); color: var(--ink); }
+	.sev-text-low { background: var(--teal); color: var(--ink); }
+	.sev-text-info { background: var(--soft); color: var(--muted); }
 
 	.empty-note {
 		margin-top: 22px;
@@ -610,7 +610,7 @@
 	}
 
 	.pages-section {
-		background: var(--urth-sand);
+		background: var(--soft);
 	}
 
 	.entity-grid {
@@ -699,7 +699,7 @@
 		margin: 8px 0 0;
 		padding: 9px 11px;
 		border-left: 3px solid var(--teal);
-		background: var(--urth-sand);
+		background: var(--paper);
 		color: var(--muted);
 		font-size: 12px;
 		line-height: 1.6;
@@ -748,7 +748,7 @@
 		margin-top: 14px;
 		padding: 13px 14px;
 		border-radius: var(--radius-sm);
-		background: #fbf9f5;
+		background: var(--paper);
 		border: 1px solid var(--line);
 	}
 
@@ -785,7 +785,9 @@
 
 	.eq-sev {
 		flex: 0 0 auto;
-		font-size: 9.5px;
+		padding: 2px 6px;
+		border-radius: 4px;
+		font-size: 9px;
 		font-weight: 800;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -831,7 +833,7 @@
 	th {
 		position: sticky;
 		top: 0;
-		background: var(--urth-sand);
+		background: var(--soft);
 		color: var(--muted);
 		font-size: 9.5px;
 		font-weight: 800;

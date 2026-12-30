@@ -116,10 +116,11 @@
 	}
 
 	.brand-text strong {
-		font-family: var(--font-display);
-		font-size: 22px;
-		font-weight: 900;
-		letter-spacing: -0.02em;
+		font-family: var(--font-accent);
+		font-size: 24px;
+		font-weight: 400;
+		line-height: 0.85;
+		letter-spacing: 0;
 	}
 
 	.brand-text span {
