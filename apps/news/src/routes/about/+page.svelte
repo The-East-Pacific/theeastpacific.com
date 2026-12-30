@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SiteHeader from '../../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const links = [
@@ -10,10 +11,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>About - TheEastPacific.com</title>
-	<meta name="description" content="About The East Pacific community." />
-</svelte:head>
+<Seo
+	title="About - TheEastPacific.com"
+	description="About TEP, an online gaming community founded in 2003: NationStates gameplay as The East Pacific, Urth forum roleplay and Valsora."
+	url="https://theeastpacific.com/about"
+	siteName="TheEastPacific.com"
+	image="https://theeastpacific.com/logo.png"
+/>
 
 <SiteHeader label="TheEastPacific.com" {links} active="" />
 

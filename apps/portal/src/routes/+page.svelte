@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SiteHeader from '../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const links = [
@@ -198,10 +199,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>TEP Hub - Community Portal</title>
-	<meta name="description" content="TEP Hub is the community portal for The East Pacific: forum, news, wiki, Urth maps, Valsora, Ledger, ChatTEP and more." />
-</svelte:head>
+<Seo
+	title="TEP Hub - Community Portal for The East Pacific, Urth & Valsora"
+	description="TEP Hub is the community portal for The East Pacific: forum, news, wiki, Urth maps, Valsora, Ledger, ChatTEP and more."
+	url="https://tep.one/"
+	siteName="TEP Hub"
+	image="https://tep.one/logo.png"
+/>
 
 <SiteHeader name="TEP Hub" label="Community Portal" {links} active="/" />
 

@@ -1,11 +1,31 @@
 <script lang="ts">
 	import SiteHeader from '../../../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import { formatDate } from '../../../lib/format';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const post = $derived(data.post);
+
+	const articleSchema = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'BlogPosting',
+			headline: post.title,
+			description: post.excerpt,
+			datePublished: post.date,
+			author: { '@type': 'Person', name: post.author },
+			publisher: {
+				'@type': 'Organization',
+				name: 'The East Pacific',
+				url: 'https://tep.one/',
+				logo: 'https://tep.one/logo.png'
+			},
+			mainEntityOfPage: `https://theeastpacific.com/blog/${post.slug}`,
+			url: `https://theeastpacific.com/blog/${post.slug}`
+		}).replace(/</g, '\\u003c')
+	);
 
 	const links = [
 		{ href: 'https://tep.one', label: 'TEP Hub', external: true },
@@ -15,10 +35,17 @@
 	];
 </script>
 
-<svelte:head>
-	<title>{post.title} - TheEastPacific.com</title>
-	<meta name="description" content={post.excerpt} />
-</svelte:head>
+<Seo
+	title={`${post.title} - TheEastPacific.com`}
+	description={post.excerpt || `News from The East Pacific: ${post.title}`}
+	url={`https://theeastpacific.com/blog/${post.slug}`}
+	type="article"
+	siteName="TheEastPacific.com"
+	image="https://theeastpacific.com/logo.png"
+	publishedTime={post.date}
+/>
+
+{@html `<script type="application/ld+json">${articleSchema}</script>`}
 
 <SiteHeader label="TheEastPacific.com" {links} active="/" />
 

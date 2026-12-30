@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SiteHeader from '../../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const links = [
@@ -48,10 +49,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Brand guide - TEP</title>
-	<meta name="description" content="Official TEP brand colors and typography." />
-</svelte:head>
+<Seo
+	title="TEP Brand Guide - Colors and Typography"
+	description="Official TEP brand colors, typography and usage guidelines."
+	url="https://tep.one/brand"
+	siteName="TEP Hub"
+	image="https://tep.one/logo.png"
+/>
 
 <SiteHeader name="TEP Hub" label="Brand Guide" {links} active="" />
 

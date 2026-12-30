@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SiteHeader from '../../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import SectionHeader from '../../../../../packages/ui/src/components/SectionHeader.svelte';
 	import { formatDate } from '../../lib/format';
@@ -16,10 +17,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>News - TheEastPacific.com</title>
-	<meta name="description" content="All news from The East Pacific." />
-</svelte:head>
+<Seo
+	title="News - TheEastPacific.com"
+	description="All news from The East Pacific, Urth and Valsora."
+	url="https://theeastpacific.com/blog"
+	siteName="TheEastPacific.com"
+	image="https://theeastpacific.com/logo.png"
+/>
 
 <SiteHeader label="TheEastPacific.com" {links} active="/" />
 

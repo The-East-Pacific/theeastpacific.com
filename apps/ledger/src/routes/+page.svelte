@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SiteHeader from '../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const API = 'https://tep-archive-search.webmaster-748.workers.dev';
@@ -722,13 +723,13 @@
 	});
 </script>
 
-<svelte:head>
-	<title>TEP Ledger - Public Discord Archive</title>
-	<meta
-		name="description"
-		content="Search archived public Discord messages from across The East Pacific community."
-	/>
-</svelte:head>
+<Seo
+	title="TEP Ledger - Public Discord Archive"
+	description="Search archived public Discord messages from across The East Pacific community, including government, roleplay and community channels."
+	url="https://ledger.theeastpacific.com/"
+	siteName="TEP Ledger"
+	image="https://ledger.theeastpacific.com/logo.png"
+/>
 
 <SiteHeader name="TEP Ledger" label="Public Archive" {links} active="" />
 

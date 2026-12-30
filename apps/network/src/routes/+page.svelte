@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '../../../../packages/ui/src/components/Seo.svelte';
+
 	const sites = [
 		{
 			name: 'TEP Forum',
@@ -51,13 +53,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Tep Network - Nonprofit managing TEP infrastructure</title>
-	<meta
-		name="description"
-		content="Tep Network is a nonprofit managing shared digital infrastructure for The East Pacific, Urth, and Valsora."
-	/>
-</svelte:head>
+<Seo
+	title="Tep Network - Nonprofit Managing TEP Infrastructure"
+	description="Tep Network is a nonprofit managing shared digital infrastructure for The East Pacific, Urth, and Valsora."
+	url="https://tep.network/"
+	siteName="Tep Network"
+	image="https://tep.network/logo.png"
+/>
 
 <div class="page">
 	<header class="topbar">

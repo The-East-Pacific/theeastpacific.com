@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SiteHeader from '../../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import type { Doc } from '../content';
 
@@ -23,10 +24,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>{doc.title} - TEP Hub</title>
-	<meta name="description" content={doc.description} />
-</svelte:head>
+<Seo
+	title={`${doc.title} - TEP Hub`}
+	description={doc.description || `${doc.title} information for the TEP community.`}
+	url={`https://tep.one${active}`}
+	siteName="TEP Hub"
+	image="https://tep.one/logo.png"
+/>
 
 <SiteHeader name="TEP Hub" label="Community Portal" {links} active="/" />
 

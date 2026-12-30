@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SiteHeader from '../../../../../packages/ui/src/components/SiteHeader.svelte';
+	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 
 	const ACTIVITY_URL =
@@ -325,10 +326,13 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Activity - TEP Ledger</title>
-	<meta name="description" content="Message activity across the TEP Ledger Discord archive." />
-</svelte:head>
+<Seo
+	title="Activity - TEP Ledger"
+	description="Message activity over time across the TEP Ledger public Discord archive, broken down by branch and source."
+	url="https://ledger.theeastpacific.com/activity"
+	siteName="TEP Ledger"
+	image="https://ledger.theeastpacific.com/logo.png"
+/>
 
 <SiteHeader name="TEP Ledger" label="Public Archive" {links} active="" />
 
