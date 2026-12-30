@@ -540,7 +540,7 @@
 		width: 100%;
 		max-width: 1180px;
 		margin: 0 auto;
-		padding: 0 var(--gutter) 64px;
+		padding: 28px var(--gutter) 64px;
 	}
 
 	.back-link {
@@ -597,6 +597,119 @@
 		display: flex;
 		justify-content: flex-end;
 		margin-bottom: 14px;
+	}
+
+	.filter-panel {
+		display: grid;
+		gap: 12px;
+	}
+
+	.filter-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+	}
+
+	.filter-label {
+		width: 58px;
+		flex: none;
+		color: var(--muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.filter-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.filter-chips button {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 11px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--muted);
+		font-size: 11.5px;
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			background-color 140ms ease,
+			border-color 140ms ease,
+			color 140ms ease;
+	}
+
+	.filter-chips button:hover {
+		border-color: var(--ink);
+		color: var(--ink);
+	}
+
+	.filter-chips button.active {
+		border-color: var(--green);
+		background: var(--green);
+		color: #f2f2f0;
+	}
+
+	.filter-chips button i {
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		border-radius: 2px;
+		flex: none;
+	}
+
+	.summary-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 10px;
+		margin-top: 18px;
+	}
+
+	.summary-card {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 12px 14px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--paper);
+	}
+
+	.summary-card span {
+		color: var(--muted);
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.summary-card strong {
+		color: var(--ink);
+		font-size: 22px;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+	}
+
+	.summary-card small {
+		color: var(--muted);
+		font-size: 11px;
+	}
+
+	.no-activity {
+		margin-top: 18px;
+		padding: 32px 18px;
+		border: 1px dashed var(--line);
+		border-radius: 12px;
+		color: var(--muted);
+		font-size: 13px;
+		text-align: center;
 	}
 
 	.graph-toggle {
