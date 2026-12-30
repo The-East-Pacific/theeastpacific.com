@@ -8,6 +8,7 @@ SvelteKit monorepo for TEP's main websites.
 - `apps/portal` - tep.one (TEP Hub)
 - `apps/network` - tep.network (Tep Network)
 - `apps/ledger` - ledger.theeastpacific.com (public Discord archive)
+- `apps/urth` - urth.tep.one (Urth tools preview, password-gated)
 - `packages/ui` - shared colors, fonts and site components
 
 Brand colors and typography: https://tep.one/brand
@@ -19,6 +20,7 @@ npm install
 npm run dev:news
 npm run dev:portal
 npm run dev:network
+npm run dev:urth
 
 # Everything
 npm run check
@@ -31,9 +33,19 @@ Each app is a static SvelteKit build deployed as a Cloudflare Worker:
 cd apps/news && npm run build && npx wrangler deploy
 cd apps/portal && npm run build && npx wrangler deploy
 cd apps/network && npm run build && npx wrangler deploy
+cd apps/urth && npm run build && npx wrangler deploy
 ```
 
 Worker names and domain routes are in each app's `wrangler.jsonc`.
+
+### Urth preview gate
+
+`apps/urth` (urth.tep.one) is password-protected while in development. The Worker in
+`apps/urth/worker/index.js` runs before every request and checks the `SITE_PASSWORD`
+Worker secret (set with `npx wrangler secret put SITE_PASSWORD` from `apps/urth`, or
+through the `URTH_SITE_PASSWORD` GitHub Actions secret used by `Deploy Urth`). The
+gate fails closed if the secret is missing. Rotating the password invalidates all
+existing preview sessions.
 
 ## Content
 

@@ -8,11 +8,13 @@
 		"dev:portal": "npm run dev --workspace @tep/portal",
 		"dev:network": "npm run dev --workspace @tep/network",
 		"dev:ledger": "npm run dev --workspace @tep/ledger",
+		"dev:urth": "npm run dev --workspace @tep/urth",
 		"build": "npm run build --workspaces --if-present",
 		"check": "npm run check --workspaces --if-present",
 		"build:news": "npm run build --workspace @tep/news",
 		"build:portal": "npm run build --workspace @tep/portal",
 		"build:network": "npm run build --workspace @tep/network",
-		"build:ledger": "npm run build --workspace @tep/ledger"
+		"build:ledger": "npm run build --workspace @tep/ledger",
+		"build:urth": "npm run build --workspace @tep/urth"
 	}
 }

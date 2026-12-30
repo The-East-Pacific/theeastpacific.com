@@ -1,0 +1,42 @@
+name: Deploy Urth
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/urth/**'
+      - 'packages/ui/**'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-urth.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_PASSWORD: ${{ secrets.URTH_SITE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace @tep/urth
+      - name: Deploy to Cloudflare
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' && env.SITE_PASSWORD != '' }}
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/urth
+          command: deploy
+          secrets: |
+            SITE_PASSWORD
+      - name: Cloudflare deploy skipped
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' || env.SITE_PASSWORD == '' }}
+        run: |
+          echo "::warning::Urth built successfully, but Cloudflare deploy was skipped."
+          echo "Add repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (the TEP account that owns the tep.one zone), and URTH_SITE_PASSWORD to publish urth.tep.one."

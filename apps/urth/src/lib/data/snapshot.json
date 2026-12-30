@@ -1,0 +1,2499 @@
+{
+  "meta": {
+    "name": "Urth Snapshot",
+    "pilot": "pilot-01",
+    "generated_at": "2026-12-30T16:22:51+00:00",
+    "extraction": "deterministic wikitext parser and rule-based checks; no AI model used in this build",
+    "review_status": "unreviewed pilot data; every value is provisional until volunteer sign-off",
+    "sources": "TEPwiki MediaWiki API (public pages only); pilot roster in data/pilot/pages.json"
+  },
+  "summary": {
+    "entity_count": 8,
+    "issue_count": 18,
+    "issues_by_severity": {
+      "high": 3,
+      "medium": 3,
+      "low": 11,
+      "info": 1
+    },
+    "issues_by_code": {
+      "CONTESTED_STATUS": 1,
+      "CURRENCY_CODE_FORMAT": 1,
+      "DENSITY_MISMATCH": 1,
+      "EMPTY_INFOBOX": 1,
+      "GDP_POPULATION_YEAR_MISMATCH": 1,
+      "GDP_TOTAL_PER_CAPITA_MISMATCH": 3,
+      "GINI_SCALE_AMBIGUOUS": 2,
+      "IMPLAUSIBLE_IMPLIED_GDP_PER_CAPITA": 1,
+      "LIMITED_ECONOMIC_DATA": 4,
+      "PARENT_NOT_IN_INFOBOX": 1,
+      "POPULATION_NEEDS_REVIEW": 1,
+      "POPULATION_VALUE_LOOKS_LIKE_YEAR": 1
+    }
+  },
+  "issues": [
+    {
+      "id": "ISS-001",
+      "entity_id": "free_pax_states",
+      "entity_name": "Free Pax States",
+      "severity": "high",
+      "code": "GDP_TOTAL_PER_CAPITA_MISMATCH",
+      "message": "Reported nominal GDP total ($2,384 trillion) differs from listed per-capita GDP ($11,352) × 2023 population (209,994,312): implied total is about 2.384 trillion in the same reported currency units. The reported total is about 1,000× the implied total.",
+      "fields": [
+        "gdp.nominal.total",
+        "gdp.nominal.per_capita",
+        "population"
+      ],
+      "raw": {
+        "gdp_nominal": "$2,384 trillion",
+        "gdp_nominal_per_capita": "$11,352",
+        "population": "209,994,312"
+      },
+      "computed": {
+        "reported_total": 2384000000000000,
+        "implied_total": 2383855429824,
+        "ratio_reported_to_implied": 1000.0606455300062,
+        "relative_difference": 999.0606455300062,
+        "population_value": 209994312,
+        "population_year": 2023,
+        "gdp_year": 2023,
+        "same_year": true
+      },
+      "suggestion": "Reviewer to check for a units/scale typo (for example 'trillion' vs 'billion'), or a year/definition mismatch. Do not auto-change the value.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-002",
+      "entity_id": "free_pax_states",
+      "entity_name": "Free Pax States",
+      "severity": "high",
+      "code": "IMPLAUSIBLE_IMPLIED_GDP_PER_CAPITA",
+      "message": "PPP GDP total ($4,370 trillion) ÷ 2023 population (209,994,312) implies about 20.810 million per person in the same reported currency units, which is implausibly high. A units/scale error in the total is likely, and there is no per-capita field in the infobox to cross-check it.",
+      "fields": [
+        "gdp.ppp.total",
+        "population"
+      ],
+      "raw": {
+        "gdp_ppp": "$4,370 trillion",
+        "population": "209,994,312"
+      },
+      "computed": {
+        "reported_total": 4370000000000000,
+        "implied_per_capita": 20810087.465607163,
+        "population_value": 209994312,
+        "population_year": 2023
+      },
+      "suggestion": "Reviewer to check the total's scale (for example 'trillion' vs 'billion'); do not auto-change it.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-003",
+      "entity_id": "packilvania",
+      "entity_name": "Packilvania",
+      "severity": "medium",
+      "code": "DENSITY_MISMATCH",
+      "message": "Listed population density (183.26/km²) differs from latest population (1,301,000,000, 2022) ÷ area (6,445,653.34 km²) = 201.84/km² by 9.2%.",
+      "fields": [
+        "population_density_km2",
+        "population",
+        "geography.area.km2"
+      ],
+      "raw": {
+        "density": "183.26"
+      },
+      "computed": {
+        "computed_density_km2": 201.84,
+        "population_value": 1301000000,
+        "population_year": 2022,
+        "relative_difference": 0.0921
+      },
+      "suggestion": "Reviewer to check whether density uses a different population year or land-area definition.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-004",
+      "entity_id": "packilvania",
+      "entity_name": "Packilvania",
+      "severity": "medium",
+      "code": "GDP_TOTAL_PER_CAPITA_MISMATCH",
+      "message": "Reported PPP GDP total (20.546 trillion KRB) differs from listed per-capita GDP (17,538.14 KRB) × 2022 population (1,301,000,000): implied total is about 22.817 trillion in the same reported currency units (10.0% difference).",
+      "fields": [
+        "gdp.ppp.total",
+        "gdp.ppp.per_capita",
+        "population"
+      ],
+      "raw": {
+        "gdp_ppp": "20.546 trillion [[Kirib|KRB]]",
+        "gdp_ppp_per_capita": "17,538.14 [[Kirib|KRB]]",
+        "population": "1,301,000,000"
+      },
+      "computed": {
+        "reported_total": 20546000000000.0,
+        "implied_total": 22817120140000.0,
+        "ratio_reported_to_implied": 0.9004642073116594,
+        "relative_difference": 0.09953579268834056,
+        "population_value": 1301000000,
+        "population_year": 2022,
+        "gdp_year": 2022,
+        "same_year": true
+      },
+      "suggestion": "Reviewer to check for a units/scale typo (for example 'trillion' vs 'billion'), or a year/definition mismatch. Do not auto-change the value.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-005",
+      "entity_id": "packilvania",
+      "entity_name": "Packilvania",
+      "severity": "low",
+      "code": "GDP_POPULATION_YEAR_MISMATCH",
+      "message": "Nominal GDP is for 2024 but the closest population observation is for 2022; per-capita comparison is approximate.",
+      "fields": [
+        "gdp.nominal.total",
+        "population"
+      ],
+      "raw": {
+        "gdp_nominal": "15 trillion [[Kirib|KRB]]",
+        "population": "1,301,000,000"
+      },
+      "computed": {
+        "gdp_year": 2024,
+        "population_year": 2022
+      },
+      "suggestion": "Reviewer to check whether same-year population and GDP figures exist.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-006",
+      "entity_id": "packilvania",
+      "entity_name": "Packilvania",
+      "severity": "low",
+      "code": "GINI_SCALE_AMBIGUOUS",
+      "message": "Gini value 39.76 appears to use a 0–100 scale; the pilot also contains 0–1 Gini values, so the dataset needs one confirmed convention.",
+      "fields": [
+        "gini"
+      ],
+      "raw": {
+        "gini": "39.76"
+      },
+      "computed": {
+        "value": 39.76,
+        "assumed_scale": "0-100"
+      },
+      "suggestion": "Reviewer to confirm the scale; Urth Snapshot should display the convention explicitly rather than silently convert.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-007",
+      "entity_id": "great_morstaybishlia",
+      "entity_name": "Great Morstaybishlia",
+      "severity": "low",
+      "code": "CURRENCY_CODE_FORMAT",
+      "message": "Currency code field reads '♅/KRB', which includes symbols or separators rather than a plain code.",
+      "fields": [
+        "currency.code"
+      ],
+      "raw": {
+        "currency_code": "♅/KRB"
+      },
+      "computed": {},
+      "suggestion": "Reviewer to confirm the canonical currency code to display; keep the raw field for reference.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-008",
+      "entity_id": "great_morstaybishlia",
+      "entity_name": "Great Morstaybishlia",
+      "severity": "low",
+      "code": "GDP_TOTAL_PER_CAPITA_MISMATCH",
+      "message": "Reported nominal GDP total ($15.934 trillion) differs from listed per-capita GDP ($34,382) × 2024 population (473,939,070): implied total is about 16.295 trillion in the same reported currency units (2.2% difference).",
+      "fields": [
+        "gdp.nominal.total",
+        "gdp.nominal.per_capita",
+        "population"
+      ],
+      "raw": {
+        "gdp_nominal": "{{increase}} $15.934 trillion (1st)",
+        "gdp_nominal_per_capita": "{{increase}} $34,382",
+        "population": "{{increase}} 473,939,070 (2nd)"
+      },
+      "computed": {
+        "reported_total": 15934000000000.0,
+        "implied_total": 16294973104740,
+        "ratio_reported_to_implied": 0.9778475789791271,
+        "relative_difference": 0.022152421020872892,
+        "population_value": 473939070,
+        "population_year": 2024,
+        "gdp_year": 2024,
+        "same_year": true
+      },
+      "suggestion": "Reviewer to check for a units/scale typo (for example 'trillion' vs 'billion'), or a year/definition mismatch. Do not auto-change the value.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-009",
+      "entity_id": "great_morstaybishlia",
+      "entity_name": "Great Morstaybishlia",
+      "severity": "low",
+      "code": "GINI_SCALE_AMBIGUOUS",
+      "message": "Gini value 0.38 appears to use a 0–1 scale; the pilot also contains 0–100 Gini values, so the dataset needs one confirmed convention.",
+      "fields": [
+        "gini"
+      ],
+      "raw": {
+        "gini": "0.38"
+      },
+      "computed": {
+        "value": 0.38,
+        "assumed_scale": "0-1"
+      },
+      "suggestion": "Reviewer to confirm the scale; Urth Snapshot should display the convention explicitly rather than silently convert.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-010",
+      "entity_id": "tarseen",
+      "entity_name": "Tarseen",
+      "severity": "low",
+      "code": "LIMITED_ECONOMIC_DATA",
+      "message": "No area or GDP fields were found in the infobox; Snapshot can show only identity/population data unless additional sources are added.",
+      "fields": [
+        "geography.area",
+        "economy.gdp"
+      ],
+      "raw": {},
+      "computed": {},
+      "suggestion": "Reviewer to confirm this is expected for the page; no values are inferred.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-011",
+      "entity_id": "tarseen",
+      "entity_name": "Tarseen",
+      "severity": "info",
+      "code": "CONTESTED_STATUS",
+      "message": "Classified as contested_territory because sovereignty_type = 'Contested'. Infobox note: 'by Free Pax States and Packilvania'; linked claimants parsed: free_pax_states, packilvania. No single parent is assigned. Review context: Infobox calls it the Tarseen Republic with sovereignty_type Contested, naming Free Pax States and Packilvania; the Free Pax States page lists Tarseen among outlying territories (verify classification).",
+      "fields": [
+        "kind",
+        "status",
+        "relationships.claimed_by_ids"
+      ],
+      "raw": {
+        "sovereignty_type": "Contested",
+        "sovereignty_note": "by [[Free Pax States]] and [[Packilvania]]"
+      },
+      "computed": {},
+      "suggestion": "Reviewer to confirm whether the entity should be modeled as a contested territory, a separate sovereign state, or both.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-012",
+      "entity_id": "iseul",
+      "entity_name": "Iseul",
+      "severity": "low",
+      "code": "LIMITED_ECONOMIC_DATA",
+      "message": "No area or GDP fields were found in the infobox; Snapshot can show only identity/population data unless additional sources are added.",
+      "fields": [
+        "geography.area",
+        "economy.gdp"
+      ],
+      "raw": {},
+      "computed": {},
+      "suggestion": "Reviewer to confirm this is expected for the page; no values are inferred.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-013",
+      "entity_id": "iseul",
+      "entity_name": "Iseul",
+      "severity": "low",
+      "code": "PARENT_NOT_IN_INFOBOX",
+      "message": "The page is classified as a territory, but the infobox contains no parent/sovereign field linking it to a parent state. Review context: Official name identifies a Special Administrative Region; two population vintages (2019 estimate, 2014 census); infobox has no parent/sovereign field; the Free Pax States page lists Iseul among outlying territories (verify).",
+      "fields": [
+        "relationships.parent_ids"
+      ],
+      "raw": {},
+      "computed": {},
+      "suggestion": "Reviewer to confirm the parent relationship and its source; do not infer it from the page title alone.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-014",
+      "entity_id": "hoopland",
+      "entity_name": "Hoopland Metropolitan Area",
+      "severity": "low",
+      "code": "LIMITED_ECONOMIC_DATA",
+      "message": "No area or GDP fields were found in the infobox; Snapshot can show only identity/population data unless additional sources are added.",
+      "fields": [
+        "geography.area",
+        "economy.gdp"
+      ],
+      "raw": {},
+      "computed": {},
+      "suggestion": "Reviewer to confirm this is expected for the page; no values are inferred.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-015",
+      "entity_id": "kuter_kebir",
+      "entity_name": "Kuter Kebir",
+      "severity": "medium",
+      "code": "POPULATION_VALUE_LOOKS_LIKE_YEAR",
+      "message": "The census population field contains 2023, which is implausibly small for a population and looks like a year placed in the population field.",
+      "fields": [
+        "population.census.no-year"
+      ],
+      "raw": {
+        "population_census": "2023"
+      },
+      "computed": {},
+      "suggestion": "Reviewer to confirm whether this value is a year or a population; if it is a year, move it to the matching year field.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-016",
+      "entity_id": "kuter_kebir",
+      "entity_name": "Kuter Kebir",
+      "severity": "low",
+      "code": "LIMITED_ECONOMIC_DATA",
+      "message": "No area or GDP fields were found in the infobox; Snapshot can show only identity/population data unless additional sources are added.",
+      "fields": [
+        "geography.area",
+        "economy.gdp"
+      ],
+      "raw": {},
+      "computed": {},
+      "suggestion": "Reviewer to confirm this is expected for the page; no values are inferred.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-017",
+      "entity_id": "kuter_kebir",
+      "entity_name": "Kuter Kebir",
+      "severity": "low",
+      "code": "POPULATION_NEEDS_REVIEW",
+      "message": "The estimate population value could not be accepted automatically: No year found for this population figure.",
+      "fields": [
+        "population.estimate.no-year"
+      ],
+      "raw": {
+        "population_estimate": "3,921,754"
+      },
+      "computed": {},
+      "suggestion": "Reviewer to confirm the value and year from the source page.",
+      "review_status": "open"
+    },
+    {
+      "id": "ISS-018",
+      "entity_id": "east_gemica",
+      "entity_name": "East Gemica",
+      "severity": "high",
+      "code": "EMPTY_INFOBOX",
+      "message": "No usable infobox values were found; the infobox fields are empty or contain only HTML comments.",
+      "fields": [
+        "*"
+      ],
+      "raw": {},
+      "computed": {},
+      "suggestion": "Reviewer to confirm the entity's status and whether a usable source page exists; do not invent values.",
+      "review_status": "open"
+    }
+  ],
+  "entities": [
+    {
+      "id": "free_pax_states",
+      "name": "Free Pax States",
+      "kind": "sovereign_state",
+      "kind_basis": "Infobox template 'Infobox country' with country-level fields.",
+      "subtype": null,
+      "status": "current",
+      "review_context": "Sovereign parent state; detailed infobox; nominal and PPP GDP; currency YR.",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "Free Pax States",
+        "wiki_url": "https://tep.wiki/wiki/Free_Pax_States",
+        "revision_url": "https://tep.wiki/index.php?title=Free+Pax+States&oldid=95924",
+        "revision_id": 95924,
+        "revision_timestamp": "2026-09-15T04:46:04Z",
+        "page_id": 971,
+        "raw_file": "data/pilot/raw/free_pax_states.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "Astryon"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "209,994,312 (2023)"
+        },
+        {
+          "label": "Area",
+          "value": "1,427,684.74 km?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "$2,384 trillion"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "$4,370 trillion"
+        },
+        {
+          "label": "Currency",
+          "value": "Yasterean Recan (Y♮) (YR)"
+        },
+        {
+          "label": "ISO code",
+          "value": "FPS"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "?"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "sovereign_state",
+          "raw": "Infobox template 'Infobox country' with country-level fields.",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "current",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.official_name",
+          "value": "The Imperial Alliance of Free Pax States",
+          "raw": "The Imperial Alliance of Free Pax States",
+          "source_field": "conventional_long_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Free Pax States",
+          "raw": "Free Pax States",
+          "source_field": "common_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.native_name",
+          "value": "Ynseyes Pxilvnia Kiramise Ojkg Kiramise Mukorasak Seysa",
+          "raw": "''Ynseyes Pxilvnia Kiramise'' <br> ''Ojkg Kiramise Mukorasak Seysa'' <br> [[File:Mukorasak Seysa.png|frameless]]",
+          "source_field": "native_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.motto",
+          "value": "Forged from War, Dedicated to Peace",
+          "raw": "Forged from War, Dedicated to Peace",
+          "source_field": "national_motto",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.anthem",
+          "value": "Prevail",
+          "raw": "[[Prevail]]<div>[[File:PGA_Anthem.ogg]]</div>",
+          "source_field": "national_anthem",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Rekomi",
+          "raw": "Rekomi",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.sovereignty_type",
+          "value": "Independence",
+          "raw": "Independence",
+          "source_field": "sovereignty_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.sovereignty_note",
+          "value": "From Packilvania",
+          "raw": "From [[Packilvania]]",
+          "source_field": "sovereignty_note",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "(none parsed)",
+          "raw": "",
+          "source_field": "",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.type",
+          "value": "Federal Monarchy",
+          "raw": "Federal Monarchy",
+          "source_field": "government_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.legislature",
+          "value": "Kyluhe",
+          "raw": "Kyluhe",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.leaders",
+          "value": "Anshah (Empress): Enda “Glendale” Jung; Kiebshah (Prime Minister): Xand “Alexander” Caven",
+          "raw": "",
+          "source_field": "leader_title*/leader_name*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.capital",
+          "value": "Astryon",
+          "raw": "Astryon",
+          "source_field": "capital",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.area.km2",
+          "value": "1,427,684.74 km²",
+          "raw": "1427684.74",
+          "source_field": "area_km2",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.area.sq_mi",
+          "value": "551,229.63 sq mi",
+          "raw": "551229.63",
+          "source_field": "area_sq_mi",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "population.estimate.2023",
+          "value": "209,994,312",
+          "raw": "209,994,312",
+          "source_field": "population_estimate",
+          "status": "parsed",
+          "note": "year=2023",
+          "issues": ""
+        },
+        {
+          "field": "gdp.nominal.total",
+          "value": "$2,384 trillion",
+          "raw": "$2,384 trillion",
+          "source_field": "gdp_nominal",
+          "status": "parsed",
+          "note": "year=2023; currency_marker=$",
+          "issues": "GDP_TOTAL_PER_CAPITA_MISMATCH"
+        },
+        {
+          "field": "gdp.nominal.per_capita",
+          "value": "$11,352",
+          "raw": "$11,352",
+          "source_field": "gdp_nominal_per_capita",
+          "status": "parsed",
+          "note": "year=2023; currency_marker=$",
+          "issues": "GDP_TOTAL_PER_CAPITA_MISMATCH"
+        },
+        {
+          "field": "gdp.ppp.total",
+          "value": "$4,370 trillion",
+          "raw": "$4,370 trillion",
+          "source_field": "gdp_ppp",
+          "status": "parsed",
+          "note": "year=2023; currency_marker=$",
+          "issues": "IMPLAUSIBLE_IMPLIED_GDP_PER_CAPITA"
+        },
+        {
+          "field": "currency.name",
+          "value": "Yasterean Recan (Y♮)",
+          "raw": "Yasterean Recan (Y♮)",
+          "source_field": "currency",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "currency.code",
+          "value": "YR",
+          "raw": "YR",
+          "source_field": "currency_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "iso",
+          "value": "FPS",
+          "raw": "FPS",
+          "source_field": "iso3166code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "calling_code",
+          "value": "+3",
+          "raw": "[[+3]]",
+          "source_field": "calling_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "cctld",
+          "value": ".fps .ypk .sey",
+          "raw": ".fps .ypk .sey",
+          "source_field": "cctld",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "drives_on",
+          "value": "right",
+          "raw": "right (side of road)",
+          "source_field": "drives_on",
+          "status": "parsed",
+          "note": "raw normalized from 'right (side of road)'",
+          "issues": ""
+        },
+        {
+          "field": "date_format",
+          "value": "MM/DD/YYYY",
+          "raw": "MM/DD/YYYY",
+          "source_field": "date_format",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.official",
+          "value": "Kilumi",
+          "raw": "[[Kilumi]]",
+          "source_field": "official_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.national",
+          "value": "Staynish",
+          "raw": "Staynish",
+          "source_field": "national_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.regional",
+          "value": "Kaoghoni, Wakov",
+          "raw": "Kaoghoni, Wakov",
+          "source_field": "regional_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "derived.area_sq_mi_from_km2",
+          "value": "551,232.16",
+          "raw": "",
+          "source_field": "computed",
+          "status": "computed",
+          "note": "computed from geography.area.km2; not an infobox value",
+          "issues": ""
+        },
+        {
+          "field": "derived.population_density_km2_from_latest",
+          "value": "147.09 people/km²",
+          "raw": "",
+          "source_field": "computed",
+          "status": "computed",
+          "note": "computed from latest valid population (209,994,312, 2023) ÷ area; not an infobox value",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-001",
+        "ISS-002"
+      ]
+    },
+    {
+      "id": "packilvania",
+      "name": "Packilvania",
+      "kind": "sovereign_state",
+      "kind_basis": "Infobox template 'Infobox country' with country-level fields.",
+      "subtype": null,
+      "status": "current",
+      "review_context": "Detailed infobox; GDP reported in KRB; national currency PXD; nominal and PPP figures with different years.",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "Packilvania",
+        "wiki_url": "https://tep.wiki/wiki/Packilvania",
+        "revision_url": "https://tep.wiki/index.php?title=Packilvania&oldid=89475",
+        "revision_id": 89475,
+        "revision_timestamp": "2025-08-29T03:06:31Z",
+        "page_id": 595,
+        "raw_file": "data/pilot/raw/packilvania.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "Bingol"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "1,301,000,000 (2022)"
+        },
+        {
+          "label": "Area",
+          "value": "6,445,653.34 km?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "15 trillion KRB"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "20.546 trillion KRB"
+        },
+        {
+          "label": "Currency",
+          "value": "Packilvanian dinar (PXD)"
+        },
+        {
+          "label": "ISO code",
+          "value": "PAX"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "?"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "sovereign_state",
+          "raw": "Infobox template 'Infobox country' with country-level fields.",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "current",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.official_name",
+          "value": "Sultanate of Packilvania",
+          "raw": "Sultanate of Packilvania",
+          "source_field": "conventional_long_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Packilvania",
+          "raw": "Packilvania",
+          "source_field": "common_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.native_name",
+          "value": "Packilvanian: luShultaniyat aBakhilfaniya",
+          "raw": "[[Packilvanian language|Packilvanian]]: ''luShultaniyat aBakhilfaniya''<br>\n[[File:Bakhilfaniya.png|100x100px]]",
+          "source_field": "native_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.motto",
+          "value": "Packilvanian: \" Ashamiliya!\" Staynish: \"Assimilate!\"",
+          "raw": "[[Packilvanian language|Packilvanian]]: \"'' Ashamiliya!''\" <br>\n[[Staynish]]: \"Assimilate!\"",
+          "source_field": "national_motto",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.anthem",
+          "value": "Packilvanian: luHimaan luShahitishme aBakhilfaniya Staynish: Imperial Anthem of Packilvania",
+          "raw": "[[Packilvanian language|Packilvanian]]: ''luHimaan luShahitishme aBakhilfaniya''<br>[[Staynish]]: Imperial Anthem of Packilvania",
+          "source_field": "national_anthem",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Packilvanian, Pax",
+          "raw": "Packilvanian, Pax",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "(none parsed)",
+          "raw": "",
+          "source_field": "",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.type",
+          "value": "Unitary theocratic absolute monarchy",
+          "raw": "Unitary theocratic absolute monarchy",
+          "source_field": "government_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.legislature",
+          "value": "Parliament of Packilvania",
+          "raw": "[[Parliament of Packilvania]]",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.leaders",
+          "value": "Sultan: Thumim V; Crown Prince: Vacant; Deputy Crown Prince: Vacant; Prime Minister: Prince Ludan; Sultana: Saga of Tynam",
+          "raw": "",
+          "source_field": "leader_title*/leader_name*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.capital",
+          "value": "Bingol",
+          "raw": "[[Bingol]]",
+          "source_field": "capital",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.largest_city",
+          "value": "Bingol",
+          "raw": "capital",
+          "source_field": "largest_city",
+          "status": "parsed",
+          "note": "Infobox value was 'capital'; resolved to the capital value.",
+          "issues": ""
+        },
+        {
+          "field": "geography.area.km2",
+          "value": "6,445,653.34 km²",
+          "raw": "6445653.34",
+          "source_field": "area_km2",
+          "status": "parsed",
+          "note": "",
+          "issues": "DENSITY_MISMATCH"
+        },
+        {
+          "field": "population.estimate.2022",
+          "value": "1,301,000,000",
+          "raw": "1,301,000,000",
+          "source_field": "population_estimate",
+          "status": "parsed",
+          "note": "year=2022",
+          "issues": ""
+        },
+        {
+          "field": "population.census.2010",
+          "value": "1,123,345,000",
+          "raw": "1,123,345,000",
+          "source_field": "population_census",
+          "status": "parsed",
+          "note": "year=2010",
+          "issues": ""
+        },
+        {
+          "field": "population_density_km2",
+          "value": "183.26",
+          "raw": "183.26",
+          "source_field": "population_density_km2",
+          "status": "parsed",
+          "note": "",
+          "issues": "DENSITY_MISMATCH"
+        },
+        {
+          "field": "gdp.nominal.total",
+          "value": "15 trillion KRB",
+          "raw": "15 trillion [[Kirib|KRB]]",
+          "source_field": "gdp_nominal",
+          "status": "parsed",
+          "note": "year=2024; currency_marker=KRB",
+          "issues": "GDP_POPULATION_YEAR_MISMATCH"
+        },
+        {
+          "field": "gdp.nominal.per_capita",
+          "value": "11,538 KRB",
+          "raw": "11,538 [[Kirib|KRB]]",
+          "source_field": "gdp_nominal_per_capita",
+          "status": "parsed",
+          "note": "year=2024; currency_marker=KRB",
+          "issues": ""
+        },
+        {
+          "field": "gdp.ppp.total",
+          "value": "20.546 trillion KRB",
+          "raw": "20.546 trillion [[Kirib|KRB]]",
+          "source_field": "gdp_ppp",
+          "status": "parsed",
+          "note": "year=2022; currency_marker=KRB",
+          "issues": "GDP_TOTAL_PER_CAPITA_MISMATCH"
+        },
+        {
+          "field": "gdp.ppp.per_capita",
+          "value": "17,538.14 KRB",
+          "raw": "17,538.14 [[Kirib|KRB]]",
+          "source_field": "gdp_ppp_per_capita",
+          "status": "parsed",
+          "note": "year=2022; currency_marker=KRB",
+          "issues": "GDP_TOTAL_PER_CAPITA_MISMATCH"
+        },
+        {
+          "field": "gini",
+          "value": "39.76",
+          "raw": "39.76",
+          "source_field": "gini",
+          "status": "parsed",
+          "note": "year=2021",
+          "issues": "GINI_SCALE_AMBIGUOUS"
+        },
+        {
+          "field": "hdi",
+          "value": "0.689",
+          "raw": "0.689",
+          "source_field": "hdi",
+          "status": "parsed",
+          "note": "year=2021",
+          "issues": ""
+        },
+        {
+          "field": "currency.name",
+          "value": "Packilvanian dinar",
+          "raw": "[[Packilvanian dinar]]",
+          "source_field": "currency",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "currency.code",
+          "value": "PXD",
+          "raw": "PXD",
+          "source_field": "currency_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "iso",
+          "value": "PAX",
+          "raw": "PAX",
+          "source_field": "iso3166code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "calling_code",
+          "value": "+2",
+          "raw": "+2",
+          "source_field": "calling_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "cctld",
+          "value": ".pax",
+          "raw": ".pax",
+          "source_field": "cctld",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "drives_on",
+          "value": "right",
+          "raw": "right",
+          "source_field": "drives_on",
+          "status": "parsed",
+          "note": "raw normalized from 'right'",
+          "issues": ""
+        },
+        {
+          "field": "date_format",
+          "value": "yyyy/mm/dd",
+          "raw": "yyyy/mm/dd",
+          "source_field": "date_format",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "time_zone",
+          "value": "West Packilvanian Time (WPT), Central West Packilvanian Time (CWPT), Central East Packilvanian Time (CEPT), East Packilvanian Time (EPT)",
+          "raw": "West Packilvanian Time (WPT), Central West Packilvanian Time (CWPT), Central East Packilvanian Time (CEPT), East Packilvanian Time (EPT)",
+          "source_field": "time_zone",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.official",
+          "value": "Packilvanian",
+          "raw": "[[Packilvanian language|Packilvanian]]",
+          "source_field": "official_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "established",
+          "value": "Iktanite dynasty (675); Zubraynite dynasty (1275); Demirite dynasty (1675); Packilvanian Communist Party (1917); Bedonite dynasty (1985)",
+          "raw": "",
+          "source_field": "established_event*/established_date*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "derived.area_sq_mi_from_km2",
+          "value": "2,488,680.67",
+          "raw": "",
+          "source_field": "computed",
+          "status": "computed",
+          "note": "computed from geography.area.km2; not an infobox value",
+          "issues": ""
+        },
+        {
+          "field": "derived.population_density_km2_from_latest",
+          "value": "201.84 people/km²",
+          "raw": "",
+          "source_field": "computed",
+          "status": "computed",
+          "note": "computed from latest valid population (1,301,000,000, 2022) ÷ area; not an infobox value",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-003",
+        "ISS-004",
+        "ISS-005",
+        "ISS-006"
+      ]
+    },
+    {
+      "id": "great_morstaybishlia",
+      "name": "Great Morstaybishlia",
+      "kind": "sovereign_state",
+      "kind_basis": "Infobox template 'Infobox country' with country-level fields.",
+      "subtype": null,
+      "status": "current",
+      "review_context": "Detailed infobox; currency Kirib (KRB); /wiki/Morstaybishlia is a redlink; this is the current sovereign page.",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "Great Morstaybishlia",
+        "wiki_url": "https://tep.wiki/wiki/Great_Morstaybishlia",
+        "revision_url": "https://tep.wiki/index.php?title=Great+Morstaybishlia&oldid=91860",
+        "revision_id": 91860,
+        "revision_timestamp": "2025-12-20T06:47:31Z",
+        "page_id": 202,
+        "raw_file": "data/pilot/raw/great_morstaybishlia.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "Sani Bursil"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "473,939,070 (2024)"
+        },
+        {
+          "label": "Area",
+          "value": "3,638,382 km?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "$15.934 trillion (1st)"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "?"
+        },
+        {
+          "label": "Currency",
+          "value": "Kirib (♅/KRB)"
+        },
+        {
+          "label": "ISO code",
+          "value": "MSB"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "?"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "sovereign_state",
+          "raw": "Infobox template 'Infobox country' with country-level fields.",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "current",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.official_name",
+          "value": "Imperial Kingdom of Great Morstaybishlia",
+          "raw": "Imperial Kingdom of Great Morstaybishlia",
+          "source_field": "conventional_long_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Great Morstaybishlia",
+          "raw": "Great Morstaybishlia",
+          "source_field": "common_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.anthem",
+          "value": "\"March of the Fatherland\"",
+          "raw": "\"March of the Fatherland\" <br>[[File:March of the Fatherland.ogg]]",
+          "source_field": "national_anthem",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Morst, Morstaybishlian",
+          "raw": "Morst, Morstaybishlian",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "(none parsed)",
+          "raw": "",
+          "source_field": "",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.type",
+          "value": "Federal parliamentary Constitutional monarchy",
+          "raw": "[[wikipedia:Federation|Federal]] [[wikipedia:Parliamentary system|parliamentary]] [[wikipedia:Constitutional monarchy|Constitutional monarchy]]",
+          "source_field": "government_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.legislature",
+          "value": "Samming",
+          "raw": "[[Samming]]",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.leaders",
+          "value": "King: Lambertus VII; High Elderthane: Franklin Barvata",
+          "raw": "",
+          "source_field": "leader_title*/leader_name*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.capital",
+          "value": "Sani Bursil",
+          "raw": "[[Sani Bursil]]",
+          "source_field": "capital",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.largest_city",
+          "value": "Sani Bursil",
+          "raw": "[[Sani Bursil]]",
+          "source_field": "largest_city",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.area.km2",
+          "value": "3,638,382 km²",
+          "raw": "3,638,382",
+          "source_field": "area_km2",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "population.census.2024",
+          "value": "473,939,070",
+          "raw": "{{increase}} 473,939,070 (2nd)",
+          "source_field": "population_census",
+          "status": "parsed",
+          "note": "year=2024",
+          "issues": ""
+        },
+        {
+          "field": "population_density_km2",
+          "value": "130.3",
+          "raw": "130.3",
+          "source_field": "population_density_km2",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "gdp.nominal.total",
+          "value": "$15.934 trillion (1st)",
+          "raw": "{{increase}} $15.934 trillion (1st)",
+          "source_field": "gdp_nominal",
+          "status": "parsed",
+          "note": "year=2024; currency_marker=$",
+          "issues": "GDP_TOTAL_PER_CAPITA_MISMATCH"
+        },
+        {
+          "field": "gdp.nominal.per_capita",
+          "value": "$34,382",
+          "raw": "{{increase}} $34,382",
+          "source_field": "gdp_nominal_per_capita",
+          "status": "parsed",
+          "note": "year=2024; currency_marker=$",
+          "issues": "GDP_TOTAL_PER_CAPITA_MISMATCH"
+        },
+        {
+          "field": "gini",
+          "value": "0.38",
+          "raw": "0.38",
+          "source_field": "gini",
+          "status": "parsed",
+          "note": "year=2024",
+          "issues": "GINI_SCALE_AMBIGUOUS"
+        },
+        {
+          "field": "hdi",
+          "value": "0.904",
+          "raw": "0.904",
+          "source_field": "hdi",
+          "status": "parsed",
+          "note": "year=2018",
+          "issues": ""
+        },
+        {
+          "field": "currency.name",
+          "value": "Kirib",
+          "raw": "[[Kirib]]",
+          "source_field": "currency",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "currency.code",
+          "value": "♅/KRB",
+          "raw": "♅/KRB",
+          "source_field": "currency_code",
+          "status": "parsed",
+          "note": "",
+          "issues": "CURRENCY_CODE_FORMAT"
+        },
+        {
+          "field": "iso",
+          "value": "MSB",
+          "raw": "MSB",
+          "source_field": "iso3166code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "calling_code",
+          "value": "+75",
+          "raw": "+75",
+          "source_field": "calling_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "cctld",
+          "value": ".MB",
+          "raw": ".MB",
+          "source_field": "cctld",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "drives_on",
+          "value": "left",
+          "raw": "The left",
+          "source_field": "drives_on",
+          "status": "parsed",
+          "note": "raw normalized from 'The left'",
+          "issues": ""
+        },
+        {
+          "field": "date_format",
+          "value": "dd/mm/yyyy yyyy/mm/dd",
+          "raw": "dd/mm/yyyy<br>yyyy/mm/dd",
+          "source_field": "date_format",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "time_zone",
+          "value": "Toransloe Mean Time",
+          "raw": "Toransloe Mean <br />Time",
+          "source_field": "time_zone",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "established",
+          "value": "Union of the thrones under Lambertus III (1515); Annexation of the Kormistazmic Empire (1575); Secession of Axdel (1970); Acts of Union of Morstaybishlia and Jusdelva (2016)",
+          "raw": "",
+          "source_field": "established_event*/established_date*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "derived.area_sq_mi_from_km2",
+          "value": "1,404,787.14",
+          "raw": "",
+          "source_field": "computed",
+          "status": "computed",
+          "note": "computed from geography.area.km2; not an infobox value",
+          "issues": ""
+        },
+        {
+          "field": "derived.population_density_km2_from_latest",
+          "value": "130.26 people/km²",
+          "raw": "",
+          "source_field": "computed",
+          "status": "computed",
+          "note": "computed from latest valid population (473,939,070, 2024) ÷ area; not an infobox value",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-007",
+        "ISS-008",
+        "ISS-009"
+      ]
+    },
+    {
+      "id": "tarseen",
+      "name": "Tarseen",
+      "kind": "contested_territory",
+      "kind_basis": "sovereignty_type in infobox is 'Contested'.",
+      "subtype": "contested territory",
+      "status": "contested",
+      "review_context": "Infobox calls it the Tarseen Republic with sovereignty_type Contested, naming Free Pax States and Packilvania; the Free Pax States page lists Tarseen among outlying territories (verify classification).",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "Tarseen",
+        "wiki_url": "https://tep.wiki/wiki/Tarseen",
+        "revision_url": "https://tep.wiki/index.php?title=Tarseen&oldid=86708",
+        "revision_id": 86708,
+        "revision_timestamp": "2025-05-12T22:13:29Z",
+        "page_id": 13421,
+        "raw_file": "data/pilot/raw/tarseen.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "Astlyon"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "18,375,923 (2023)"
+        },
+        {
+          "label": "Area",
+          "value": "?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "?"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "?"
+        },
+        {
+          "label": "Currency",
+          "value": "Yasterean Recan (Y♮) (YR)"
+        },
+        {
+          "label": "ISO code",
+          "value": "TAR"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "parent: ?; claimed by: free_pax_states, packilvania"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "contested_territory",
+          "raw": "sovereignty_type in infobox is 'Contested'.",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": "CONTESTED_STATUS"
+        },
+        {
+          "field": "status",
+          "value": "contested",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": "CONTESTED_STATUS"
+        },
+        {
+          "field": "subtype",
+          "value": "contested territory",
+          "raw": "",
+          "source_field": "identity",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.official_name",
+          "value": "Tarseen Republic",
+          "raw": "Tarseen Republic",
+          "source_field": "conventional_long_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Tarseen",
+          "raw": "Tarseen",
+          "source_field": "common_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.native_name",
+          "value": "Tarskgexkomi",
+          "raw": "Tarskgexkomi",
+          "source_field": "native_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.anthem",
+          "value": "Prevail",
+          "raw": "[[Prevail]]<div>[[File:PGA_Anthem.ogg]]</div>",
+          "source_field": "national_anthem",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Tarskomi",
+          "raw": "Tarskomi",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.sovereignty_type",
+          "value": "Contested",
+          "raw": "Contested",
+          "source_field": "sovereignty_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.sovereignty_note",
+          "value": "by Free Pax States and Packilvania",
+          "raw": "by [[Free Pax States]] and [[Packilvania]]",
+          "source_field": "sovereignty_note",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "(none parsed)",
+          "raw": "",
+          "source_field": "",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.claims_clean",
+          "value": "by Free Pax States and Packilvania",
+          "raw": "by [[Free Pax States]] and [[Packilvania]]",
+          "source_field": "sovereignty_note",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.claimed_by_ids",
+          "value": "free_pax_states, packilvania",
+          "raw": "by [[Free Pax States]] and [[Packilvania]]",
+          "source_field": "sovereignty_note",
+          "status": "derived",
+          "note": "",
+          "issues": "CONTESTED_STATUS"
+        },
+        {
+          "field": "government.type",
+          "value": "Federal Monarchy",
+          "raw": "Federal Monarchy",
+          "source_field": "government_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.legislature",
+          "value": "Ma Kyluhe",
+          "raw": "Ma Kyluhe",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.leaders",
+          "value": "Regent of Tarseen: Ilmadean Ashtawan",
+          "raw": "",
+          "source_field": "leader_title*/leader_name*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.capital",
+          "value": "Astlyon",
+          "raw": "Astlyon",
+          "source_field": "capital",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.largest_city",
+          "value": "Pharhenant",
+          "raw": "Pharhenant",
+          "source_field": "largest_city",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "population.estimate.2023",
+          "value": "18,375,923",
+          "raw": "18,375,923",
+          "source_field": "population_estimate",
+          "status": "parsed",
+          "note": "year=2023",
+          "issues": ""
+        },
+        {
+          "field": "currency.name",
+          "value": "Yasterean Recan (Y♮)",
+          "raw": "Yasterean Recan (Y♮)",
+          "source_field": "currency",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "currency.code",
+          "value": "YR",
+          "raw": "YR",
+          "source_field": "currency_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "iso",
+          "value": "TAR",
+          "raw": "TAR",
+          "source_field": "iso3166code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "calling_code",
+          "value": "+9",
+          "raw": "[[+9]]",
+          "source_field": "calling_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "cctld",
+          "value": ".tn.fps",
+          "raw": ".tn.fps",
+          "source_field": "cctld",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "drives_on",
+          "value": "right",
+          "raw": "right (side of road)",
+          "source_field": "drives_on",
+          "status": "parsed",
+          "note": "raw normalized from 'right (side of road)'",
+          "issues": ""
+        },
+        {
+          "field": "date_format",
+          "value": "MM/DD/YYYY",
+          "raw": "MM/DD/YYYY",
+          "source_field": "date_format",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.official",
+          "value": "Kilumi",
+          "raw": "[[Kilumi]]",
+          "source_field": "official_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.national",
+          "value": "Staynish",
+          "raw": "Staynish",
+          "source_field": "national_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "established",
+          "value": "Independance from Packilvania (1920)",
+          "raw": "",
+          "source_field": "established_event*/established_date*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-010",
+        "ISS-011"
+      ]
+    },
+    {
+      "id": "iseul",
+      "name": "Iseul",
+      "kind": "territory",
+      "kind_basis": "Official name or settlement type identifies a Special Administrative Region.",
+      "subtype": "Special Administrative Region",
+      "status": "current",
+      "review_context": "Official name identifies a Special Administrative Region; two population vintages (2019 estimate, 2014 census); infobox has no parent/sovereign field; the Free Pax States page lists Iseul among outlying territories (verify).",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "Iseul",
+        "wiki_url": "https://tep.wiki/wiki/Iseul",
+        "revision_url": "https://tep.wiki/index.php?title=Iseul&oldid=78806",
+        "revision_id": 78806,
+        "revision_timestamp": "2024-08-08T00:10:16Z",
+        "page_id": 239,
+        "raw_file": "data/pilot/raw/iseul.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "?"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "772,960 (2019)"
+        },
+        {
+          "label": "Area",
+          "value": "?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "?"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "?"
+        },
+        {
+          "label": "Currency",
+          "value": "Southeast Yasteria Dollar (SY)"
+        },
+        {
+          "label": "ISO code",
+          "value": "ISAR"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "?"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "territory",
+          "raw": "Official name or settlement type identifies a Special Administrative Region.",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "current",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "subtype",
+          "value": "Special Administrative Region",
+          "raw": "",
+          "source_field": "identity",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.official_name",
+          "value": "Iseul Special Administrative Region of Non-Mainland Peregrinia",
+          "raw": "Iseul Special Administrative Region of Non-Mainland Peregrinia",
+          "source_field": "conventional_long_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Iseul",
+          "raw": "Iseul",
+          "source_field": "common_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.motto",
+          "value": "Ad augusta per angusta City Animal: Kodkod",
+          "raw": "Ad augusta per angusta<br> '''City Animal:''' [https://en.wikipedia.org/wiki/Kodkod Kodkod]",
+          "source_field": "national_motto",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Iseulander",
+          "raw": "Iseulander",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "(none parsed)",
+          "raw": "",
+          "source_field": "",
+          "status": "derived",
+          "note": "",
+          "issues": "PARENT_NOT_IN_INFOBOX"
+        },
+        {
+          "field": "government.legislature",
+          "value": "City-Council",
+          "raw": "City-Council",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "government.leaders",
+          "value": "King: Warwick Kabuverdianu; Governor: Ely Seok",
+          "raw": "",
+          "source_field": "leader_title*/leader_name*",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "population.estimate.2019",
+          "value": "772,960",
+          "raw": "772,960",
+          "source_field": "population_estimate",
+          "status": "parsed",
+          "note": "year=2019",
+          "issues": ""
+        },
+        {
+          "field": "population.census.2014",
+          "value": "770,189",
+          "raw": "770,189",
+          "source_field": "population_census",
+          "status": "parsed",
+          "note": "year=2014",
+          "issues": ""
+        },
+        {
+          "field": "currency.name",
+          "value": "Southeast Yasteria Dollar",
+          "raw": "Southeast Yasteria Dollar",
+          "source_field": "currency",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "currency.code",
+          "value": "SY",
+          "raw": "SY",
+          "source_field": "currency_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "iso",
+          "value": "ISAR",
+          "raw": "ISAR",
+          "source_field": "iso3166code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "calling_code",
+          "value": "475",
+          "raw": "475",
+          "source_field": "calling_code",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "cctld",
+          "value": ".isl",
+          "raw": ".isl",
+          "source_field": "cctld",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "drives_on",
+          "value": "right",
+          "raw": "right",
+          "source_field": "drives_on",
+          "status": "parsed",
+          "note": "raw normalized from 'right'",
+          "issues": ""
+        },
+        {
+          "field": "languages.official",
+          "value": "Codexian",
+          "raw": "Codexian",
+          "source_field": "official_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-012",
+        "ISS-013"
+      ]
+    },
+    {
+      "id": "hoopland",
+      "name": "Hoopland Metropolitan Area",
+      "kind": "territory",
+      "kind_basis": "Infobox template 'Infobox political division' (political division).",
+      "subtype": "Special Administrative Region",
+      "status": "current",
+      "review_context": "Redirects to 'Hoopland Metropolitan Area'; Infobox political division; parent shown as Free Pax States; sparse stats (population only).",
+      "aliases": [
+        "Hoopland"
+      ],
+      "sources": {
+        "wiki_title": "Hoopland Metropolitan Area",
+        "wiki_url": "https://tep.wiki/wiki/Hoopland_Metropolitan_Area",
+        "revision_url": "https://tep.wiki/index.php?title=Hoopland+Metropolitan+Area&oldid=79559",
+        "revision_id": 79559,
+        "revision_timestamp": "2024-10-07T06:14:07Z",
+        "page_id": 510,
+        "raw_file": "data/pilot/raw/hoopland.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "Hooplend"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "19,015,914 (2023)"
+        },
+        {
+          "label": "Area",
+          "value": "?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "?"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "?"
+        },
+        {
+          "label": "Currency",
+          "value": "?"
+        },
+        {
+          "label": "ISO code",
+          "value": "?"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "free_pax_states"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "territory",
+          "raw": "Infobox template 'Infobox political division' (political division).",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "current",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "subtype",
+          "value": "Special Administrative Region",
+          "raw": "",
+          "source_field": "identity",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Hoopland Metropolitan Area",
+          "raw": "Hoopland Metropolitan Area",
+          "source_field": "name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.native_name",
+          "value": "Hoopse",
+          "raw": "Hoopse",
+          "source_field": "native_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Hooplander",
+          "raw": "Hooplander",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.subdivision_type",
+          "value": "Sovereign State",
+          "raw": "Sovereign State",
+          "source_field": "subdivision_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.subdivision_name",
+          "value": "Free Pax States",
+          "raw": "[[Free Pax States]]",
+          "source_field": "subdivision_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "free_pax_states",
+          "raw": "[[Free Pax States]]",
+          "source_field": "subdivision_name",
+          "status": "derived",
+          "note": "subdivision_name in infobox",
+          "issues": ""
+        },
+        {
+          "field": "government.legislature",
+          "value": "Unified City Council",
+          "raw": "Unified City Council",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.administrative_center",
+          "value": "Hooplend",
+          "raw": "Hooplend",
+          "source_field": "admin_center",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.largest_settlement",
+          "value": "Hoopland",
+          "raw": "Hoopland",
+          "source_field": "largest_settlement",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "population.estimate.2023",
+          "value": "19,015,914",
+          "raw": "19,015,914",
+          "source_field": "population_estimate",
+          "status": "parsed",
+          "note": "year=2023",
+          "issues": ""
+        },
+        {
+          "field": "languages.official",
+          "value": "Kilumi",
+          "raw": "[[Kilumi]]",
+          "source_field": "official_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.recognized",
+          "value": "Packilvanian language",
+          "raw": "[[Packilvanian language]]",
+          "source_field": "recognized_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-014"
+      ]
+    },
+    {
+      "id": "kuter_kebir",
+      "name": "Kuter Kebir",
+      "kind": "territory",
+      "kind_basis": "Infobox template 'Infobox political division' (political division).",
+      "subtype": "Special Administrative Region",
+      "status": "current",
+      "review_context": "Special Administrative Region; parent shown as Free Pax States; population_census field contains 2023 (looks like a year in the population field); sparse stats.",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "Kuter Kebir",
+        "wiki_url": "https://tep.wiki/wiki/Kuter_Kebir",
+        "revision_url": "https://tep.wiki/index.php?title=Kuter+Kebir&oldid=79283",
+        "revision_id": 79283,
+        "revision_timestamp": "2024-09-05T07:07:31Z",
+        "page_id": 7205,
+        "raw_file": "data/pilot/raw/kuter_kebir.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "Palisade"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "?"
+        },
+        {
+          "label": "Area",
+          "value": "?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "?"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "?"
+        },
+        {
+          "label": "Currency",
+          "value": "?"
+        },
+        {
+          "label": "ISO code",
+          "value": "?"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "free_pax_states"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "territory",
+          "raw": "Infobox template 'Infobox political division' (political division).",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "current",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "subtype",
+          "value": "Special Administrative Region",
+          "raw": "",
+          "source_field": "identity",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.common_name",
+          "value": "Kuter Kebir",
+          "raw": "Kuter Kebir",
+          "source_field": "name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.demonym",
+          "value": "Kutti",
+          "raw": "Kutti",
+          "source_field": "demonym",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.subdivision_type",
+          "value": "Sovereign State",
+          "raw": "Sovereign State",
+          "source_field": "subdivision_type",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "identity.subdivision_name",
+          "value": "Free Pax States",
+          "raw": "[[Free Pax States]]",
+          "source_field": "subdivision_name",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "free_pax_states",
+          "raw": "[[Free Pax States]]",
+          "source_field": "subdivision_name",
+          "status": "derived",
+          "note": "subdivision_name in infobox",
+          "issues": ""
+        },
+        {
+          "field": "government.legislature",
+          "value": "Legislative Directorate",
+          "raw": "Legislative Directorate",
+          "source_field": "legislature",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.administrative_center",
+          "value": "Palisade",
+          "raw": "Palisade",
+          "source_field": "admin_center",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "geography.largest_settlement",
+          "value": "City of Kuter Kebir",
+          "raw": "City of Kuter Kebir",
+          "source_field": "largest_settlement",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "population.estimate.no-year",
+          "value": "3,921,754",
+          "raw": "3,921,754",
+          "source_field": "population_estimate",
+          "status": "needs_review",
+          "note": "No year found for this population figure.",
+          "issues": "POPULATION_NEEDS_REVIEW"
+        },
+        {
+          "field": "population.census.no-year",
+          "value": "2,023",
+          "raw": "2023",
+          "source_field": "population_census",
+          "status": "needs_review",
+          "note": "No year found for this population figure.",
+          "issues": "POPULATION_VALUE_LOOKS_LIKE_YEAR"
+        },
+        {
+          "field": "languages.official",
+          "value": "Kilumi",
+          "raw": "[[Kilumi]]",
+          "source_field": "official_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "languages.recognized",
+          "value": "Packilvanian language",
+          "raw": "[[Packilvanian language]]",
+          "source_field": "recognized_languages",
+          "status": "parsed",
+          "note": "",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-015",
+        "ISS-016",
+        "ISS-017"
+      ]
+    },
+    {
+      "id": "east_gemica",
+      "name": "East Gemica",
+      "kind": "unknown",
+      "kind_basis": "No usable infobox values (empty or comment-only infobox).",
+      "subtype": null,
+      "status": "unknown",
+      "review_context": "Infobox country with fields present only as HTML comments; no facts extracted; listed as an outlying territory on the Free Pax States page (verify).",
+      "aliases": [],
+      "sources": {
+        "wiki_title": "East Gemica",
+        "wiki_url": "https://tep.wiki/wiki/East_Gemica",
+        "revision_url": "https://tep.wiki/index.php?title=East+Gemica&oldid=39004",
+        "revision_id": 39004,
+        "revision_timestamp": "2021-09-07T20:31:47Z",
+        "page_id": 8233,
+        "raw_file": "data/pilot/raw/east_gemica.wikitext"
+      },
+      "key_facts": [
+        {
+          "label": "Capital / admin center",
+          "value": "?"
+        },
+        {
+          "label": "Latest valid population",
+          "value": "?"
+        },
+        {
+          "label": "Area",
+          "value": "?"
+        },
+        {
+          "label": "GDP nominal total",
+          "value": "?"
+        },
+        {
+          "label": "GDP PPP total",
+          "value": "?"
+        },
+        {
+          "label": "Currency",
+          "value": "?"
+        },
+        {
+          "label": "ISO code",
+          "value": "?"
+        },
+        {
+          "label": "Parent / claims",
+          "value": "?"
+        }
+      ],
+      "rows": [
+        {
+          "field": "kind",
+          "value": "unknown",
+          "raw": "No usable infobox values (empty or comment-only infobox).",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "status",
+          "value": "unknown",
+          "raw": "",
+          "source_field": "rule",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        },
+        {
+          "field": "relationships.parent_ids",
+          "value": "(none parsed)",
+          "raw": "",
+          "source_field": "",
+          "status": "derived",
+          "note": "",
+          "issues": ""
+        }
+      ],
+      "issue_ids": [
+        "ISS-018"
+      ]
+    }
+  ]
+}
