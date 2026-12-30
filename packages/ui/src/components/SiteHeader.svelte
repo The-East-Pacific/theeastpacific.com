@@ -37,10 +37,10 @@
 		<nav class="nav-links" aria-label="Site">
 			{#each links as link}
 				<a
-					class:active={link.href === active}
 					href={link.href}
 					target={link.external ? '_blank' : undefined}
 					rel={link.external ? 'noopener' : undefined}
+					aria-current={link.href === active ? 'page' : undefined}
 				>
 					{link.label}
 				</a>
@@ -56,7 +56,7 @@
 				aria-expanded={open}
 				onclick={() => (open = !open)}
 			>
-				{open ? '×' : '☰'}
+				{open ? 'Close' : 'Menu'}
 			</button>
 		</div>
 	</div>
@@ -65,10 +65,10 @@
 		<nav class="mobile-menu" aria-label="Site">
 			{#each links as link}
 				<a
-					class:active={link.href === active}
 					href={link.href}
 					target={link.external ? '_blank' : undefined}
 					rel={link.external ? 'noopener' : undefined}
+					aria-current={link.href === active ? 'page' : undefined}
 					onclick={() => (open = false)}
 				>
 					{link.label}
@@ -81,11 +81,8 @@
 
 <style>
 	.nav {
-		position: sticky;
-		top: 0;
-		z-index: 50;
 		border-bottom: 1px solid var(--line);
-		background: rgba(252, 252, 248, 0.92);
+		background: rgba(242, 242, 240, 0.94);
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
 	}
@@ -97,15 +94,9 @@
 		gap: 16px;
 		width: 100%;
 		max-width: var(--max);
-		height: 60px;
+		min-height: 64px;
 		margin: 0 auto;
 		padding: 0 var(--gutter);
-	}
-
-	@media (min-width: 900px) {
-		.nav-inner {
-			height: 64px;
-		}
 	}
 
 	.brand {
@@ -165,7 +156,8 @@
 	.nav-links {
 		display: none;
 		align-items: center;
-		gap: 4px;
+		gap: 20px;
+		margin-left: auto;
 	}
 
 	@media (min-width: 800px) {
@@ -175,8 +167,7 @@
 	}
 
 	.nav-links a {
-		padding: 8px 12px;
-		border-radius: var(--radius-pill);
+		padding: 8px 2px;
 		font-size: 12.5px;
 		font-weight: 600;
 		color: var(--muted);
@@ -184,13 +175,6 @@
 
 	.nav-links a:hover {
 		color: var(--ink);
-		background: var(--soft);
-	}
-
-	.nav-links a.active {
-		color: var(--ink);
-		background: var(--soft);
-		box-shadow: inset 0 -2px 0 var(--green);
 	}
 
 	.nav-right {
@@ -202,12 +186,14 @@
 	.menu-btn {
 		display: grid;
 		place-items: center;
-		width: 40px;
-		height: 40px;
+		height: 36px;
+		padding: 0 12px;
 		border: 1px solid var(--line);
 		border-radius: var(--radius-pill);
-		background: white;
-		font-size: 18px;
+		background: #fff;
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--ink);
 		cursor: pointer;
 	}
 
@@ -238,13 +224,13 @@
 	}
 
 	.mobile-menu a {
-		padding: 12px 14px;
-		border-radius: var(--radius-sm);
-		font-size: 15px;
+		padding: 11px 12px;
+		border-radius: 10px;
+		font-size: 14px;
 		font-weight: 600;
 	}
 
-	.mobile-menu a.active {
+	.mobile-menu a:hover {
 		background: var(--soft);
 	}
 </style>
