@@ -47,6 +47,12 @@ through the `URTH_SITE_PASSWORD` GitHub Actions secret used by `Deploy Urth`). T
 gate fails closed if the secret is missing. Rotating the password invalidates all
 existing preview sessions.
 
+To publish `urth.tep.one`, the `Deploy Urth` workflow needs `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` repository secrets for the TEP Cloudflare account that owns the
+`tep.one` zone, in addition to `URTH_SITE_PASSWORD`. Without them the workflow builds
+the app and skips the deploy with a warning. The Worker config uses a Cloudflare
+Custom Domain route (`urth.tep.one`) so DNS and the certificate are created on deploy.
+
 ## Content
 
 - News posts: `apps/news/src/content/blog` (synced from the forum)
