@@ -5,54 +5,48 @@
 	const links = [
 		{ href: '/', label: 'Home' },
 		{ href: '/passport', label: 'Passport' },
-		{ href: '/snapshot', label: 'Urth Snapshot' },
+		{ href: '/snapshot', label: 'Snapshot' },
 		{ href: '/how-it-works', label: 'How it works' }
 	];
 </script>
 
-<header class="nav">
-	<div class="nav-inner">
+<header class="masthead">
+	<div class="masthead-inner">
 		<a class="brand" href="/" onclick={() => (open = false)}>
-			<img class="logo" src="/icons/urth-icon.png" alt="" />
+			<img class="brand-icon" src="/icons/urth-icon.png" alt="" />
 			<span class="brand-text">
 				<strong>Urth</strong>
 				<span>A TEP community</span>
 			</span>
 		</a>
 
-		<nav class="nav-links" aria-label="Urth tools">
+		<nav class="links" aria-label="Urth tools">
 			{#each links as link}
-				<a
-					class:active={link.href === active}
-					href={link.href}
-					aria-current={link.href === active ? 'page' : undefined}
-				>
+				<a class:active={link.href === active} href={link.href} aria-current={link.href === active ? 'page' : undefined}>
 					{link.label}
 				</a>
 			{/each}
 		</nav>
 
-		<div class="nav-right">
-			<a class="btn btn-yellow btn-sm hide-small" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">
-				Urth Atlas ↗
-			</a>
-			<form method="POST" action="/__logout" class="hide-small">
-				<button class="lock-btn" type="submit">Lock preview</button>
+		<div class="tools">
+			<a class="small-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas ↗</a>
+			<form method="POST" action="/__logout">
+				<button class="small-button" type="submit">Lock</button>
 			</form>
 			<button
-				class="menu-btn"
+				class="menu-button"
 				type="button"
 				aria-label="Menu"
 				aria-expanded={open}
 				onclick={() => (open = !open)}
 			>
-				{open ? '×' : '☰'}
+				{open ? 'Close' : 'Menu'}
 			</button>
 		</div>
 	</div>
 
 	{#if open}
-		<nav class="mobile-menu" aria-label="Urth tools">
+		<nav class="mobile-links" aria-label="Urth tools">
 			{#each links as link}
 				<a
 					class:active={link.href === active}
@@ -63,9 +57,7 @@
 					{link.label}
 				</a>
 			{/each}
-			<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener" onclick={() => (open = false)}>
-				Urth Atlas ↗
-			</a>
+			<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener" onclick={() => (open = false)}>Urth Atlas ↗</a>
 			<form method="POST" action="/__logout" onsubmit={() => (open = false)}>
 				<button class="mobile-lock" type="submit">Lock preview</button>
 			</form>
@@ -74,24 +66,19 @@
 </header>
 
 <style>
-	.nav {
-		position: sticky;
-		top: 0;
-		z-index: 50;
+	.masthead {
 		border-bottom: 1px solid var(--line);
-		background: rgba(252, 252, 248, 0.94);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
+		background: var(--paper);
 	}
 
-	.nav-inner {
+	.masthead-inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16px;
+		gap: 18px;
 		width: 100%;
-		max-width: var(--max);
-		min-height: 62px;
+		max-width: 1060px;
+		min-height: 58px;
 		margin: 0 auto;
 		padding: 0 var(--gutter);
 	}
@@ -99,13 +86,13 @@
 	.brand {
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
-		min-width: 0;
+		gap: 9px;
+		flex: 0 0 auto;
 	}
 
-	.logo {
-		width: 36px;
-		height: 36px;
+	.brand-icon {
+		width: 28px;
+		height: 28px;
 		border-radius: 50%;
 		object-fit: cover;
 	}
@@ -113,144 +100,146 @@
 	.brand-text {
 		display: flex;
 		flex-direction: column;
-		line-height: 1.05;
+		line-height: 1;
 	}
 
 	.brand-text strong {
 		font-family: var(--font-accent);
-		font-size: 24px;
+		font-size: 22px;
 		font-weight: 400;
-		line-height: 0.85;
-		letter-spacing: 0;
+		line-height: 0.82;
 	}
 
 	.brand-text span {
-		font-size: 10.5px;
-		font-weight: 700;
-		letter-spacing: 0.04em;
+		margin-top: 3px;
 		color: var(--muted);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 	}
 
-	.nav-links {
+	.links {
 		display: none;
 		align-items: center;
-		gap: 4px;
+		gap: 20px;
+		margin-left: 12px;
+		margin-right: auto;
 	}
 
-	@media (min-width: 840px) {
-		.nav-links {
+	@media (min-width: 760px) {
+		.links {
 			display: flex;
 		}
 	}
 
-	.nav-links a {
-		padding: 8px 12px;
-		border-radius: var(--radius-pill);
+	.links a {
+		padding: 18px 0 16px;
+		border-bottom: 2px solid transparent;
+		color: var(--muted);
 		font-size: 12.5px;
 		font-weight: 600;
-		color: var(--muted);
 	}
 
-	.nav-links a:hover {
+	.links a:hover {
 		color: var(--ink);
-		background: var(--soft);
 	}
 
-	.nav-links a.active {
+	.links a.active {
+		border-bottom-color: var(--green);
 		color: var(--ink);
-		background: var(--soft);
-		box-shadow: inset 0 -2px 0 var(--green);
 	}
 
-	.nav-right {
+	.tools {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: 14px;
+		flex: 0 0 auto;
 	}
 
-	.lock-btn {
-		padding: 7px 10px;
-		border: 0;
-		border-radius: var(--radius-pill);
-		background: transparent;
+	.small-link,
+	.small-button {
+		display: none;
 		color: var(--muted);
 		font-size: 11.5px;
 		font-weight: 600;
+	}
+
+	.small-button {
+		padding: 0;
+		border: 0;
+		background: transparent;
 		cursor: pointer;
 	}
 
-	.lock-btn:hover {
-		background: var(--soft);
-		color: var(--ink);
-	}
-
-	.hide-small {
-		display: none;
-	}
-
-	@media (min-width: 840px) {
-		.hide-small {
-			display: inline-flex;
+	@media (min-width: 760px) {
+		.small-link,
+		.small-button {
+			display: inline;
 		}
 
-		form.hide-small {
+		.tools form {
 			display: block;
 		}
 	}
 
-	.menu-btn {
-		display: grid;
-		place-items: center;
-		width: 40px;
-		height: 40px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-pill);
-		background: white;
-		font-size: 18px;
-		line-height: 1;
-		cursor: pointer;
+	.small-link:hover,
+	.small-button:hover {
+		color: var(--ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
-	@media (min-width: 840px) {
-		.menu-btn {
+	.tools form {
+		display: none;
+		margin: 0;
+	}
+
+	.menu-button {
+		padding: 5px 8px;
+		border: 1px solid var(--line);
+		background: transparent;
+		color: var(--ink);
+		font-size: 11px;
+		font-weight: 700;
+	}
+
+	@media (min-width: 760px) {
+		.menu-button {
 			display: none;
 		}
 	}
 
-	.mobile-menu {
+	.mobile-links {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
-		padding: 12px var(--gutter) 18px;
 		border-top: 1px solid var(--line);
 		background: var(--paper);
-		box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.2);
 	}
 
-	.mobile-menu a {
-		padding: 11px 12px;
-		border-radius: var(--radius-sm);
-		font-size: 14px;
+	.mobile-links a {
+		padding: 10px var(--gutter);
+		border-bottom: 1px solid var(--line);
+		font-size: 13px;
 		font-weight: 600;
 	}
 
-	.mobile-menu a.active {
-		background: var(--soft);
+	.mobile-links a.active {
+		color: var(--green);
 	}
 
-	.mobile-menu form {
-		margin: 4px 0 0;
+	.mobile-links form {
+		margin: 0;
 	}
 
 	.mobile-lock {
 		width: 100%;
-		padding: 11px 12px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-sm);
-		background: white;
+		padding: 10px var(--gutter);
+		border: 0;
+		border-bottom: 1px solid var(--line);
+		background: transparent;
 		color: var(--muted);
 		font-size: 12px;
-		font-weight: 600;
 		text-align: left;
 		cursor: pointer;
 	}

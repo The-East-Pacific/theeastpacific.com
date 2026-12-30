@@ -154,51 +154,45 @@ function loginPage({ status = 401, error = '', next = '/', disabled = false }) {
 			display: grid;
 			place-items: center;
 			padding: 24px;
-			background:
-				radial-gradient(700px 340px at 85% 10%, rgba(245, 228, 35, 0.3), transparent 65%),
-				radial-gradient(600px 320px at 5% 95%, rgba(110, 167, 161, 0.35), transparent 70%),
-				#1a6f34;
-			color: #f2f2f0;
+			background: #f2f2f0;
+			color: #281f24;
 			font-family: "Sora", "Segoe UI", system-ui, sans-serif;
 		}
 		.card {
-			width: min(100%, 460px);
-			padding: 28px 26px 24px;
-			border: 1px solid rgba(242, 242, 240, 0.16);
-			border-radius: 22px;
-			background: rgba(40, 31, 36, 0.86);
-			box-shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.65);
-			backdrop-filter: blur(10px);
+			width: min(100%, 420px);
+			padding: 24px 24px 20px;
+			border: 1px solid #dcdad4;
+			border-top: 4px solid #1a6f34;
+			background: #fff;
 		}
-		.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+		.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
 		.seal {
-			display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-			border: 2px solid #f5e423; color: #f5e423; font-family: "Climate Crisis", "League Spartan", sans-serif;
-			font-weight: 400; font-size: 15px; line-height: 1;
+			display: grid; place-items: center; width: 34px; height: 34px;
+			border: 1px solid #1a6f34; color: #1a6f34; font-family: "Climate Crisis", "League Spartan", sans-serif;
+			font-weight: 400; font-size: 12px; line-height: 1;
 		}
 		.brand strong { display: block; font-family: "Climate Crisis", "League Spartan", sans-serif; font-weight: 400; font-size: 24px; line-height: 0.85; letter-spacing: 0; }
-		.brand span { display: block; margin-top: 3px; font-size: 10px; color: rgba(242, 242, 240, 0.64); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-		h1 { margin: 0 0 8px; font-family: "League Spartan", "Segoe UI", sans-serif; font-weight: 900; font-size: 30px; line-height: 0.95; letter-spacing: -0.03em; }
-		p { margin: 0 0 18px; color: rgba(242, 242, 240, 0.72); font-size: 13px; line-height: 1.65; }
-		label { display: block; margin-bottom: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242, 242, 240, 0.74); }
-		.row { display: flex; gap: 8px; }
+		.brand span { display: block; margin-top: 3px; font-size: 9.5px; color: #6d6469; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+		h1 { margin: 0 0 8px; font-family: "League Spartan", "Segoe UI", sans-serif; font-weight: 900; font-size: 28px; line-height: 0.98; letter-spacing: -0.025em; }
+		p { margin: 0 0 17px; color: #6d6469; font-size: 12.5px; line-height: 1.68; }
+		label { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #6d6469; }
+		.row { display: flex; gap: 7px; }
 		input[type="password"] {
-			flex: 1; min-width: 0; height: 44px; padding: 0 13px; border-radius: 11px;
-			border: 1px solid rgba(242, 242, 240, 0.22); background: rgba(242, 242, 240, 0.08); color: #f2f2f0; font: inherit; font-size: 14px;
+			flex: 1; min-width: 0; height: 38px; padding: 0 10px; border-radius: 2px;
+			border: 1px solid #dcdad4; background: #fff; color: #281f24; font: inherit; font-size: 13px;
 		}
-		input[type="password"]::placeholder { color: rgba(242, 242, 240, 0.45); }
-		input[type="password"]:focus { outline: 2px solid #f5e423; outline-offset: 2px; }
+		input[type="password"]::placeholder { color: #6d6469; opacity: 0.75; }
+		input[type="password"]:focus { outline: 2px solid #1a6f34; outline-offset: 1px; }
 		button {
-			height: 44px; padding: 0 18px; border: 0; border-radius: 11px; background: #f5e423; color: #281f24;
-			font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+			height: 38px; padding: 0 16px; border: 0; border-radius: 2px; background: #f5e423; color: #281f24;
+			font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
 		}
 		button:hover { background: #ffe94f; }
-		.error { margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: #f5e423; color: #281f24; font-size: 12.5px; font-weight: 600; }
-		.notice { padding: 12px 13px; border: 1px solid rgba(245, 228, 35, 0.4); border-radius: 11px; background: rgba(245, 228, 35, 0.1); color: rgba(242, 242, 240, 0.86); font-size: 12.5px; line-height: 1.6; }
-		code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
-		.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(242, 242, 240, 0.16); color: rgba(242, 242, 240, 0.52); font-size: 11px; }
-		.foot a { color: rgba(242, 242, 240, 0.76); text-decoration: none; }
-		.foot a:hover { color: #f5e423; }
+		.error { margin: 11px 0 0; padding: 7px 9px; border-left: 3px solid #1a6f34; background: #f2f2f0; color: #281f24; font-size: 12px; font-weight: 600; }
+		.notice { padding: 10px 11px; border: 1px solid #dcdad4; border-left: 3px solid #1a6f34; background: #f2f2f0; color: #6d6469; font-size: 12px; line-height: 1.6; }
+		code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; color: #281f24; }
+		.foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 12px; border-top: 1px solid #dcdad4; color: #6d6469; font-size: 10.5px; line-height: 1.5; }
+		.foot a { color: #1a6f34; text-decoration: underline; text-underline-offset: 2px; }
 	</style>
 </head>
 <body>
@@ -211,7 +205,7 @@ function loginPage({ status = 401, error = '', next = '/', disabled = false }) {
 			</div>
 		</div>
 		<h1>Private preview</h1>
-		<p>Urth’s new tools are being built in the open. This preview is password-protected while the first pilot is under review.</p>
+		<p>Urth’s tools are in a password-protected preview while the first pilot is under review. Enter the preview password to continue.</p>
 		${form}
 		<div class="foot">
 			<span>Private development preview · not official canon</span>

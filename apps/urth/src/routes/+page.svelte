@@ -2,292 +2,171 @@
 	import Seo from '../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../lib/components/UrthHeader.svelte';
-	import snapshotJson from '../lib/data/snapshot.json';
-	import type { SnapshotData } from '../lib/snapshot';
-
-	const snapshot = snapshotJson as unknown as SnapshotData;
-
-	type Tool = {
-		name: string;
-		kicker: string;
-		badge: string;
-		badgeClass: string;
-		summary: string;
-		detail: string;
-		href?: string;
-		external?: boolean;
-		action?: string;
-		featured?: boolean;
-	};
-
-	const tools: Tool[] = [
-		{
-			name: 'Urth Passport',
-			kicker: 'For newcomers',
-			badge: 'Live preview',
-			badgeClass: 'badge-live',
-			summary: 'Find your place in Urth in about two minutes.',
-			detail:
-				'Five quick choices match what you enjoy to three places and three roles worth exploring. No account, no nation, no wiki editing — and you do not have to arrive as a ruler.',
-			href: '/passport',
-			featured: true,
-			action: 'Take the Urth Passport'
-		},
-		{
-			name: 'Urth Snapshot',
-			kicker: 'Pilot preview',
-			badge: 'Open pilot',
-			badgeClass: 'badge-live',
-			summary: 'A source-linked view of Urth’s nations and territories.',
-			detail: `Our first working tool. It reads public TEPwiki infoboxes, separates facts from review questions, and links every value back to its revision. Currently a ${snapshot.summary.entity_count}-page pilot, still under review.`,
-			href: '/snapshot',
-			action: 'Open the pilot preview'
-		},
-		{
-			name: 'Founding Office',
-			kicker: 'For nation builders',
-			badge: 'In design',
-			badgeClass: 'badge-plan',
-			summary: 'Sketch a nation before you claim one.',
-			detail:
-				'Pick a tentative corner of the map, see realistic population and economy ranges drawn from comparable Urth nations, and prepare a clean packet for the Cartographers.',
-			href: '/how-it-works#founding-office',
-			action: 'See where it fits'
-		},
-		{
-			name: 'The Chronicle',
-			kicker: 'For history readers',
-			badge: 'In design',
-			badgeClass: 'badge-plan',
-			summary: 'Twenty years of Urth history as a timeline you can explore.',
-			detail:
-				'Browse by era, region, nation or person — and see what was happening around the world when your story begins.',
-			href: '/how-it-works#chronicle',
-			action: 'See where it fits'
-		},
-		{
-			name: 'Conlang Forge',
-			kicker: 'For language lovers',
-			badge: 'Exploring',
-			badgeClass: 'badge-plan',
-			summary: 'Lexicons and naming tools for Urth’s languages.',
-			detail:
-				'Structured word lists and phonotactic name suggestions built from the languages already documented on TEPwiki — never invented canon.',
-			href: '/how-it-works#conlang-forge',
-			action: 'See where it fits'
-		}
-	];
-
-	const steps = [
-		{
-			num: '01',
-			title: 'Find your corner',
-			body: 'Urth Passport asks what you enjoy — politics, trade, court intrigue, exploration, a quiet character scene — and points you to three places and three roles worth a look. No signup. No nation required.',
-			tag: 'Start here',
-			badgeClass: 'badge-next',
-			href: '/passport',
-			linkLabel: 'Take the two-minute quiz'
-		},
-		{
-			num: '02',
-			title: 'Meet the world',
-			body: 'Browse Urth Snapshot’s pilot profiles to see who is who, what is known, and what still needs a volunteer’s eyes. Every fact links back to its TEPwiki source.',
-			tag: 'Pilot open',
-			badgeClass: 'badge-live',
-			href: '/snapshot',
-			linkLabel: 'Open the pilot preview'
-		},
-		{
-			num: '03',
-			title: 'Step onto the map',
-			body: 'Open Urth Atlas to explore the political map, terrain, cities and measurements. When you are ready, the forum and Discord are there — at your pace, not as a prerequisite.',
-			tag: 'Open now',
-			badgeClass: 'badge-plan',
-			href: 'https://atlas.urthmaps.com/',
-			external: true,
-			linkLabel: 'Open Urth Atlas'
-		}
-	];
 </script>
 
 <Seo
-	title="Urth — Find your place in the world"
-	description="Tools for exploring, building and joining the world of Urth, a TEP community."
+	title="Urth — Tools and gazetteer"
+	description="Tools and a gazetteer for the world of Urth, a TEP community."
 	url="https://urth.tep.one/"
 	noindex={true}
 />
 
-<div class="private-ribbon">
-	<span class="dot"></span>
-	<span>Private preview · password-protected development build · nothing here is official canon</span>
+<div class="notice-bar">
+	Preview edition · not official canon · <a href="/how-it-works">About these tools and how they work</a>
 </div>
 
 <UrthHeader active="/" />
 
 <main>
-	<section class="hero">
-		<div class="container hero-grid">
-			<div class="hero-copy">
-				<span class="urth-kicker">World of Urth · A TEP community</span>
-				<h1>Find your place<br />in Urth.</h1>
-				<p class="hero-lede">
-					Urth is a shared world twenty years in the making. These tools help you explore it, build in
-					it, and join the story — without needing to know where to start.
+	<section class="masthead-plate">
+		<div class="wrap plate-grid">
+			<div class="plate-copy">
+				<span class="small-caps">A TEP community · Tools &amp; gazetteer</span>
+				<h1 class="wordmark">Urth</h1>
+				<p class="standfirst">Tools for reading, exploring and finding a way into the world of Urth.</p>
+				<p class="plate-body">
+					Urth is a shared world built over two decades by writers, mapmakers, conlangers and
+					players. This is a small set of public tools for finding your way around it — whether you
+					want to read first, join a story as a character, or start a nation of your own.
 				</p>
-				<div class="hero-actions">
-					<a class="btn btn-yellow" href="/passport">Take the Urth Passport</a>
-					<a class="btn btn-light" href="/snapshot">Explore the pilot preview</a>
-				</div>
-				<p class="hero-note">
-					Two minutes, no signup, no nation required. Or read
-					<a class="urth-link" href="/how-it-works">how the tools work</a>.
+				<p class="plate-links">
+					<a href="/passport">Take the Urth Passport</a>
+					<span>·</span>
+					<a href="/snapshot">Open the Snapshot pilot</a>
+					<span>·</span>
+					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Open Urth Atlas ↗</a>
 				</p>
 			</div>
 
-			<aside class="hero-card" aria-label="Private preview summary">
-				<div class="hero-card-top">
-					<span class="urth-badge badge-private">Private preview</span>
-					<img src="/icons/urth-icon.png" alt="" class="hero-icon" />
+			<figure class="map-plate">
+				<img src="/urth-map.jpg" alt="Political map of the world of Urth" />
+				<figcaption>
+					Political map of Urth. Source: <a href="https://urthmaps.com" target="_blank" rel="noopener">UrthMaps</a>
+					/ Urth Cartography Department. For the current map and markers, use
+					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas</a>.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<hr class="rule" />
+
+	<section class="contents">
+		<div class="wrap contents-grid">
+			<div class="main-col">
+				<h2 class="section-title">Contents</h2>
+				<ol class="toc">
+					<li>
+						<div class="toc-head">
+							<h3><a href="/passport">Urth Passport</a></h3>
+							<span class="small-caps status-live">Available now</span>
+						</div>
+						<p>
+							A five-question starting sheet for new members. It suggests three places to read
+							about and three roles to try. It runs in your browser; there is no signup, no nation
+							to own and nothing to write.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3><a href="/snapshot">Urth Snapshot — pilot 01</a></h3>
+							<span class="small-caps">Awaiting review</span>
+						</div>
+						<p>
+							A source-linked reference for eight nations and territories, built from public
+							TEPwiki infoboxes. Every value keeps its wiki revision; open questions are marked
+							for volunteers rather than silently corrected.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3>Founding Office</h3>
+							<span class="small-caps">Planned</span>
+						</div>
+						<p>
+							A worksheet for sketching a nation before making a claim: tentative map area,
+							realistic ranges drawn from comparable nations, and a clean packet for the
+							Cartographers. Claims remain with the Cartographers.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3>The Chronicle</h3>
+							<span class="small-caps">Planned</span>
+						</div>
+						<p>
+							Twenty years of Urth history as a timeline, drawn from public wiki pages with links
+							back to each source.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3>Conlang Forge</h3>
+							<span class="small-caps">Planned</span>
+						</div>
+						<p>
+							Structured lexicons and naming tools for Urth’s languages, built from what
+							conlangers have already documented.
+						</p>
+					</li>
+				</ol>
+			</div>
+
+			<aside class="margin-col" aria-label="Notes">
+				<div class="margin-note">
+					<h3>New here?</h3>
+					<p>
+						You do not need a nation to start. <a href="/passport">Urth Passport</a> points to
+						places to read and roles like traveller, merchant, reporter or scholar.
+					</p>
 				</div>
-				<h2>A world, not a wiki dump.</h2>
-				<p>
-					Start with what fits you. You do not need to own a nation, finish a wiki page, or read twenty
-					years of history first.
-				</p>
-				<ul>
-					<li><strong>No Discord archive.</strong> Tools read public TEPwiki and Atlas data only.</li>
-					<li><strong>No training.</strong> Nothing here is used to train a model.</li>
-					<li><strong>People decide.</strong> Every fact is sourced, and volunteers review before anything is canon.</li>
-				</ul>
-				<div class="hero-card-foot">
-					<span><strong>8</strong> pilot pages</span>
-					<span><strong>0</strong> AI models used in the pilot build</span>
+				<div class="margin-note">
+					<h3>What this is not</h3>
+					<p>
+						Not an official map, not TEPwiki, and not a ruling on canon. Urth Snapshot is a pilot
+						awaiting review; everything here is a password-protected preview.
+					</p>
+				</div>
+				<div class="margin-note">
+					<h3>Sources</h3>
+					<p>
+						Public TEPwiki pages and Urth Atlas / UrthMaps only. No Discord messages, no forum
+						roleplay prose, no private drafts.
+					</p>
 				</div>
 			</aside>
 		</div>
 	</section>
 
-	<section class="section start">
-		<div class="container">
-			<span class="urth-kicker">New to Urth?</span>
-			<h2 class="section-title">You don’t need a nation yet.</h2>
-			<p class="section-lede">
-				Most roleplay gatekeeping is really just a long list of things to learn before the fun starts.
-				We are trying to flip that: something useful first, community later.
-			</p>
-			<div class="steps">
-				{#each steps as step}
-					<article class="step">
-						<div class="step-top">
-							<span class="step-num">{step.num}</span>
-							<span class="urth-badge {step.badgeClass}">{step.tag}</span>
-						</div>
-						<h3>{step.title}</h3>
-						<p>{step.body}</p>
-						<a
-							class="step-link"
-							href={step.href}
-							target={step.external ? '_blank' : undefined}
-							rel={step.external ? 'noopener' : undefined}
-						>
-							{step.linkLabel} <span aria-hidden="true">→</span>
-						</a>
-					</article>
-				{/each}
-			</div>
-		</div>
-	</section>
+	<hr class="rule" />
 
-	<section class="section toolkit" id="toolkit">
-		<div class="container">
-			<span class="urth-kicker">The toolkit</span>
-			<h2 class="section-title">Built around the world you already have.</h2>
-			<p class="section-lede">
-				One shared dataset behind several focused tools. No open-ended chatbot, no ghostwritten posts —
-				just useful things to do with Urth’s maps, nations, history and languages.
-			</p>
-
-			<div class="tool-grid">
-				{#each tools as tool}
-					<article class:featured={tool.featured} class="tool-card">
-						<div class="tool-head">
-							<div>
-								<span class="tool-kicker">{tool.kicker}</span>
-								<h3>{tool.name}</h3>
-							</div>
-							<span class="urth-badge {tool.badgeClass}">{tool.badge}</span>
-						</div>
-						<p class="tool-summary">{tool.summary}</p>
-						<p class="tool-detail">{tool.detail}</p>
-						{#if tool.href}
-							<a class="tool-action" href={tool.href} target={tool.external ? '_blank' : undefined} rel={tool.external ? 'noopener' : undefined}>
-								{tool.action} <span aria-hidden="true">→</span>
-							</a>
-						{:else}
-							<span class="tool-action muted">{tool.action}</span>
-						{/if}
-					</article>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	<section class="section trust">
-		<div class="container trust-grid">
+	<section class="notes-band">
+		<div class="wrap notes-grid">
 			<div>
-				<span class="urth-kicker">Trust by design</span>
-				<h2 class="section-title">Quiet, careful, accountable.</h2>
-				<p class="section-lede">
-					This is a community that has reason to be wary of AI. So the tools are built so you do not
-					have to take anyone’s word for it.
+				<h2 class="section-title">Notes on this edition</h2>
+				<ul class="plain-list">
+					<li>
+						<strong>No AI model runs in the current tools.</strong> Passport matching and Snapshot
+						parsing are plain, deterministic code. A model-assisted fallback for messy wiki text is
+						planned for later, behind human review; it is not in use.
+					</li>
+					<li>
+						<strong>Snapshot values are unreviewed.</strong> The pilot is waiting on a volunteer to
+						check each page against its linked revision. Nothing is auto-corrected.
+					</li>
+					<li>
+						<strong>Urth is its own TEP community.</strong> It began in The East Pacific roleplay
+						and grew into a separate world and subcommunity.
+					</li>
+				</ul>
+			</div>
+			<div class="colophon">
+				<span class="small-caps">Colophon</span>
+				<p>
+					Built with SvelteKit and Cloudflare. Type: Climate Crisis, League Spartan and Sora;
+					colours from the official TEP brand guide. The political map is from UrthMaps.
 				</p>
-			</div>
-			<div class="trust-points">
-				<div class="trust-point">
-					<span class="tp-icon">01</span>
-					<div>
-						<h3>Public sources only</h3>
-						<p>TEPwiki and Urth Atlas. Never Discord messages, forum roleplay prose, or private drafts.</p>
-					</div>
-				</div>
-				<div class="trust-point">
-					<span class="tp-icon">02</span>
-					<div>
-						<h3>No model in the pilot build</h3>
-						<p>The first Snapshot preview is deterministic parsing and arithmetic. No language model was called.</p>
-					</div>
-				</div>
-				<div class="trust-point">
-					<span class="tp-icon">03</span>
-					<div>
-						<h3>Flag, don’t rewrite</h3>
-						<p>Checks raise review questions. Source values are kept; corrections are recorded, never silently applied.</p>
-					</div>
-				</div>
-				<div class="trust-point">
-					<span class="tp-icon">04</span>
-					<div>
-						<h3>Volunteers decide</h3>
-						<p>Nothing is approved canon until a person checks it against its linked wiki revision.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="closing">
-		<div class="container closing-inner">
-			<div>
-				<span class="urth-kicker">Start here</span>
-				<h2 class="section-title">Not sure where you fit? That’s what the Passport is for.</h2>
-				<p class="section-lede">
-					Five quick choices, three places, three roles — no signup and nothing to write. Or read how
-					the tools are meant to work and why they are built carefully.
-				</p>
-			</div>
-			<div class="closing-actions">
-				<a class="btn btn-yellow" href="/passport">Take the Urth Passport</a>
-				<a class="btn btn-dark" href="/how-it-works">How the tools work</a>
+				<p><a class="text-link" href="/how-it-works">How these tools work →</a></p>
 			</div>
 		</div>
 	</section>
@@ -296,490 +175,233 @@
 <SiteFooter />
 
 <style>
-	.hero {
-		position: relative;
-		padding: 58px 0 52px;
-		background:
-			radial-gradient(900px 420px at 92% 8%, rgba(245, 228, 35, 0.24), transparent 65%),
-			radial-gradient(700px 380px at 4% 90%, rgba(110, 167, 161, 0.18), transparent 70%),
-			var(--paper);
-		overflow: hidden;
+	.masthead-plate {
+		padding: 40px 0 40px;
 	}
 
 	@media (min-width: 900px) {
-		.hero {
-			padding: 88px 0 76px;
+		.masthead-plate {
+			padding: 56px 0 48px;
 		}
 	}
 
-	.hero-grid {
+	.plate-grid {
 		display: grid;
-		gap: 36px;
-		align-items: center;
+		gap: 30px;
+		align-items: start;
 	}
 
-	@media (min-width: 980px) {
-		.hero-grid {
-			grid-template-columns: 1.15fr 0.85fr;
-			gap: 56px;
+	@media (min-width: 920px) {
+		.plate-grid {
+			grid-template-columns: 0.9fr 1.1fr;
+			gap: 46px;
 		}
 	}
 
-	h1 {
-		margin: 16px 0 18px;
-		font-family: var(--font-display);
-		font-size: clamp(58px, 15vw, 110px);
-		font-weight: 900;
-		line-height: 0.84;
-		letter-spacing: -0.045em;
-	}
-
-	@media (min-width: 980px) {
-		h1 {
-			font-size: clamp(76px, 10vw, 116px);
-		}
-	}
-
-	.hero-lede {
-		max-width: 560px;
-		color: var(--muted);
-		font-size: 16px;
-		line-height: 1.7;
-	}
-
-	@media (min-width: 900px) {
-		.hero-lede {
-			font-size: 17px;
-		}
-	}
-
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-		margin: 26px 0 16px;
-	}
-
-	.hero-note {
-		font-size: 12.5px;
-		color: var(--muted);
-	}
-
-	.hero-card {
-		position: relative;
-		padding: 24px;
-		border-radius: var(--radius-xl);
-		background: var(--ink);
-		color: var(--paper);
-		box-shadow: 0 26px 60px -32px rgba(40, 31, 36, 0.55);
-		overflow: hidden;
-	}
-
-	.hero-card::after {
-		content: '';
-		position: absolute;
-		right: -70px;
-		bottom: -90px;
-		width: 230px;
-		height: 230px;
-		border-radius: 50%;
-		border: 30px solid rgba(245, 228, 35, 0.12);
-		pointer-events: none;
-	}
-
-	.hero-card-top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		margin-bottom: 22px;
-	}
-
-	.hero-card .badge-private {
-		background: rgba(255, 255, 255, 0.12);
-		color: var(--paper);
-	}
-
-	.hero-icon {
-		width: 46px;
-		height: 46px;
-		border-radius: 50%;
-		object-fit: cover;
-		border: 2px solid rgba(255, 255, 255, 0.25);
-	}
-
-	.hero-card h2 {
-		font-family: var(--font-display);
-		font-size: clamp(28px, 5vw, 38px);
-		font-weight: 900;
-		line-height: 0.95;
-		letter-spacing: -0.03em;
-	}
-
-	.hero-card p {
-		margin: 12px 0 0;
-		font-size: 13.5px;
-		line-height: 1.65;
-		color: rgba(242, 242, 240, 0.76);
-	}
-
-	.hero-card ul {
-		display: grid;
-		gap: 8px;
-		margin: 18px 0 22px;
-		padding: 0;
-		list-style: none;
-		font-size: 12.5px;
-		line-height: 1.5;
-		color: rgba(242, 242, 240, 0.78);
-	}
-
-	.hero-card li {
-		position: relative;
-		padding-left: 16px;
-	}
-
-	.hero-card li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 0.55em;
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--yellow);
-	}
-
-	.hero-card li strong {
-		color: var(--paper);
-	}
-
-	.hero-card-foot {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 18px;
-		padding-top: 16px;
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
-		font-size: 11.5px;
-		color: rgba(242, 242, 240, 0.62);
-	}
-
-	.hero-card-foot strong {
-		color: var(--yellow);
-		font-family: var(--font-display);
-		font-size: 19px;
-		font-weight: 900;
-		margin-right: 2px;
-	}
-
-	.section-title {
+	.wordmark {
 		margin: 10px 0 10px;
-		font-family: var(--font-display);
-		font-size: clamp(34px, 7vw, 54px);
-		font-weight: 900;
-		line-height: 0.94;
-		letter-spacing: -0.035em;
-	}
-
-	.section-lede {
-		max-width: 680px;
-		color: var(--muted);
-		font-size: 15px;
-		line-height: 1.7;
-	}
-
-	.steps {
-		display: grid;
-		gap: 14px;
-		margin-top: 30px;
-	}
-
-	@media (min-width: 860px) {
-		.steps {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-
-	.step {
-		display: flex;
-		flex-direction: column;
-		padding: 22px 20px 24px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-		background: #fff;
-	}
-
-	.step-top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 10px;
-		margin-bottom: 26px;
-	}
-
-	.step-num {
 		font-family: var(--font-accent);
-		font-size: 28px;
-		line-height: 0.8;
-		color: var(--green);
+		font-size: clamp(78px, 15vw, 136px);
+		font-weight: 400;
+		line-height: 0.78;
+		letter-spacing: -0.005em;
+		color: var(--ink);
 	}
 
-	.step h3 {
-		margin: 0 0 8px;
+	.standfirst {
+		max-width: 440px;
+		margin: 18px 0 12px;
 		font-family: var(--font-display);
-		font-size: 25px;
+		font-size: clamp(23px, 3.2vw, 30px);
 		font-weight: 900;
+		line-height: 1.03;
 		letter-spacing: -0.02em;
 	}
 
-	.step p {
+	.plate-body {
+		max-width: 500px;
 		color: var(--muted);
+		font-size: 14px;
+		line-height: 1.72;
+	}
+
+	.plate-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 8px;
+		align-items: baseline;
+		margin: 18px 0 0;
 		font-size: 13px;
-		line-height: 1.65;
+		font-weight: 600;
 	}
 
-	.step-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		margin-top: 14px;
+	.plate-links a {
 		color: var(--green);
-		font-size: 12px;
-		font-weight: 800;
-	}
-
-	.step-link:hover {
 		text-decoration: underline;
 		text-underline-offset: 3px;
+		text-decoration-color: rgba(26, 111, 52, 0.4);
 	}
 
-	.toolkit {
-		background: var(--soft);
+	.plate-links a:hover {
+		text-decoration-color: currentColor;
 	}
 
-	.tool-grid {
-		display: grid;
-		gap: 14px;
-		margin-top: 30px;
+	.plate-links span {
+		color: var(--line);
 	}
 
-	@media (min-width: 820px) {
-		.tool-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.tool-card.featured {
-			grid-column: span 2;
-		}
+	.map-plate {
+		margin: 0;
 	}
 
-	.tool-card {
-		display: flex;
-		flex-direction: column;
-		padding: 22px 22px 20px;
+	.map-plate img {
+		width: 100%;
 		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
 		background: #fff;
 	}
 
-	.tool-card.featured {
-		background:
-			linear-gradient(115deg, rgba(245, 228, 35, 0.2), transparent 55%),
-			var(--green);
-		border-color: var(--green);
-		color: var(--paper);
-	}
-
-	.tool-head {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 12px;
-	}
-
-	.tool-kicker {
-		display: block;
-		margin-bottom: 4px;
-		font-size: 10px;
-		font-weight: 800;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+	.map-plate figcaption {
+		margin-top: 7px;
 		color: var(--muted);
+		font-size: 10.5px;
+		line-height: 1.55;
 	}
 
-	.tool-card.featured .tool-kicker {
-		color: rgba(242, 242, 240, 0.68);
-	}
-
-	.tool-card h3 {
-		margin: 0;
-		font-family: var(--font-display);
-		font-size: clamp(26px, 4vw, 34px);
-		font-weight: 900;
-		line-height: 0.95;
-		letter-spacing: -0.03em;
-	}
-
-	.tool-summary {
-		margin: 14px 0 8px;
-		font-size: 14.5px;
-		font-weight: 600;
-		line-height: 1.45;
-	}
-
-	.tool-detail {
-		flex: 1;
-		color: var(--muted);
-		font-size: 13px;
-		line-height: 1.65;
-	}
-
-	.tool-card.featured .tool-detail {
-		max-width: 700px;
-		color: rgba(242, 242, 240, 0.78);
-	}
-
-	.tool-action {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		margin-top: 18px;
-		font-size: 12.5px;
-		font-weight: 800;
-		letter-spacing: 0.01em;
-		color: var(--green);
-	}
-
-	.tool-action:hover {
+	.map-plate figcaption a {
 		text-decoration: underline;
-		text-underline-offset: 3px;
+		text-underline-offset: 2px;
 	}
 
-	.tool-card.featured .tool-action {
-		color: var(--yellow);
+	.contents {
+		padding: 34px 0 42px;
 	}
 
-	.tool-action.muted {
-		color: var(--muted);
-		font-weight: 600;
-	}
-
-	.tool-card.featured .tool-action.muted {
-		color: rgba(242, 242, 240, 0.72);
-	}
-
-	.trust {
-		background: var(--ink);
-		color: var(--paper);
-	}
-
-	.trust :global(.urth-kicker) {
-		color: var(--yellow);
-	}
-
-	.trust .section-lede {
-		color: rgba(242, 242, 240, 0.68);
-	}
-
-	.trust-grid {
+	.contents-grid {
 		display: grid;
-		gap: 30px;
+		gap: 34px;
 	}
 
-	@media (min-width: 900px) {
-		.trust-grid {
-			grid-template-columns: 0.9fr 1.1fr;
-			gap: 56px;
+	@media (min-width: 880px) {
+		.contents-grid {
+			grid-template-columns: minmax(0, 1fr) 260px;
+			gap: 52px;
 			align-items: start;
 		}
 	}
 
-	.trust-points {
+	.toc {
+		margin: 14px 0 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--line);
+	}
+
+	.toc > li {
+		padding: 15px 0 16px;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.toc-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 4px 16px;
+		margin-bottom: 5px;
+	}
+
+	.toc h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 21px;
+		font-weight: 900;
+		line-height: 1.1;
+		letter-spacing: -0.015em;
+	}
+
+	.toc h3 a {
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: rgba(40, 31, 36, 0.3);
+		text-underline-offset: 4px;
+	}
+
+	.toc h3 a:hover {
+		color: var(--green);
+		text-decoration-color: currentColor;
+	}
+
+	.toc p {
+		max-width: 640px;
+		color: var(--muted);
+		font-size: 13px;
+		line-height: 1.68;
+	}
+
+	.margin-col {
 		display: grid;
 		gap: 20px;
 	}
 
-	.trust-point {
-		display: flex;
-		gap: 14px;
-		padding-bottom: 18px;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	.margin-note {
+		padding-left: 13px;
+		border-left: 2px solid var(--teal);
 	}
 
-	.trust-point:last-child {
-		border-bottom: 0;
-		padding-bottom: 0;
-	}
-
-	.tp-icon {
-		display: grid;
-		place-items: center;
-		flex: 0 0 auto;
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		background: rgba(245, 228, 35, 0.14);
-		color: var(--yellow);
-		font-family: var(--font-accent);
-		font-size: 13px;
-	}
-
-	.trust-point h3 {
+	.margin-note h3 {
 		margin: 0 0 4px;
 		font-family: var(--font-body);
-		font-size: 14px;
+		font-size: 12.5px;
 		font-weight: 700;
 		letter-spacing: 0;
 	}
 
-	.trust-point p {
-		margin: 0;
-		color: rgba(242, 242, 240, 0.66);
-		font-size: 12.5px;
+	.margin-note p {
+		color: var(--muted);
+		font-size: 12px;
 		line-height: 1.65;
 	}
 
-	.closing {
-		padding: 56px 0 64px;
-		background:
-			radial-gradient(650px 300px at 90% 50%, rgba(245, 228, 35, 0.28), transparent 70%),
-			var(--green);
-		color: var(--paper);
+	.margin-note a {
+		color: var(--green);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
-	@media (min-width: 900px) {
-		.closing {
-			padding: 72px 0 80px;
+	.notes-band {
+		padding: 34px 0 44px;
+	}
+
+	.notes-grid {
+		display: grid;
+		gap: 28px;
+	}
+
+	@media (min-width: 840px) {
+		.notes-grid {
+			grid-template-columns: minmax(0, 1fr) 250px;
+			gap: 52px;
+			align-items: start;
 		}
 	}
 
-	.closing :global(.urth-kicker) {
-		color: var(--yellow);
+	.notes-band .plain-list {
+		margin-top: 12px;
 	}
 
-	.closing .section-lede {
-		color: rgba(242, 242, 240, 0.8);
+	.colophon {
+		padding-left: 14px;
+		border-left: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.65;
 	}
 
-	.closing-inner {
-		display: flex;
-		flex-direction: column;
-		gap: 24px;
+	.colophon p {
+		margin: 7px 0 0;
 	}
 
-	@media (min-width: 900px) {
-		.closing-inner {
-			flex-direction: row;
-			align-items: flex-end;
-			justify-content: space-between;
-			gap: 48px;
-		}
-	}
-
-	.closing-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-		flex: 0 0 auto;
+	.colophon .text-link {
+		font-size: 12px;
 	}
 </style>

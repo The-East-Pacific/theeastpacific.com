@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex, nofollow" />
-		<title>Lost off the map — Urth</title>
+		<title>Page not found — Urth</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -18,90 +18,79 @@
 				display: grid;
 				place-items: center;
 				padding: 24px;
-				background:
-					radial-gradient(700px 340px at 88% 8%, rgba(245, 228, 35, 0.26), transparent 65%),
-					#f2f2f0;
+				background: #f2f2f0;
 				color: #281f24;
 				font-family: 'Sora', 'Segoe UI', system-ui, sans-serif;
 			}
-			.card {
-				width: min(100%, 520px);
-				padding: 30px 28px;
+			main {
+				width: min(100%, 480px);
+				padding: 26px 24px 22px;
 				border: 1px solid #dcdad4;
-				border-radius: 22px;
+				border-top: 4px solid #1a6f34;
 				background: #fff;
-				box-shadow: 0 24px 60px -36px rgba(40, 31, 36, 0.35);
 			}
 			.code {
 				font-family: 'Climate Crisis', 'League Spartan', sans-serif;
-				font-size: clamp(56px, 12vw, 92px);
+				font-size: clamp(48px, 10vw, 72px);
 				font-weight: 400;
 				line-height: 0.85;
-				letter-spacing: 0;
 				color: #1a6f34;
 			}
 			.kicker {
 				display: block;
-				margin-top: 14px;
-				font-size: 10.5px;
+				margin-top: 12px;
+				font-size: 10px;
 				font-weight: 800;
-				letter-spacing: 0.16em;
+				letter-spacing: 0.12em;
 				text-transform: uppercase;
 				color: #6d6469;
 			}
 			h1 {
-				margin: 12px 0 10px;
+				margin: 8px 0 8px;
 				font-family: 'League Spartan', 'Segoe UI', sans-serif;
-				font-size: clamp(42px, 9vw, 64px);
+				font-size: clamp(30px, 6vw, 40px);
 				font-weight: 900;
-				line-height: 0.88;
-				letter-spacing: -0.04em;
+				line-height: 1;
+				letter-spacing: -0.025em;
 			}
 			p {
-				margin: 0 0 20px;
+				margin: 0 0 16px;
 				color: #6d6469;
-				font-size: 14px;
-				line-height: 1.7;
+				font-size: 13px;
+				line-height: 1.68;
 			}
-			.actions {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 9px;
+			.links {
+				padding-top: 12px;
+				border-top: 1px solid #dcdad4;
+				font-size: 12.5px;
+				font-weight: 600;
 			}
 			a {
-				display: inline-flex;
-				align-items: center;
-				min-height: 44px;
-				padding: 0 20px;
-				border-radius: 999px;
-				background: #281f24;
-				color: #f2f2f0;
-				font-size: 13px;
-				font-weight: 700;
-				text-decoration: none;
+				color: #1a6f34;
+				text-decoration: underline;
+				text-underline-offset: 3px;
 			}
-			a.alt {
-				background: #f5e423;
-				color: #281f24;
-			}
-			a:hover {
-				opacity: 0.9;
+			.links span {
+				margin: 0 5px;
+				color: #dcdad4;
 			}
 		</style>
 	</head>
 	<body>
-		<main class="card">
+		<main>
 			<div class="code" aria-hidden="true">404</div>
 			<span class="kicker">Urth · Page not found</span>
-			<h1>Lost off<br />the map.</h1>
+			<h1>That page is not here.</h1>
 			<p>
-				That page is not here yet — or it may have moved while the tools are being built. Head back to
-				the preview or open the map.
+				It may have moved while the tools are being built. Go back to the gazetteer, or open the map.
 			</p>
-			<div class="actions">
-				<a class="alt" href="/">Back to Urth</a>
+			<p class="links">
+				<a href="/">Back to Urth</a>
+				<span>·</span>
+				<a href="/passport">Urth Passport</a>
+				<span>·</span>
 				<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas ↗</a>
-			</div>
+			</p>
 		</main>
 	</body>
 </html>

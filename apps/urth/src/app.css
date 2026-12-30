@@ -1,12 +1,12 @@
 /*
  * Urth tools follow the official TEP brand guide (https://tep.one/brand):
- * - Desert Storm #F2F2F0 (paper)
- * - Ripe Lemon   #F5E423 (accent)
- * - Jewel        #1A6F34 (main identity)
- * - Sea Nymph    #6EA7A1 (accent)
- * - Thunder      #281F24 (ink)
- * Typography: Climate Crisis for display marks, League Spartan 900 for
- * headings, Sora for body. Tokens come from @tep/ui/tokens.css.
+ * Desert Storm #F2F2F0, Ripe Lemon #F5E423, Jewel #1A6F34,
+ * Sea Nymph #6EA7A1, Thunder #281F24.
+ * Typography: Climate Crisis for the wordmark, League Spartan 900 for
+ * headings, Sora for body text. Tokens come from @tep/ui/tokens.css.
+ *
+ * This is a plain editorial gazetteer, not a product landing page:
+ * flat paper, hairline rules, small radii, no gradients or floating cards.
  */
 
 body {
@@ -18,82 +18,47 @@ body {
 	color: var(--ink);
 }
 
-.private-ribbon {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	flex-wrap: wrap;
-	padding: 7px 16px;
-	background: var(--ink);
-	color: var(--paper);
+/* Compact, squared controls. */
+.btn {
+	min-height: 38px;
+	padding: 0 15px;
+	border-radius: 3px;
+	font-size: 12.5px;
+	font-weight: 700;
+	box-shadow: none;
+}
+
+.btn-sm {
+	min-height: 30px;
+	padding: 0 11px;
 	font-size: 11.5px;
-	font-weight: 600;
-	letter-spacing: 0.02em;
+}
+
+.notice-bar {
+	padding: 6px 16px;
+	border-bottom: 1px solid var(--line);
+	background: #fff;
+	color: var(--muted);
+	font-size: 11px;
+	line-height: 1.5;
 	text-align: center;
 }
 
-.private-ribbon .dot {
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: var(--yellow);
-	flex: 0 0 auto;
-}
-
-.urth-kicker {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	font-size: 10.5px;
-	font-weight: 800;
-	letter-spacing: 0.17em;
-	text-transform: uppercase;
-	color: var(--green);
-}
-
-.urth-kicker::before {
-	content: '';
-	width: 18px;
-	height: 2px;
-	border-radius: 2px;
-	background: var(--yellow);
-}
-
-.urth-badge {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 4px 10px;
-	border-radius: var(--radius-pill);
-	font-size: 10px;
-	font-weight: 800;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
-.badge-live {
-	background: var(--teal);
+.notice-bar a {
 	color: var(--ink);
+	text-decoration: underline;
+	text-underline-offset: 2px;
 }
 
-.badge-next {
-	background: var(--yellow);
-	color: var(--ink);
-}
-
-.badge-plan {
-	background: var(--soft);
+.small-caps {
+	font-size: 9.5px;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
 	color: var(--muted);
 }
 
-.badge-private {
-	background: var(--ink);
-	color: var(--paper);
-}
-
-.urth-link {
+.text-link {
 	color: var(--green);
 	font-weight: 700;
 	text-decoration: underline;
@@ -101,8 +66,69 @@ body {
 	text-underline-offset: 3px;
 }
 
-.urth-link:hover {
+.text-link:hover {
 	text-decoration-color: currentColor;
+}
+
+.wrap {
+	width: 100%;
+	max-width: 1060px;
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+.narrow {
+	width: 100%;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+.display-title {
+	margin: 0 0 12px;
+	font-family: var(--font-display);
+	font-size: clamp(32px, 4.5vw, 44px);
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.025em;
+}
+
+.lede {
+	max-width: 680px;
+	color: var(--muted);
+	font-size: 14.5px;
+	line-height: 1.7;
+}
+
+.section-title {
+	margin: 0 0 10px;
+	font-family: var(--font-display);
+	font-size: clamp(22px, 3vw, 28px);
+	font-weight: 900;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+
+.plain-list {
+	margin: 0;
+	padding-left: 1.15rem;
+	color: var(--muted);
+	font-size: 13.5px;
+	line-height: 1.7;
+}
+
+.plain-list li + li {
+	margin-top: 4px;
+}
+
+.plain-list strong {
+	color: var(--ink);
+}
+
+.rule {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
