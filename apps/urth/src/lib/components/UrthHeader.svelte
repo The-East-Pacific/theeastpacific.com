@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { discordUrl, globalLinks } from '../../../../../packages/ui/src/nav';
+
 	let { active = '' }: { active?: string } = $props();
 	let open = $state(false);
 
@@ -20,11 +22,9 @@
 			</span>
 		</a>
 
-		<nav class="links" aria-label="Urth tools">
-			{#each links as link}
-				<a class:active={link.href === active} href={link.href} aria-current={link.href === active ? 'page' : undefined}>
-					{link.label}
-				</a>
+		<nav class="links" aria-label="TEP sites">
+			{#each globalLinks as link}
+				<a href={link.href} target="_blank" rel="noopener">{link.label}</a>
 			{/each}
 		</nav>
 
@@ -33,6 +33,7 @@
 			<form method="POST" action="/__logout">
 				<button class="small-button" type="submit">Lock</button>
 			</form>
+			<a class="join-link" href={discordUrl}>Join Discord</a>
 			<button
 				class="menu-button"
 				type="button"
@@ -45,8 +46,27 @@
 		</div>
 	</div>
 
+	<div class="subnav-row">
+		<nav class="subnav" aria-label="Urth tools">
+			{#each links as link}
+				<a
+					class:active={link.href === active}
+					href={link.href}
+					aria-current={link.href === active ? 'page' : undefined}
+				>
+					{link.label}
+				</a>
+			{/each}
+		</nav>
+	</div>
+
 	{#if open}
-		<nav class="mobile-links" aria-label="Urth tools">
+		<nav class="mobile-links" aria-label="Site">
+			<span class="mobile-heading">TEP sites</span>
+			{#each globalLinks as link}
+				<a href={link.href} target="_blank" rel="noopener" onclick={() => (open = false)}>{link.label}</a>
+			{/each}
+			<span class="mobile-heading">Urth tools</span>
 			{#each links as link}
 				<a
 					class:active={link.href === active}
@@ -58,6 +78,7 @@
 				</a>
 			{/each}
 			<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener" onclick={() => (open = false)}>Urth Atlas ↗</a>
+			<a href={discordUrl} onclick={() => (open = false)}>Join Discord</a>
 			<form method="POST" action="/__logout" onsubmit={() => (open = false)}>
 				<button class="mobile-lock" type="submit">Lock preview</button>
 			</form>
@@ -122,7 +143,7 @@
 	.links {
 		display: none;
 		align-items: center;
-		gap: 20px;
+		gap: 18px;
 		margin-left: 12px;
 		margin-right: auto;
 	}
@@ -134,10 +155,9 @@
 	}
 
 	.links a {
-		padding: 18px 0 16px;
-		border-bottom: 2px solid transparent;
+		padding: 16px 0 14px;
 		color: var(--muted);
-		font-size: 12.5px;
+		font-size: 12px;
 		font-weight: 600;
 	}
 
@@ -145,15 +165,10 @@
 		color: var(--ink);
 	}
 
-	.links a.active {
-		border-bottom-color: var(--green);
-		color: var(--ink);
-	}
-
 	.tools {
 		display: flex;
 		align-items: center;
-		gap: 14px;
+		gap: 12px;
 		flex: 0 0 auto;
 	}
 
@@ -172,10 +187,27 @@
 		cursor: pointer;
 	}
 
+	.join-link {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		min-height: 30px;
+		padding: 0 12px;
+		border-radius: 999px;
+		background: var(--yellow);
+		color: var(--ink);
+		font-size: 11.5px;
+		font-weight: 700;
+	}
+
 	@media (min-width: 760px) {
 		.small-link,
 		.small-button {
 			display: inline;
+		}
+
+		.join-link {
+			display: inline-flex;
 		}
 
 		.tools form {
@@ -210,11 +242,58 @@
 		}
 	}
 
+	.subnav-row {
+		display: none;
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 760px) {
+		.subnav-row {
+			display: block;
+		}
+	}
+
+	.subnav {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		width: 100%;
+		max-width: 1060px;
+		margin: 0 auto;
+		padding: 8px var(--gutter);
+	}
+
+	.subnav a {
+		padding: 2px 0;
+		border-bottom: 2px solid transparent;
+		color: var(--muted);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.subnav a:hover {
+		color: var(--ink);
+	}
+
+	.subnav a.active {
+		border-bottom-color: var(--green);
+		color: var(--ink);
+	}
+
 	.mobile-links {
 		display: flex;
 		flex-direction: column;
 		border-top: 1px solid var(--line);
 		background: var(--paper);
+	}
+
+	.mobile-heading {
+		padding: 12px var(--gutter) 4px;
+		color: var(--muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 
 	.mobile-links a {

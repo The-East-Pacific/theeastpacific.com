@@ -1,5 +1,8 @@
 <script lang="ts">
 	import Seo from '../../../../packages/ui/src/components/Seo.svelte';
+	import { discordUrl, globalLinks } from '../../../../packages/ui/src/nav';
+
+	let menuOpen = $state(false);
 
 	const sites = [
 		{
@@ -69,14 +72,49 @@
 				<span class="brand-name">Tep Network</span>
 			</a>
 
-			<nav class="nav" aria-label="Primary">
+			<nav class="nav" aria-label="TEP sites">
+				{#each globalLinks as item}
+					<a href={item.href} target="_blank" rel="noopener">{item.label}</a>
+				{/each}
+			</nav>
+
+			<div class="header-actions">
+				<a class="join-cta" href={discordUrl}>Join Discord</a>
+				<a class="header-cta" href="#donate">Donate</a>
+				<button
+					class="menu-btn"
+					type="button"
+					aria-label="Menu"
+					aria-expanded={menuOpen}
+					onclick={() => (menuOpen = !menuOpen)}
+				>
+					{menuOpen ? 'Close' : 'Menu'}
+				</button>
+			</div>
+		</div>
+
+		<div class="subnav-row">
+			<nav class="subnav" aria-label="Tep Network">
 				{#each nav.slice(0, 2) as item}
 					<a href={item.href}>{item.label}</a>
 				{/each}
 			</nav>
-
-			<a class="header-cta" href="#donate">Donate</a>
 		</div>
+
+		{#if menuOpen}
+			<nav class="mobile-menu" aria-label="Site">
+				<span class="mobile-heading">TEP sites</span>
+				{#each globalLinks as item}
+					<a href={item.href} target="_blank" rel="noopener" onclick={() => (menuOpen = false)}>{item.label}</a>
+				{/each}
+				<span class="mobile-heading">Tep Network</span>
+				{#each nav.slice(0, 2) as item}
+					<a href={item.href} onclick={() => (menuOpen = false)}>{item.label}</a>
+				{/each}
+				<a href="#donate" onclick={() => (menuOpen = false)}>Donate</a>
+				<a href={discordUrl} onclick={() => (menuOpen = false)}>Join Discord</a>
+			</nav>
+		{/if}
 	</header>
 
 	<main>
@@ -332,11 +370,11 @@
 	.nav {
 		display: none;
 		align-items: center;
-		gap: 28px;
+		gap: 18px;
 		margin-left: auto;
 	}
 
-	@media (min-width: 760px) {
+	@media (min-width: 820px) {
 		.nav {
 			display: flex;
 		}
@@ -344,30 +382,128 @@
 
 	.nav a {
 		color: var(--muted);
-		font-size: 13px;
-		font-weight: 500;
+		font-size: 12.5px;
+		font-weight: 600;
 	}
 
 	.nav a:hover {
 		color: var(--ink);
 	}
 
-	.header-cta {
-		display: inline-flex;
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.join-cta {
+		display: none;
 		align-items: center;
 		justify-content: center;
-		min-height: 40px;
-		padding: 0 18px;
+		min-height: 36px;
+		padding: 0 14px;
+		border-radius: 999px;
+		background: var(--yellow);
+		color: var(--ink);
+		font-size: 12.5px;
+		font-weight: 700;
+	}
+
+	.header-cta {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		min-height: 36px;
+		padding: 0 16px;
 		border-radius: 8px;
 		background: var(--green);
 		color: #f2f2f0;
-		font-size: 13px;
+		font-size: 12.5px;
 		font-weight: 600;
 		transition: background-color 0.2s ease;
 	}
 
+	@media (min-width: 820px) {
+		.join-cta,
+		.header-cta {
+			display: inline-flex;
+		}
+	}
+
 	.header-cta:hover {
 		background: var(--green2);
+	}
+
+	.menu-btn {
+		display: grid;
+		place-items: center;
+		height: 36px;
+		padding: 0 12px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--ink);
+		font-size: 12px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	@media (min-width: 820px) {
+		.menu-btn {
+			display: none;
+		}
+	}
+
+	.subnav-row {
+		display: none;
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 820px) {
+		.subnav-row {
+			display: block;
+		}
+	}
+
+	.subnav {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		padding-top: 8px;
+		padding-bottom: 8px;
+	}
+
+	.subnav a {
+		color: var(--muted);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.subnav a:hover {
+		color: var(--ink);
+	}
+
+	.mobile-menu {
+		display: flex;
+		flex-direction: column;
+		border-top: 1px solid var(--line);
+		background: var(--paper);
+	}
+
+	.mobile-heading {
+		padding: 12px var(--gutter) 4px;
+		color: var(--muted);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.mobile-menu a {
+		padding: 11px var(--gutter);
+		border-bottom: 1px solid var(--line);
+		font-size: 13px;
+		font-weight: 600;
 	}
 
 	.hero {
