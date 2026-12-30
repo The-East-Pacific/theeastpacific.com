@@ -7,6 +7,7 @@ SvelteKit monorepo for TEP's main websites.
 - `apps/news` - theeastpacific.com
 - `apps/portal` - tep.one (TEP Hub)
 - `apps/network` - tep.network (Tep Network)
+- `apps/ledger` - ledger.theeastpacific.com (public Discord archive)
 - `packages/ui` - shared colors, fonts and site components
 
 Brand colors and typography: https://tep.one/brand

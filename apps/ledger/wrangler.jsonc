@@ -1,0 +1,11 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "tep-ledger",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+		"directory": "./build"
+	},
+	"routes": [
+		{ "pattern": "ledger.theeastpacific.com/*", "zone_name": "theeastpacific.com" }
+	]
+}
