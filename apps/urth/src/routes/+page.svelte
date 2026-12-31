@@ -31,6 +31,8 @@
 					<span>·</span>
 					<a href="/snapshot/check">Check a TEPwiki page</a>
 					<span>·</span>
+					<a href="/founding-office">Sketch a nation</a>
+					<span>·</span>
 					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Open Urth Atlas ↗</a>
 				</p>
 			</div>
@@ -83,33 +85,33 @@
 					</li>
 					<li>
 						<div class="toc-head">
-							<h3>Founding Office</h3>
-							<span class="small-caps">Planned</span>
+							<h3><a href="/founding-office">Founding Office</a></h3>
 						</div>
 						<p>
 							A worksheet for sketching a nation before making a claim: tentative map area,
-							realistic ranges drawn from comparable nations, and a clean packet for the
-							Cartographers. Claims remain with the Cartographers.
+							comparator nations drawn from public TEPwiki infoboxes, population and GDP
+							sanity ranges, and a downloadable brief for the Cartographers. Claims remain with
+							the Cartographers.
 						</p>
 					</li>
 					<li>
 						<div class="toc-head">
-							<h3>The Chronicle</h3>
-							<span class="small-caps">Planned</span>
+							<h3><a href="/chronicle">The Chronicle</a></h3>
 						</div>
 						<p>
-							Twenty years of Urth history as a timeline, drawn from public wiki pages with links
-							back to each source.
+							A growing timeline of foundings, unions, revolutions and transitions drawn from
+							public TEPwiki pages. Filter it by era, nation or text; every entry links to the
+							revision it came from.
 						</p>
 					</li>
 					<li>
 						<div class="toc-head">
-							<h3>Conlang Forge</h3>
-							<span class="small-caps">Planned</span>
+							<h3><a href="/conlang-forge">Conlang Forge</a></h3>
 						</div>
 						<p>
-							Structured lexicons and naming tools for Urth’s languages, built from what
-							conlangers have already documented.
+							A Packilvanian name forge built on the sound rules and place-name endings
+							documented on TEPwiki, with a short lexicon and phrasebook from the same public
+							page. Generated names are labelled as non-canon.
 						</p>
 					</li>
 				</ol>
@@ -149,10 +151,10 @@
 				<h2 class="section-title">Notes on this edition</h2>
 				<ul class="plain-list">
 					<li>
-						<strong>No AI model runs in the current tools.</strong> Passport matching, card drawing,
-						Snapshot Check and TEPwiki lookups are plain deterministic code. A model-assisted
-						fallback for messy wiki text is planned for later, behind human review; it is not in
-						use.
+						<strong>No AI model runs in the public tools.</strong> Passport matching, card drawing,
+						Snapshot Check, the Chronicle, the founding worksheet and name generation are plain
+						deterministic code. An optional model-assisted helper exists only backstage for
+						maintainers and is never published automatically.
 					</li>
 					<li>
 						<strong>Snapshot Check flags, it does not rewrite.</strong> It reads one public TEPwiki

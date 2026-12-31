@@ -9,6 +9,9 @@
 		{ href: '/passport', label: 'Passport' },
 		{ href: '/snapshot', label: 'Snapshot' },
 		{ href: '/snapshot/check', label: 'Check' },
+		{ href: '/founding-office', label: 'Founding Office' },
+		{ href: '/chronicle', label: 'Chronicle' },
+		{ href: '/conlang-forge', label: 'Conlang Forge' },
 		{ href: '/how-it-works', label: 'How it works' }
 	];
 </script>

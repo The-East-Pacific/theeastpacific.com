@@ -52,8 +52,9 @@
 					voices, constitutions or history for members.
 				</li>
 				<li>
-					<strong>Works with the model switched off.</strong> Urth Passport, Urth Snapshot and
-					Snapshot Check are deterministic code and call no language model at all.
+					<strong>Works with the model switched off.</strong> Urth Passport, Urth Snapshot,
+					Snapshot Check, Founding Office, The Chronicle and Conlang Forge are deterministic code
+					and call no language model at all.
 				</li>
 			</ul>
 		</section>
@@ -95,28 +96,30 @@
 						</td>
 					</tr>
 					<tr>
-						<td>Founding Office</td>
-						<td>Planned</td>
+						<td><a class="text-link" href="/founding-office">Founding Office</a></td>
+						<td>Available</td>
 						<td>
-							Guided nation sketch: tentative map area, realistic ranges from comparable nations,
-							neighbour brief, and a packet for the Cartographers. Cartographers still decide
-							every claim.
+							Nation-planning worksheet: tentative area, comparator density and GDP scale from
+							public TEPwiki infoboxes, and an exportable Markdown brief. No claim is submitted;
+							Cartographers decide every claim.
 						</td>
 					</tr>
 					<tr>
-						<td>The Chronicle</td>
-						<td>Planned</td>
+						<td><a class="text-link" href="/chronicle">The Chronicle</a></td>
+						<td>Available</td>
 						<td>
-							Timeline of major events from public wiki pages, linked back to their sources. Starts
-							with major events, not every sentence.
+							Timeline of establishment events from public TEPwiki pages, filterable by era,
+							nation and text, with every entry linked to its source revision. Starts with
+							foundings and state transitions, not every sentence.
 						</td>
 					</tr>
 					<tr>
-						<td>Conlang Forge</td>
-						<td>Planned</td>
+						<td><a class="text-link" href="/conlang-forge">Conlang Forge</a></td>
+						<td>Available</td>
 						<td>
-							Structured lexicons and naming tools for Urth’s languages. Conlangers review every
-							entry and rule; nothing is invented.
+							Procedural Packilvanian name forge using the phonology and place-name endings
+							documented on TEPwiki, plus a lexicon and phrasebook quoted from that page.
+							Generated names are clearly marked non-canon.
 						</td>
 					</tr>
 				</tbody>
@@ -131,9 +134,10 @@
 			</p>
 			<ul class="plain-list">
 				<li>
-					<strong>Public tools are deterministic:</strong> parsing, card drawing, TEPwiki fetching
-					and arithmetic checks only. Cards are rendered locally in your browser; Snapshot Check
-					reads one public TEPwiki revision and checks it in your browser.
+					<strong>Public tools are deterministic:</strong> parsing, card drawing, TEPwiki fetching,
+					arithmetic checks, timeline filtering and rule-based name generation only. Cards and
+					founding briefs are built locally in your browser; Snapshot Check reads one public
+					TEPwiki revision and checks it in your browser.
 				</li>
 				<li>
 					<strong>Backstage helper (maintainer-only):</strong> a self-hosted LFM3-1.7B model on
@@ -175,6 +179,12 @@
 				<a class="text-link" href="/snapshot">Make a Snapshot card →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/snapshot/check">Check a TEPwiki page →</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/founding-office">Founding Office →</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/chronicle">The Chronicle →</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/conlang-forge">Conlang Forge →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/">Back to the gazetteer</a>
 			</p>
