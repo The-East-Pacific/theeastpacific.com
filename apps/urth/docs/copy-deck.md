@@ -11,7 +11,7 @@ source policy kept in one place — `/tools/how-it-works`.
 
 ## Shared
 
-- **Brand tagline (under Urth in the header):** Teplar System
+- **Brand tagline (under Urth in the header):** Worldbuilding
   - `src/lib/components/UrthHeader.svelte`
 - **Header:** Home · Tools · How it works · UrthMaps ↗ · UrthAtlas ↗
   - `src/lib/components/UrthHeader.svelte`

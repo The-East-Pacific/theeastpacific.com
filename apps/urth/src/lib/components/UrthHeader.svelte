@@ -19,7 +19,7 @@
 			<img class="brand-icon" src="/icons/urth-icon.png" alt="" />
 			<span class="brand-text">
 				<strong>Urth</strong>
-				<span>Teplar System</span>
+				<span>Worldbuilding</span>
 			</span>
 		</a>
 
