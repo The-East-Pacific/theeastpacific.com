@@ -1,7 +1,19 @@
 {
-  "updated": "2026-12-31T05:24:54.048Z",
+  "updated": "2026-12-31T13:59:42.222Z",
   "source": "https://forum.theeastpacific.com/latest.rss",
   "items": [
+    {
+      "title": "[PROPOSAL] Indigenous Land Rights",
+      "url": "https://forum.theeastpacific.com/t/proposal-indigenous-land-rights/20337",
+      "author": "Bai_Lung",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "[VOTE] Provost of the 72nd Magisterium",
+      "url": "https://forum.theeastpacific.com/t/vote-provost-of-the-72nd-magisterium/20336",
+      "author": "AC5230",
+      "date": "2026-12-31"
+    },
     {
       "title": "About the Staff category",
       "url": "https://forum.theeastpacific.com/t/about-the-staff-category/20335",
@@ -48,18 +60,6 @@
       "title": "Welcome to the Magisterium",
       "url": "https://forum.theeastpacific.com/t/welcome-to-the-magisterium/20322",
       "author": "Ladona",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "[ELECTION] Ladona 72",
-      "url": "https://forum.theeastpacific.com/t/election-ladona-72/20321",
-      "author": "Ladona",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "[ELECTION] Nominations for Provost of the 72nd Magisterium",
-      "url": "https://forum.theeastpacific.com/t/election-nominations-for-provost-of-the-72nd-magisterium/20320",
-      "author": "AC5230",
       "date": "2026-12-26"
     }
   ]
