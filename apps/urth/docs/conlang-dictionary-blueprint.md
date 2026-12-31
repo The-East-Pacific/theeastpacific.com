@@ -172,17 +172,19 @@ The panel also shows vault mode (IndexedDB or fallback), whether the browser
 granted persistent storage, the last folio export time, and a “backup
 recommended” reminder when local records changed since the last folio.
 
-### Urth Sync (optional GitHub Gist auto-sync)
+### Urth Courier (verified community saving)
 
-The **Urth Sync** panel encrypts the same folio in the browser with AES-GCM and
-saves only the ciphertext in the user's own secret GitHub Gist. A share code
-(`URTH-SYNC-1:<gistId>:<key>`) lets another device join; the key never goes to
-GitHub. The user's GitHub token is stored only in their local vault and is sent
-only to `api.github.com` (gist scope). Local edits auto-upload a few seconds
-after typing stops; GitHub is checked on load, on focus, every minute and on
-“Sync now”. If both sides changed since the last sync, auto-sync pauses and the
-user chooses which copy to keep. Full architecture and limits are in
-[`urth-sync.md`](urth-sync.md).
+The **Urth Courier** panel encrypts the same folio in the browser with HKDF +
+AES-GCM and sends only ciphertext to the community GitHub archive through the
+Urth Worker. Members verify with a maintainer invite code, which sets a signed
+HttpOnly session cookie; no personal GitHub account is needed. A **Waybill**
+(`URTH-WAY-2:<slot>:<masterKey>`) lets a verified member reopen the archive on
+another device. The Worker holds the community GitHub token and never receives
+the master key or plaintext. Local edits auto-upload a few seconds after typing
+stops; the archive is checked on load, on focus, every minute and on “Sync now”.
+If both sides changed since the last save, auto-sync pauses and the member
+chooses which copy to keep. Full architecture, secrets and invite-code handling
+are in [`urth-courier.md`](urth-courier.md).
 
 ### Per-language exports
 

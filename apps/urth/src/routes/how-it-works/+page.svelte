@@ -64,11 +64,12 @@
 					of it.
 				</li>
 				<li>
-					<strong>GitHub sync is opt-in and encrypted.</strong> <strong>Urth Sync</strong> lets a
-					user save an encrypted folio to a secret GitHub Gist and sync across their own devices.
-					The archive is AES-GCM encrypted in the browser; the share code holds the key; the GitHub
-					token stays in that browser and is sent only to api.github.com. Urth has no sync server
-					and receives neither the token nor the archive.
+					<strong>Community saving is verified and encrypted.</strong> <strong>Urth Courier</strong>
+					lets members verified by a maintainer invite code save an encrypted folio to the community
+					GitHub archive and reopen it on another device with a Waybill. Encryption happens in the
+					browser; the Worker holds the community GitHub token and never sees plaintext or the
+					Waybill key. Members never connect personal GitHub accounts. Local tools and Urth Folio
+					exports stay open to everyone.
 				</li>
 			</ul>
 		</section>

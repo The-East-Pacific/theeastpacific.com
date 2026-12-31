@@ -4,7 +4,7 @@
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
 	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
-	import SyncPanel from '../../lib/components/SyncPanel.svelte';
+	import CourierPanel from '../../lib/components/CourierPanel.svelte';
 	import {
 		CHARACTER_FIELDS,
 		CHARACTER_SCHEMA_VERSION,
@@ -319,7 +319,7 @@
 			{/if}
 
 			<FolioTransfer characters={characters} onImported={handleFolioImport} />
-			<SyncPanel characters={characters} onDataReplaced={handleSyncReplace} />
+			<CourierPanel characters={characters} onDataReplaced={handleSyncReplace} />
 
 			<div class="character-titlebar">
 				<div>

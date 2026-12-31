@@ -71,13 +71,16 @@ browser storage is not an archive, both expose **Urth Folio** (`src/lib/folio.ts
 publishable HTML file, JSON backup, compressed restore code, and a
 Discourse-ready forum DM pack. No server stores user folios or characters.
 
-An optional **Urth Sync** panel (`src/lib/sync.ts`,
-`src/lib/components/SyncPanel.svelte`) saves that folio as AES-GCM ciphertext in
-the user's own secret GitHub Gist and auto-syncs edits across devices using a
-share code (`URTH-SYNC-1:<gistId>:<key>`). The GitHub token lives only in the
-user's browser vault and is sent only to api.github.com. Conflicts pause sync
-until the user chooses the local or GitHub copy. See
-[`apps/urth/docs/urth-sync.md`](apps/urth/docs/urth-sync.md).
+An optional **Urth Courier** panel (`src/lib/courier.ts`,
+`src/lib/components/CourierPanel.svelte`, Worker routes in
+`apps/urth/worker/courier.js`) saves that folio as AES-GCM ciphertext in the
+community GitHub archive `The-East-Pacific/urth-courier` and auto-syncs edits
+across devices using a Waybill (`URTH-WAY-2:<slot>:<masterKey>`). Members verify
+with a maintainer invite code and signed session cookie; no personal GitHub
+account is needed. The Worker holds the fine-grained community GitHub token and
+never sees plaintext or the Waybill key. Conflicts pause sync until the member
+chooses the local or community copy. See
+[`apps/urth/docs/urth-courier.md`](apps/urth/docs/urth-courier.md).
 
 The Conlang Forge dictionary blueprint is documented in
 [`apps/urth/docs/conlang-dictionary-blueprint.md`](apps/urth/docs/conlang-dictionary-blueprint.md).

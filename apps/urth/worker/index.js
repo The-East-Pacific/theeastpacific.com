@@ -5,12 +5,16 @@
  *     Fetches the current public page revision from TEPwiki and returns raw
  *     wikitext + metadata for the browser-side Snapshot Check parser.
  *     Only tep.wiki / www.tep.wiki article links are accepted.
+ * - /api/courier/* — invite-gated, encrypted community archive storage
+ *     handled in worker/courier.js. No plaintext is stored by the Worker.
  * - Everything else is served from the static build via the ASSETS binding.
  *
  * Public tools use no AI model. The optional LFM3 review helper is a
  * maintainer-only script under apps/urth/modal/ and is not exposed here.
  * No password gate, no request-body logging.
  */
+
+import { handleCourier } from './courier.js';
 
 const WIKI_HOSTS = new Set(['tep.wiki', 'www.tep.wiki']);
 const WIKI_API = 'https://tep.wiki/w/api.php';
@@ -159,6 +163,9 @@ export default {
 		const url = new URL(request.url);
 		if (url.pathname === '/api/check') {
 			return handleCheck(request, url);
+		}
+		if (url.pathname === '/api/courier' || url.pathname.startsWith('/api/courier/')) {
+			return handleCourier(request, env, url);
 		}
 
 		const upstream = await env.ASSETS.fetch(request);

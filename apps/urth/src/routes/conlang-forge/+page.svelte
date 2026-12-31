@@ -4,7 +4,7 @@
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
 	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
-	import SyncPanel from '../../lib/components/SyncPanel.svelte';
+	import CourierPanel from '../../lib/components/CourierPanel.svelte';
 	import {
 		CONLANG_SCHEMA_VERSION,
 		CONLANG_STORAGE_KEY,
@@ -523,7 +523,7 @@
 			{/if}
 
 			<FolioTransfer languages={projects} onImported={handleFolioImport} />
-			<SyncPanel languages={projects} onDataReplaced={handleSyncReplace} />
+			<CourierPanel languages={projects} onDataReplaced={handleSyncReplace} />
 
 			<nav class="tabs" aria-label="Workbench sections">
 				{#each TABS as item (item.id)}
