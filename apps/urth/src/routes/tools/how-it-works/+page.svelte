@@ -36,6 +36,12 @@
 					logging.
 				</li>
 				<li>
+					<strong>Optional name suggestions.</strong> Character Builder can ask cuename.com for
+					real-world name suggestions. cuename is a procedural name API, not an AI model. Only the
+					chosen style, count and optional gender are sent; no character fields, names or account
+					details leave the browser. If the service is unavailable, manual entry still works.
+				</li>
+				<li>
 					<strong>Flag, never silently rewrite.</strong> Arithmetic and format checks raise questions
 					about a page; the raw wiki value stays visible and nothing is auto-corrected.
 				</li>
@@ -96,7 +102,8 @@
 						<td>
 							Local character sheets following the forum form, with optional additions and a sixth
 							connections section. Several characters per browser, live preview, Markdown copy,
-							JSON import/export. No AI and no upload.
+							JSON import/export. Optional real-world name suggestions come from cuename.com
+							(procedural API; only style, count and optional gender are sent).
 						</td>
 					</tr>
 					<tr>
@@ -158,9 +165,10 @@
 				<li>
 					<strong>Public tools are deterministic:</strong> parsing, card drawing, TEPwiki fetching,
 					arithmetic checks, timeline filtering, character-sheet storage and rule-based name
-					generation only. Cards, character sheets, language projects and founding briefs are
-					built locally in your browser; Snapshot Check reads one public TEPwiki revision and
-					checks it in your browser.
+					generation. Optional cuename.com suggestions in Character Builder are procedural, not an
+					AI model. Cards, character sheets, language projects and founding briefs are built
+					locally in your browser; Snapshot Check reads one public TEPwiki revision and checks it
+					in your browser.
 				</li>
 				<li>
 					<strong>Backstage helper (maintainer-only):</strong> one self-hosted LFM3-1.7B model on

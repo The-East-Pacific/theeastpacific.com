@@ -89,6 +89,11 @@ never sees plaintext or the Waybill key. Conflicts pause sync until the member
 chooses the local or community copy. See
 [`apps/urth/docs/urth-courier.md`](apps/urth/docs/urth-courier.md).
 
+Character Builder offers optional real-world name suggestions from the free,
+keyless, procedural cuename.com API (`src/lib/name-suggestions.ts`,
+`src/lib/components/NameSuggestions.svelte`). Only the selected style, count and
+optional gender are sent; it is not an AI service.
+
 The Conlang Forge dictionary blueprint is documented in
 [`apps/urth/docs/conlang-dictionary-blueprint.md`](apps/urth/docs/conlang-dictionary-blueprint.md).
 All public page and workbench copy, with source file locations for rewriting, is

@@ -104,6 +104,13 @@ Section names, field labels and hints live in `src/lib/characters.ts`
 | Kicker / H1 | Character Builder · Urth / Character Builder |
 | Lede | A character sheet for Urth: identity, appearance, personality, gear, history and connections. Keep multiple characters; everything saves in this browser. Export a sheet as Markdown or JSON when you need it. |
 | Section intros | Basic identity and role. · Physical description. · Beliefs, habits and goals. · Items carried and signature possessions. · Past events and background. · Family, allies, rivals and other ties. |
+| Name suggestions label / H3 | Name suggestions / Real-world name styles |
+| Name suggestions source | cuename.com · procedural, not AI |
+| Name suggestions note | Optional. Choose a name style and an optional gender, then pick a name to fill the Name field. Only the style, count and optional gender are sent to cuename.com; no character details leave this browser. |
+| Name suggestions controls | Name style · Gender (Any / Female / Male / Neutral) · Suggest names · cuename.com suggestions — choose one to use |
+| Name suggestions picked | Name set to “{name}”. You can edit it in the Name field. |
+| Name suggestions credit | Name data from cuename.com ↗. If the service is unavailable, type a name manually. |
+| Name style group labels | Europe · Middle East & Africa · Asia & Pacific · Americas (full style list in `src/lib/name-suggestions.ts`) |
 | Source note | Character sheets are saved in this browser (IndexedDB with a localStorage fallback) until you export them. Fields follow the community forum character form, with a few optional additions. |
 | Saved status | Saved in {IndexedDB vault / localStorage fallback} · download a Urth Folio below to back up. |
 
@@ -202,7 +209,14 @@ policy. Its current headings are:
 
 Keep the disclosure here (and edit in place) rather than repeating “no AI” lines
 on every tool page. The page currently includes the one-model backstage task
-recipe explanation (`snapshot.review`, `conlang.extract_lexicon`, etc.).
+recipe explanation (`snapshot.review`, `conlang.extract_lexicon`, etc.) and the
+optional-cuename note under Ground rules:
+
+> **Optional name suggestions.** Character Builder can ask cuename.com for
+> real-world name suggestions. cuename is a procedural name API, not an AI model.
+> Only the chosen style, count and optional gender are sent; no character fields,
+> names or account details leave the browser. If the service is unavailable,
+> manual entry still works.
 
 ## Shared workbench components
 
@@ -235,6 +249,8 @@ The standalone exported HTML folio has its own intro/footer copy in
 - Passport questions, places, roles and first steps: `src/lib/passport/data.ts`,
   `src/lib/passport/engine.ts`
 - Character sections, field labels and hints: `src/lib/characters.ts`
+- Character name suggestion styles: `src/lib/name-suggestions.ts`
+- Character name suggestion panel copy: `src/lib/components/NameSuggestions.svelte`
 - Snapshot card data and omission notes: `src/lib/data/cards.json`
 - Snapshot Check issue wording: `src/lib/checker.ts`
 - Founding Office comparator figures and government descriptions:

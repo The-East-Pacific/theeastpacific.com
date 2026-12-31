@@ -3,6 +3,7 @@
 	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
 	import FolioTransfer from '../../../lib/components/FolioTransfer.svelte';
 	import CourierPanel from '../../../lib/components/CourierPanel.svelte';
+	import NameSuggestions from '../../../lib/components/NameSuggestions.svelte';
 	import {
 		CHARACTER_FIELDS,
 		CHARACTER_SCHEMA_VERSION,
@@ -378,6 +379,9 @@
 							<h3 id="section-heading" class="section-title">{section.title}</h3>
 							<p class="section-intro">{section.intro}</p>
 						</header>
+						{#if sectionId === 'information'}
+							<NameSuggestions onPick={(name) => updateField('name', name)} />
+						{/if}
 						<div class="field-list">
 							{#each section.fields as field (field.key)}
 								<div class="char-field" class:wide={field.multiline}>
