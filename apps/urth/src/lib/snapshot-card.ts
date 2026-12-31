@@ -17,12 +17,6 @@ export interface CardEntity {
 	revisionId: string | number;
 }
 
-export interface CardDataSet {
-	generatedAt: string;
-	note: string;
-	entities: CardEntity[];
-}
-
 export type CardFormat = 'signature' | 'profile';
 
 export const CARD_FORMATS: Record<

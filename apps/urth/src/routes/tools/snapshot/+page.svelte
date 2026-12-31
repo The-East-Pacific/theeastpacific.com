@@ -1,23 +1,51 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
-	import cardsJson from '../../../lib/data/cards.json';
+	import { checkPage } from '../../../lib/checker';
+	import { buildSnapshotEntity } from '../../../lib/snapshot-entity';
 	import {
 		CARD_FORMATS,
 		drawSnapshotCard,
-		type CardDataSet,
+		type CardEntity,
 		type CardFormat
 	} from '../../../lib/snapshot-card';
 
-	const cards = cardsJson as unknown as CardDataSet;
-	const firstAvailable = cards.entities.find((entity) => entity.available) ?? cards.entities[0];
+	interface CheckApiResponse {
+		ok: boolean;
+		error?: string;
+		message?: string;
+		title?: string;
+		revid?: number;
+		timestamp?: string;
+		wikitext?: string;
+		wikiUrl?: string;
+		revisionUrl?: string;
+	}
+
+	interface ResultMeta {
+		revid: number;
+		timestamp: string;
+		wikiUrl: string;
+		revisionUrl: string;
+	}
+
+	const samples = [
+		{ label: 'Free Pax States', url: 'https://tep.wiki/wiki/Free_Pax_States' },
+		{ label: 'Packilvania', url: 'https://tep.wiki/wiki/Packilvania' },
+		{ label: 'Great Morstaybishlia', url: 'https://tep.wiki/wiki/Great_Morstaybishlia' },
+		{ label: 'Kuter Kebir', url: 'https://tep.wiki/wiki/Kuter_Kebir' }
+	];
 
 	const formatOptions: Array<{ value: CardFormat; label: string; hint: string }> = [
 		{ value: 'signature', label: CARD_FORMATS.signature.label, hint: CARD_FORMATS.signature.hint },
 		{ value: 'profile', label: CARD_FORMATS.profile.label, hint: CARD_FORMATS.profile.hint }
 	];
 
-	let entityId = $state(firstAvailable.id);
+	let input = $state('');
+	let loading = $state(false);
+	let error = $state('');
+	let entity = $state<CardEntity | null>(null);
+	let meta = $state<ResultMeta | null>(null);
 	let format = $state<CardFormat>('signature');
 	let canvasEl = $state<HTMLCanvasElement | undefined>();
 	let iconImage: HTMLImageElement | null = null;
@@ -25,17 +53,13 @@
 	let drawError = $state('');
 	let downloadStatus = $state('');
 
-	const selectedEntity = $derived(
-		cards.entities.find((entity) => entity.id === entityId) ?? firstAvailable
-	);
 	const selectedFormat = $derived(CARD_FORMATS[format]);
-	const selectedIsAvailable = $derived(Boolean(selectedEntity?.available));
 
 	async function draw() {
-		if (!canvasEl || !selectedEntity) return;
+		if (!canvasEl || !entity || !entity.available) return;
 		drawError = '';
 		try {
-			await drawSnapshotCard(canvasEl, selectedEntity, format, iconImage, 2);
+			await drawSnapshotCard(canvasEl, entity, format, iconImage, 2);
 		} catch {
 			drawError = 'This browser could not draw the canvas card.';
 		}
@@ -58,20 +82,90 @@
 			if (!ready) ready = true;
 			void draw();
 		});
+
+		const params = new URLSearchParams(window.location.search);
+		const shared = params.get('url');
+		if (shared) {
+			input = shared;
+			void runMake(shared);
+		}
 	});
 
 	$effect(() => {
-		// Re-draw whenever the selected entity or format changes.
-		void entityId;
+		void entity;
 		void format;
 		if (ready && canvasEl) void draw();
 	});
 
+	async function runMake(rawInput: string) {
+		const value = rawInput.trim();
+		error = '';
+		downloadStatus = '';
+		if (!value) {
+			error = 'Paste a TEPwiki article link or page title.';
+			entity = null;
+			meta = null;
+			return;
+		}
+		loading = true;
+		entity = null;
+		meta = null;
+		try {
+			const response = await fetch(`/api/check?url=${encodeURIComponent(value)}`);
+			let payload: CheckApiResponse;
+			try {
+				payload = (await response.json()) as CheckApiResponse;
+			} catch {
+				throw new Error('The wiki service returned an unreadable response.');
+			}
+			if (!response.ok || !payload.ok || !payload.title || typeof payload.wikitext !== 'string') {
+				error = payload.message || 'Could not read that TEPwiki page.';
+				return;
+			}
+			const checked = checkPage(payload.title, payload.wikitext);
+			const wikiUrl =
+				payload.wikiUrl ?? `https://tep.wiki/wiki/${encodeURIComponent(payload.title.replaceAll(' ', '_'))}`;
+			const nextMeta: ResultMeta = {
+				revid: payload.revid ?? 0,
+				timestamp: payload.timestamp ?? '',
+				wikiUrl: wikiUrl,
+				revisionUrl: payload.revisionUrl ?? wikiUrl
+			};
+			meta = nextMeta;
+			entity = buildSnapshotEntity(checked, {
+				revid: nextMeta.revid,
+				timestamp: nextMeta.timestamp,
+				wikiUrl: nextMeta.wikiUrl,
+				revisionUrl: nextMeta.revisionUrl
+			});
+			if (typeof window !== 'undefined') {
+				const params = new URLSearchParams(window.location.search);
+				params.set('url', nextMeta.wikiUrl);
+				window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+			}
+		} catch (err) {
+			error = err instanceof Error ? err.message : 'Could not reach the wiki service. Try again in a moment.';
+		} finally {
+			loading = false;
+		}
+	}
+
+	function submit(event: SubmitEvent) {
+		event.preventDefault();
+		void runMake(input);
+	}
+
+	function runSample(url: string) {
+		input = url;
+		void runMake(url);
+	}
+
 	async function downloadCard() {
-		if (!canvasEl || !selectedEntity || !selectedEntity.available) return;
+		if (!canvasEl || !entity || !entity.available) return;
 		downloadStatus = '';
 		await draw();
-		const filename = `${selectedEntity.id.replaceAll('_', '-')}-urth-snapshot-${format}.png`;
+		if (drawError) return;
+		const filename = `${entity.id}-urth-snapshot-${format}.png`;
 		const blob = await new Promise<Blob | null>((resolve) => {
 			canvasEl?.toBlob(resolve, 'image/png');
 		});
@@ -93,10 +187,9 @@
 
 <Seo
 	title="Urth Snapshot — Urth"
-	description="Make an info card for a nation or territory from TEPwiki data."
+	description="Paste a TEPwiki link to make an info card for a nation or territory from its current infobox data."
 	url="https://urth.tep.one/tools/snapshot"
 />
-
 
 <main class="card-page">
 	<div class="wrap">
@@ -104,23 +197,36 @@
 			<span class="small-caps">Urth Snapshot · Info cards</span>
 			<h1 class="display-title">Urth Snapshot</h1>
 			<p class="lede">
-				Make an info card for a nation or territory, sized for a forum signature or a profile.
-				Download it as a PNG. Values come from public TEPwiki pages; fields flagged high or medium by
+				Paste any TEPwiki article link or page title to read its current infobox and make an info
+				card for a forum signature or profile. Download it as a PNG. Fields flagged high or medium by
 				Snapshot Check are left off the card.
 			</p>
 		</header>
 
 		<div class="maker-grid">
-			<form class="controls" onsubmit={(event) => event.preventDefault()}>
+			<form class="controls" onsubmit={submit}>
 				<div class="control-field">
-					<label for="entity-select">Nation or territory</label>
-					<select id="entity-select" bind:value={entityId}>
-						{#each cards.entities as entity (entity.id)}
-							<option value={entity.id} disabled={!entity.available}>
-								{entity.name}{entity.available ? '' : ' — no usable infobox data'}
-							</option>
+					<label for="wiki-url">TEPwiki page or link</label>
+					<input
+						id="wiki-url"
+						type="text"
+						bind:value={input}
+						placeholder="https://tep.wiki/wiki/Free_Pax_States"
+						autocomplete="off"
+						spellcheck="false"
+					/>
+					<button class="btn btn-yellow btn-block" type="submit" disabled={loading}>
+						{loading ? 'Reading page…' : 'Make card'}
+					</button>
+					<p class="samples">
+						<span>Try:</span>
+						{#each samples as sample, index (sample.url)}
+							<button class="sample-link" type="button" onclick={() => runSample(sample.url)}>
+								{sample.label}
+							</button>
+							{#if index < samples.length - 1}<span class="dot">·</span>{/if}
 						{/each}
-					</select>
+					</p>
 				</div>
 
 				<fieldset class="control-field">
@@ -138,10 +244,10 @@
 
 				<div class="control-actions">
 					<button
-						class="btn btn-yellow"
+						class="btn btn-light btn-block"
 						type="button"
 						onclick={downloadCard}
-						disabled={!ready || !selectedIsAvailable}
+						disabled={!entity || !entity.available || loading}
 					>
 						Download PNG
 					</button>
@@ -154,30 +260,34 @@
 					<p class="status-msg error" role="alert">{drawError}</p>
 				{/if}
 
-				<div class="source-note">
-					<span class="small-caps">Source</span>
-					{#if selectedEntity.wikiUrl}
+				{#if entity && meta}
+					<div class="source-note">
+						<span class="small-caps">Source</span>
 						<p>
-							<a class="text-link" href={selectedEntity.wikiUrl} target="_blank" rel="noopener">
-								{selectedEntity.wikiTitle} ↗
+							<a class="text-link" href={meta.wikiUrl} target="_blank" rel="noopener">
+								{entity.wikiTitle} ↗
 							</a>
-							· revision {selectedEntity.revisionId}
+							{#if meta.revid}
+								· <a class="text-link" href={meta.revisionUrl} target="_blank" rel="noopener">revision {meta.revid} ↗</a>
+							{/if}
+							{#if meta.timestamp}<span>· {meta.timestamp.slice(0, 10)}</span>{/if}
 						</p>
-					{/if}
-					<p>
-						<a
-							class="text-link"
-							href={`/tools/snapshot/check${selectedEntity.wikiUrl ? `?url=${encodeURIComponent(selectedEntity.wikiUrl)}` : ''}`}
-						>
-							Check this page with Snapshot Check →
-						</a>
-					</p>
-					{#if selectedEntity.omittedNotes.length}
-						<p class="omitted">
-							<strong>Not on the card:</strong> {selectedEntity.omittedNotes.join(' ')}
+						<p>
+							<a
+								class="text-link"
+								href={`/tools/snapshot/check?url=${encodeURIComponent(meta.wikiUrl)}`}
+							>
+								Check this page with Snapshot Check →
+							</a>
 						</p>
-					{/if}
-				</div>
+						{#if entity.omittedNotes.length}
+							<p class="omitted">
+								<strong>Not on the card:</strong>
+								{entity.omittedNotes.join(' ')}
+							</p>
+						{/if}
+					</div>
+				{/if}
 			</form>
 
 			<section class="preview" aria-label="Card preview">
@@ -185,18 +295,36 @@
 					<span class="small-caps">Preview</span>
 					<span class="small-caps">{selectedFormat.label} · {selectedFormat.hint}</span>
 				</div>
-				<div
-					class="canvas-frame"
-					class:portrait={format === 'profile'}
-					role="img"
-					aria-label={`Urth Snapshot card preview for ${selectedEntity.name}`}
-				>
-					<canvas bind:this={canvasEl} width="1200" height="400" aria-hidden="true"></canvas>
-				</div>
-				<p class="preview-note">
-					The PNG downloads at twice the preview size. Missing fields are omitted rather than
-					invented.
-				</p>
+
+				{#if loading}
+					<p class="loading-note" role="status">Reading the current TEPwiki revision…</p>
+				{:else if error}
+					<p class="status-msg error" role="alert">{error}</p>
+				{:else if entity && entity.available}
+					<div
+						class="canvas-frame"
+						class:portrait={format === 'profile'}
+						role="img"
+						aria-label={`Urth Snapshot card preview for ${entity.name}`}
+					>
+						<canvas bind:this={canvasEl} width="1200" height="400" aria-hidden="true"></canvas>
+					</div>
+					<p class="preview-note">
+						The PNG downloads at twice the preview size. Missing fields are omitted rather than
+						invented.
+					</p>
+				{:else if entity}
+					<div class="preview-empty">
+						<p>
+							No usable infobox data was found on that page. Snapshot cards need an Infobox
+							template with at least one usable field.
+						</p>
+					</div>
+				{:else}
+					<div class="preview-empty">
+						<p>Paste a TEPwiki article link or page title to make a card.</p>
+					</div>
+				{/if}
 			</section>
 		</div>
 
@@ -212,23 +340,22 @@
 					for profile pages, wiki user pages, or places without a signature limit.
 				</li>
 				<li>
-					<strong>Checked fields.</strong> The card set currently covers eight TEPwiki pages. Fields
-					with high or medium Snapshot Check flags are left off until the page is cleaned up;
-					missing fields stay blank.
+					<strong>Any page with an Infobox.</strong> Paste any TEPwiki article link or title. Facts
+					come from the page’s current Infobox template; fields with high or medium Snapshot Check
+					flags are hidden.
 				</li>
 				<li>
-					<strong>Drawn in your browser.</strong> The PNG is generated locally from the embedded
-					page data; no request is sent.
+					<strong>Drawn in your browser.</strong> The PNG is generated locally from the page data;
+					no image is uploaded or stored.
 				</li>
 			</ul>
 			<p>
-				You can check any TEPwiki page with
+				You can inspect the full checks for any page with
 				<a class="text-link" href="/tools/snapshot/check">Snapshot Check →</a>
 			</p>
 		</section>
 	</div>
 </main>
-
 
 <style>
 	.card-page {
@@ -258,7 +385,7 @@
 
 	@media (min-width: 880px) {
 		.maker-grid {
-			grid-template-columns: 260px minmax(0, 1fr);
+			grid-template-columns: 270px minmax(0, 1fr);
 			gap: 36px;
 			align-items: start;
 		}
@@ -287,21 +414,57 @@
 		text-transform: uppercase;
 	}
 
-	.control-field select {
+	.control-field input[type='text'] {
 		width: 100%;
 		min-height: 38px;
-		padding: 0 8px;
+		margin-bottom: 8px;
+		padding: 0 9px;
 		border: 1px solid var(--line);
 		border-radius: 2px;
 		background: #fff;
 		color: var(--ink);
 		font: inherit;
-		font-size: 13px;
+		font-size: 12.5px;
 	}
 
-	.control-field select:focus {
+	.control-field input[type='text']:focus {
 		outline: 2px solid var(--green);
 		outline-offset: 1px;
+	}
+
+	.btn-block {
+		width: 100%;
+	}
+
+	.samples {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 6px;
+		align-items: baseline;
+		margin: 7px 0 0;
+		color: var(--muted);
+		font-size: 11px;
+		line-height: 1.5;
+	}
+
+	.sample-link {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--green);
+		font: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		cursor: pointer;
+	}
+
+	.sample-link:hover {
+		color: var(--ink);
+	}
+
+	.samples .dot {
+		color: var(--line);
 	}
 
 	.radio-row {
@@ -367,6 +530,29 @@
 		color: var(--ink);
 	}
 
+	.loading-note {
+		margin: 0;
+		padding: 22px 18px;
+		border: 1px solid var(--line);
+		background: #fff;
+		color: var(--muted);
+		font-size: 12.5px;
+	}
+
+	.preview-empty {
+		padding: 24px 18px;
+		border: 1px solid var(--line);
+		background: #fff;
+	}
+
+	.preview-empty p {
+		max-width: 460px;
+		margin: 0;
+		color: var(--muted);
+		font-size: 13px;
+		line-height: 1.65;
+	}
+
 	.source-note {
 		padding-top: 12px;
 		border-top: 1px solid var(--line);
@@ -377,6 +563,7 @@
 
 	.source-note p {
 		margin: 5px 0 0;
+		overflow-wrap: anywhere;
 	}
 
 	.source-note .omitted {

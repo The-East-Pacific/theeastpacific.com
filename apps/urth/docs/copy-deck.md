@@ -11,6 +11,8 @@ source policy kept in one place — `/tools/how-it-works`.
 
 ## Shared
 
+- **Brand tagline (under Urth in the header):** Teplar System
+  - `src/lib/components/UrthHeader.svelte`
 - **Header:** Home · Tools · How it works · UrthMaps ↗ · UrthAtlas ↗
   - `src/lib/components/UrthHeader.svelte`
 - **Tools sub-navigation:** Tools index · Passport · Characters · Snapshot ·
@@ -130,16 +132,20 @@ Section names, field labels and hints live in `src/lib/characters.ts`
 ## Urth Snapshot — `/tools/snapshot`
 
 File: `src/routes/tools/snapshot/+page.svelte`  
-Card values come from `src/lib/data/cards.json`.
+Card values are built live from any public TEPwiki page via `src/lib/snapshot-entity.ts`. There is no stored card dataset.
 
 | Element | Current baseline |
 | --- | --- |
-| SEO title / description | Urth Snapshot — Urth / Make an info card for a nation or territory from TEPwiki data. |
+| SEO title / description | Urth Snapshot — Urth / Paste a TEPwiki link to make an info card for a nation or territory from its current infobox data. |
 | Kicker / H1 | Urth Snapshot · Info cards / Urth Snapshot |
-| Lede | Make an info card for a nation or territory, sized for a forum signature or a profile. Download it as a PNG. Values come from public TEPwiki pages; fields flagged high or medium by Snapshot Check are left off the card. |
+| Lede | Paste any TEPwiki article link or page title to read its current infobox and make an info card for a forum signature or profile. Download it as a PNG. Fields flagged high or medium by Snapshot Check are left off the card. |
+| Controls | TEPwiki page or link · Make card · Try: Free Pax States · Packilvania · Great Morstaybishlia · Kuter Kebir · Format · Download PNG |
+| Source note | Source · page title ↗ · revision ↗ · date · Check this page with Snapshot Check → · **Not on the card:** {flag notes} |
+| Empty preview | Paste a TEPwiki article link or page title to make a card. |
+| No infobox message | No usable infobox data was found on that page. Snapshot cards need an Infobox template with at least one usable field. |
 | Notes H2 | Card formats and data |
-| Notes list | **Forum signatures.** The signature card is 600 × 200 (downloaded at 1200 × 400). It fits forum signature blocks that allow images. · **Profile cards.** The profile card is 480 × 600 (downloaded at 960 × 1200) for profile pages, wiki user pages, or places without a signature limit. · **Checked fields.** The card set currently covers eight TEPwiki pages. Fields with high or medium Snapshot Check flags are left off until the page is cleaned up; missing fields stay blank. · **Drawn in your browser.** The PNG is generated locally from the embedded page data; no request is sent. |
-| Related line | You can check any TEPwiki page with Snapshot Check → |
+| Notes list | **Forum signatures.** The signature card is 600 × 200 (downloaded at 1200 × 400). It fits forum signature blocks that allow images. · **Profile cards.** The profile card is 480 × 600 (downloaded at 960 × 1200) for profile pages, wiki user pages, or places without a signature limit. · **Any page with an Infobox.** Paste any TEPwiki article link or title. Facts come from the page’s current Infobox template; fields with high or medium Snapshot Check flags are hidden. · **Drawn in your browser.** The PNG is generated locally from the page data; no image is uploaded or stored. |
+| Related line | You can inspect the full checks for any page with Snapshot Check → |
 | Preview note | The PNG downloads at twice the preview size. Missing fields are omitted rather than invented. |
 
 ## Snapshot Check — `/tools/snapshot/check`
@@ -264,7 +270,7 @@ The standalone exported HTML folio has its own intro/footer copy in
 - Character sections, field labels and hints: `src/lib/characters.ts`
 - Character name suggestion styles: `src/lib/name-suggestions.ts`
 - Character name suggestion panel copy: `src/lib/components/NameSuggestions.svelte`
-- Snapshot card data and omission notes: `src/lib/data/cards.json`
+- Snapshot card field selection and hidden-flag notes: `src/lib/snapshot-entity.ts`
 - Snapshot Check issue wording: `src/lib/checker.ts`
 - Founding Office comparator figures and government descriptions:
   `src/lib/data/founding.json`

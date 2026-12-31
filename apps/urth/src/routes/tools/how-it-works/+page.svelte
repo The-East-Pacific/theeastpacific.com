@@ -110,9 +110,9 @@
 						<td><a class="text-link" href="/tools/snapshot">Urth Snapshot</a></td>
 						<td>Available</td>
 						<td>
-							Downloadable info cards for nations and territories, sized for forum signatures or
-							profiles. Draws from eight TEPwiki pages; fields with high or medium Snapshot Check
-							flags are left off the card.
+							Paste any TEPwiki article link or title to make an info card for a nation or territory,
+							sized for forum signatures or profiles. Reads the current infobox; fields with high or
+							medium Snapshot Check flags are left off the card.
 						</td>
 					</tr>
 					<tr>
