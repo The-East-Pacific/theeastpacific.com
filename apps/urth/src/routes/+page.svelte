@@ -7,7 +7,7 @@
 
 <Seo
 	title="Urth — A TEP community"
-	description="Urth is a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps, UrthAtlas, TEPwiki or the Forum."
+	description="Urth is the third planet of the Teplar System: a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps, UrthAtlas or TEPwiki."
 	url="https://urth.tep.one/"
 />
 
@@ -19,7 +19,7 @@
 			<div class="plate-copy">
 				<span class="small-caps">A TEP community · The world of Urth</span>
 				<h1 class="wordmark">Urth</h1>
-				<p class="standfirst">The third planet of Tep, and the setting of a shared worldbuilding community.</p>
+				<p class="standfirst">The third planet of the Teplar System, and the setting of a shared worldbuilding community.</p>
 				<p class="plate-body">
 					Urth began in The East Pacific roleplay and grew into its own setting and subcommunity.
 					Writers, mapmakers, conlangers and players have built its nations, languages, histories
@@ -150,9 +150,9 @@
 				<span class="small-caps">The world</span>
 				<h2 class="section-title">Urth at a glance</h2>
 				<p>
-					Urth is the third planet in orbit of the star Tep, in the Sombrero Galaxy. It has one
-					natural satellite, <strong>Olune</strong>, and is the only body known to host intelligent
-					life.
+					Urth is the third planet of the Teplar System, in orbit of the star Tep in the Sombrero
+					Galaxy. It has one natural satellite, <strong>Olune</strong>, and is the only body known to
+					host intelligent life.
 				</p>
 				<p>
 					The name <em>Urth</em> comes from the Impelanzan word <em>Urtia</em>, “the place where life

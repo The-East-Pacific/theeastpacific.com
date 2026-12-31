@@ -26,10 +26,10 @@ File: `src/routes/+page.svelte`
 | Element | Current baseline |
 | --- | --- |
 | SEO title | Urth — A TEP community |
-| SEO description | Urth is a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps, UrthAtlas, TEPwiki or the Forum. |
+| SEO description | Urth is the third planet of the Teplar System: a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps, UrthAtlas or TEPwiki. |
 | Kicker | A TEP community · The world of Urth |
 | H1 / wordmark | Urth |
-| Standfirst | The third planet of Tep, and the setting of a shared worldbuilding community. |
+| Tagline / standfirst | The third planet of the Teplar System, and the setting of a shared worldbuilding community. |
 | Body | Urth began in The East Pacific roleplay and grew into its own setting and subcommunity. Writers, mapmakers, conlangers and players have built its nations, languages, histories and places together. |
 | Key links | Urth Tools → · UrthMaps ↗ · UrthAtlas ↗ |
 | Map caption | Political map of Urth. Source: UrthMaps / Urth Cartography Department. For the current map and markers, use UrthAtlas. |
@@ -41,7 +41,7 @@ File: `src/routes/+page.svelte`
 | Forum row | **TEP Forum · Urth ↗** — Roleplaying, nation registration, guides and out-of-character discussion for Urth on the TEP forum. *Visit the Urth forum →* |
 | Chat row | **TEP Discord** — The community’s chat server for Urth and the rest of The East Pacific. *Join the Discord* |
 | World H2 | Urth at a glance |
-| World fact 1 | Urth is the third planet in orbit of the star Tep, in the Sombrero Galaxy. It has one natural satellite, **Olune**, and is the only body known to host intelligent life. |
+| World fact 1 | Urth is the third planet of the Teplar System, in orbit of the star Tep in the Sombrero Galaxy. It has one natural satellite, **Olune**, and is the only body known to host intelligent life. |
 | World fact 2 | The name *Urth* comes from the Impelanzan word *Urtia*, “the place where life grows”. It was adopted into Staynish in the 1st–2nd centuries CE. |
 | World fact 3 | Sentient species include Humans, Aurians, Elves, Dwarves, Felines, Nekomimi, Lupines, Lutrynes, Ursines and Vulpines. |
 | World fact 4 | The five oceans are the Pacific, Concordian, Packilvanian, Sempiternic and Rotantic oceans. |
