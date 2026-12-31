@@ -1,20 +1,26 @@
-# Urth AI cross-check (Modal + LFM3)
+# Urth backstage AI review (Modal + LFM3)
 
-`apps/urth/modal/app.py` deploys the optional AI cross-check backend used by
-Snapshot Check:
+This folder is a **maintainer-only backstage helper**. Nothing here is wired into
+the public website, and no AI output is published automatically.
 
 - **Model:** `LiquidAI/LFM3-1.7B` served with vLLM 0.34.0 (native LFM3 support).
 - **Hardware:** one L4 GPU, scale-to-zero (`min_containers=0`), 2-minute
   scaledown window, vLLM sleep mode + Modal GPU memory snapshot for faster
   later cold starts.
-- **Access:** private by default; requires a Modal Proxy Token. The Cloudflare
-  Worker sends the token as `Modal-Key` / `Modal-Secret`.
-- **Privacy:** the server receives only the public TEPwiki excerpt sent by the
-  Worker. No request/access logging in vLLM; no application logs of prompts.
+- **Access:** private by default; requires a Modal Proxy Token. Only a
+  maintainer CLI (`backstage_review.py`) calls it.
+- **Input:** one public TEPwiki article revision, truncated to 18,000
+  characters of wikitext. No Discord, forum, member, or private data.
+- **Output:** up to four candidate review notes, each with an exact quote. The
+  CLI verifies every quote against the page text and drops unverified ones.
+  A maintainer reads the candidates by hand; nothing is applied to the site,
+  the cards, or TEPwiki.
+- **Privacy:** vLLM access/request logging is disabled; the app does not log
+  prompts or bodies.
 
 ## Deploy
 
-Requires the Modal CLI and a logged-in TEP workspace (`modal token new`, or
+Requires the Modal CLI and a login to the TEP workspace (`modal token new`, or
 `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET` in the environment).
 
 ```bash
@@ -23,8 +29,8 @@ modal deploy apps/urth/modal/app.py
 
 The first deploy builds the image and downloads LFM3 weights into the
 `urth-lfm3-hf-cache` Volume. Record the printed Server URL
-(`https://<workspace>--urth-ai-urthaisever...modal.direct`). Memory snapshots
-are created over the first few cold starts.
+(`https://<workspace>--urth-ai-...modal.direct`). Memory snapshots are created
+over the first few cold starts.
 
 ### Smoke test
 
@@ -32,42 +38,28 @@ are created over the first few cold starts.
 modal run apps/urth/modal/app.py::test
 ```
 
-## Connect the Worker
+## Run the backstage helper
 
 Create a Modal Proxy Token for the workspace (Modal dashboard → Settings →
-Proxy Tokens, or `modal workspace proxy-tokens create`). Then set three
-Cloudflare Worker secrets from `apps/urth`:
+Proxy Tokens, or `modal workspace proxy-tokens create`), then export:
 
 ```bash
-npx wrangler secret put MODAL_AI_URL          # Server URL, no trailing slash
-npx wrangler secret put MODAL_PROXY_TOKEN_ID  # wk-...
-npx wrangler secret put MODAL_PROXY_TOKEN_SECRET
-npx wrangler deploy
+export MODAL_AI_URL="https://<workspace>--urth-ai-...modal.direct"
+export MODAL_PROXY_TOKEN_ID="wk-..."
+export MODAL_PROXY_TOKEN_SECRET="ws-..."
+# optional: export MODAL_MODEL_NAME=lfm3
 ```
 
-Optional: `MODAL_MODEL_NAME` (defaults to `lfm3`, matching
-`--served-model-name` in `app.py`).
+Run it against a public TEPwiki page:
 
-For local development, put the same values in `apps/urth/.dev.vars` (ignored
-by git) and run `npx wrangler dev`. Without those values, `/api/ai-check`
-returns `503 ai_not_configured` and the Snapshot Check page shows a plain
-"not connected in this deployment yet" message; the rest of the site works
-normally.
+```bash
+python apps/urth/modal/backstage_review.py https://tep.wiki/wiki/Free_Pax_States
+python apps/urth/modal/backstage_review.py Packilvania --out review-candidates.json
+```
 
-## Worker flow
-
-`POST /api/ai-check` receives `{ url, existing_codes }`:
-
-1. Validates the TEPwiki article target and refetches the current revision.
-2. Sends up to 18,000 characters of public wikitext to the Modal server with a
-   fixed system prompt and a strict JSON schema.
-3. Parses the response and rejects anything that is not a list of findings.
-4. Verifies every finding's `quote` against the page wikitext (whitespace-
-   normalised, raw or markup-stripped). Unverified findings are counted and
-   dropped; at most four verified findings are returned.
-
-The Worker keeps the Modal proxy token server-side, rate-limits AI checks
-best-effort per connection, and never stores request bodies.
+The output is a plain maintainer report. Adding `--out` saves the same result
+as JSON with page revision metadata, verified findings, and the number of
+unverified suggestions that were dropped.
 
 ## Cost / safety notes
 
@@ -75,7 +67,7 @@ best-effort per connection, and never stores request bodies.
   per second while awake, including startup and the 2-minute scaledown window.
   Set a workspace budget/usage limit in Modal if you want a hard cap.
 - Keep `min_containers=0` to avoid idle GPU charges. The first request after
-  idle can take several seconds while the Server restores or wakes; Snapshot
-  Check tells the user to retry if the container is still waking.
-- Do not send private or member-authored text to this endpoint. It is wired
-  only to public TEPwiki article text.
+  idle can take several seconds while the Server restores or wakes; the CLI
+  waits and reports a clear error if the container is still starting.
+- Never send private or member-authored text through this helper. It is meant
+  only for public TEPwiki articles.

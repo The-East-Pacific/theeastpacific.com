@@ -2,19 +2,21 @@
 # requires-python = ">=3.12"
 # dependencies = ["modal==1.7.1", "aiohttp", "requests"]
 # ///
-"""Urth Snapshot Check — self-hosted LFM3 cross-check server on Modal.
+"""Urth backstage AI helper — self-hosted LFM3 review server on Modal.
+
+Maintainer-only. This server is not called by the public website.
 
 Deploy from a machine logged into the TEP Modal workspace:
 
     modal deploy apps/urth/modal/app.py
 
 This starts a vLLM OpenAI-compatible server on a scale-to-zero L4 Server
-with an optional Modal GPU memory snapshot for faster cold starts. It is
-private by default (Modal proxy-token auth); the Cloudflare Worker calls it
-with MODAL_PROXY_TOKEN_ID / MODAL_PROXY_TOKEN_SECRET.
+with a Modal GPU memory snapshot for faster cold starts. It is private by
+default (Modal proxy-token auth). The maintainer CLI
+`apps/urth/modal/backstage_review.py` calls it with a Modal proxy token.
 
 No request bodies are logged here. vLLM access/request logging is disabled
-in the command below. Only public TEPwiki text sent by the Worker is read.
+in the command below. Only public TEPwiki text is sent for review.
 """
 
 from __future__ import annotations

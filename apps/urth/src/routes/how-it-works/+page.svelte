@@ -126,28 +126,29 @@
 		<section>
 			<h2 class="section-title">Where a model fits, and where it does not</h2>
 			<p>
-				The current tools use no AI model. That is the baseline. The intended model-assisted work is
-				narrow, backstage and reviewable:
+				The public tools use no AI model. That is deliberate. The optional AI helper runs only for
+				maintainers, from the command line, and its output is never published automatically.
 			</p>
 			<ul class="plain-list">
 				<li>
-					<strong>Current tools:</strong> deterministic parsing, drawing and arithmetic checks only.
-					Cards are rendered locally in your browser; Snapshot Check reads one public TEPwiki
-					revision and checks it in your browser.
+					<strong>Public tools are deterministic:</strong> parsing, card drawing, TEPwiki fetching
+					and arithmetic checks only. Cards are rendered locally in your browser; Snapshot Check
+					reads one public TEPwiki revision and checks it in your browser.
 				</li>
 				<li>
-					<strong>Possible later fallback:</strong> a small self-hosted model may help read
-					irregular wiki text that plain parsing cannot handle. It would return a value only with
-					the exact source text it came from, and code would verify the quote before anything used
-					it.
+					<strong>Backstage helper (maintainer-only):</strong> a self-hosted LFM3-1.7B model on
+					Modal can review a public TEPwiki article and suggest candidate inconsistencies. Every
+					candidate must carry an exact quote, a script verifies the quote against the page and
+					drops unverified suggestions, and a maintainer decides what to do next. There is no
+					public AI endpoint and no AI button on the site.
 				</li>
 				<li>
 					<strong>No member writing or Discord data:</strong> public TEPwiki text only, on
 					infrastructure we control, with no training and no retention of request payloads.
 				</li>
 				<li>
-					<strong>Community consent first:</strong> any model-assisted feature will be disclosed
-					here and in the tool before it appears. Nothing is added silently.
+					<strong>Community consent first:</strong> any future model-assisted public feature will
+					be disclosed here and in the tool before it appears. Nothing is added silently.
 				</li>
 			</ul>
 		</section>

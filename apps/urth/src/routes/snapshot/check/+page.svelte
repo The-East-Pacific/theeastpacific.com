@@ -24,22 +24,6 @@
 		revisionUrl: string;
 	}
 
-	interface AiFinding {
-		field: string;
-		note: string;
-		quote: string;
-		severity: Severity;
-	}
-
-	interface AiCheckResponse {
-		ok: boolean;
-		error?: string;
-		message?: string;
-		findings?: AiFinding[];
-		dropped?: number;
-		model_label?: string;
-	}
-
 	const samples = [
 		{ label: 'Free Pax States', url: 'https://tep.wiki/wiki/Free_Pax_States' },
 		{ label: 'Packilvania', url: 'https://tep.wiki/wiki/Packilvania' },
@@ -61,12 +45,6 @@
 	let result = $state<PageCheckResult | null>(null);
 	let meta = $state<ResultMeta | null>(null);
 	let issueFilter = $state<Severity | 'all'>('all');
-	let aiLoading = $state(false);
-	let aiError = $state('');
-	let aiChecked = $state(false);
-	let aiFindings = $state<AiFinding[] | null>(null);
-	let aiDropped = $state(0);
-	let aiModelLabel = $state('LFM3-1.7B');
 
 	const filters = $derived(
 		result
@@ -91,18 +69,9 @@
 			: []
 	);
 
-	function resetAi() {
-		aiLoading = false;
-		aiError = '';
-		aiChecked = false;
-		aiFindings = null;
-		aiDropped = 0;
-	}
-
 	async function runCheck(rawInput: string) {
 		const value = rawInput.trim();
 		error = '';
-		resetAi();
 		if (!value) {
 			error = 'Paste a TEPwiki article link.';
 			result = null;
@@ -133,7 +102,6 @@
 				revisionUrl: payload.revisionUrl ?? payload.wikiUrl ?? 'https://tep.wiki'
 			};
 			issueFilter = 'all';
-			resetAi();
 			if (typeof window !== 'undefined') {
 				const params = new URLSearchParams(window.location.search);
 				params.set('url', meta.wikiUrl);
@@ -143,43 +111,6 @@
 			error = err instanceof Error ? err.message : 'Could not reach the check service. Try again in a moment.';
 		} finally {
 			loading = false;
-		}
-	}
-
-	async function runAiCheck() {
-		if (!result || !meta || aiLoading) return;
-		aiLoading = true;
-		aiError = '';
-		aiChecked = false;
-		aiFindings = null;
-		aiDropped = 0;
-		try {
-			const response = await fetch('/api/ai-check', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					url: meta.wikiUrl,
-					existing_codes: result.issues.map((issue) => issue.code).join(',')
-				})
-			});
-			let payload: AiCheckResponse;
-			try {
-				payload = (await response.json()) as AiCheckResponse;
-			} catch {
-				throw new Error('The AI service returned an unreadable response.');
-			}
-			if (!response.ok || !payload.ok) {
-				aiError = payload.message || 'AI cross-check is not available right now.';
-				return;
-			}
-			aiFindings = Array.isArray(payload.findings) ? payload.findings : [];
-			aiDropped = payload.dropped ?? 0;
-			aiModelLabel = payload.model_label || 'LFM3-1.7B';
-			aiChecked = true;
-		} catch (err) {
-			aiError = err instanceof Error ? err.message : 'Could not reach the AI service.';
-		} finally {
-			aiLoading = false;
 		}
 	}
 
@@ -315,61 +246,6 @@
 								</article>
 							{/each}
 						</div>
-					{/if}
-				</section>
-
-				<section class="result-section ai-section">
-					<div class="ai-head">
-						<h2 class="section-title">AI cross-check</h2>
-						<span class="small-caps">{aiModelLabel} · self-hosted · optional</span>
-					</div>
-					<p class="ai-copy">
-						Ask a small model running on our own Modal deployment to look for factual mismatches inside
-						this page that the rules above do not catch. It reads only this public TEPwiki page,
-						returns short notes with exact quotes, and never changes the data. The Worker drops any
-						finding whose quote cannot be matched to the page. Findings can still be wrong.
-					</p>
-					<button class="btn btn-light btn-sm" type="button" onclick={runAiCheck} disabled={aiLoading}>
-						{aiLoading
-							? 'Reading the page…'
-							: aiChecked
-								? 'Run cross-check again'
-								: 'Run AI cross-check'}
-					</button>
-					{#if aiError}
-						<p class="ai-message error" role="alert">{aiError}</p>
-					{/if}
-					{#if aiChecked}
-						{#if aiFindings && aiFindings.length === 0}
-							<p class="muted ai-result-note">
-								The model returned no additional findings with verified quotes.
-							</p>
-						{:else if aiFindings}
-							<div class="ai-findings">
-								{#each aiFindings as finding}
-									<article
-										class="ai-finding"
-										class:high={finding.severity === 'high'}
-										class:medium={finding.severity === 'medium'}
-										class:low={finding.severity === 'low'}
-										class:info={finding.severity === 'info'}
-									>
-										<p class="issue-meta">
-											<span class="issue-severity">{SEVERITY_LABEL[finding.severity] ?? finding.severity}</span>
-											<span class="issue-code">{finding.field}</span>
-										</p>
-										<p class="ai-note">{finding.note}</p>
-										<blockquote class="ai-quote">“{finding.quote}”</blockquote>
-									</article>
-								{/each}
-							</div>
-						{/if}
-						{#if aiDropped > 0}
-							<p class="ai-message">
-								Dropped {aiDropped} {aiDropped === 1 ? 'suggestion' : 'suggestions'} whose quote could not be
-								matched to the page.
-							</p>
-						{/if}
 					{/if}
 				</section>
 
@@ -696,100 +572,6 @@
 
 	.issue-action strong {
 		color: var(--ink);
-	}
-
-	.ai-section {
-		padding-bottom: 20px;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.ai-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 4px 14px;
-	}
-
-	.ai-head .small-caps {
-		color: var(--muted);
-	}
-
-	.ai-copy {
-		max-width: 760px;
-		margin: 0 0 12px;
-		color: var(--muted);
-		font-size: 12.5px;
-		line-height: 1.68;
-	}
-
-	.ai-section .btn:disabled {
-		opacity: 0.55;
-		cursor: wait;
-	}
-
-	.ai-message {
-		margin: 11px 0 0;
-		padding: 8px 10px;
-		border-left: 3px solid var(--line);
-		background: #fff;
-		color: var(--muted);
-		font-size: 12px;
-		line-height: 1.6;
-	}
-
-	.ai-message.error {
-		border-left-color: var(--yellow);
-		color: var(--ink);
-	}
-
-	.ai-result-note {
-		margin-top: 12px;
-	}
-
-	.ai-findings {
-		margin-top: 12px;
-	}
-
-	.ai-finding {
-		padding: 10px 0 11px 12px;
-		border-top: 1px solid var(--line);
-		border-left: 3px solid var(--line);
-	}
-
-	.ai-finding.high {
-		border-left-color: var(--ink);
-	}
-
-	.ai-finding.medium {
-		border-left-color: var(--yellow);
-	}
-
-	.ai-finding.low {
-		border-left-color: var(--teal);
-	}
-
-	.ai-finding.info {
-		border-left-color: var(--line);
-	}
-
-	.ai-note {
-		max-width: 780px;
-		margin: 0 0 5px;
-		font-size: 13px;
-		line-height: 1.62;
-	}
-
-	.ai-quote {
-		max-width: 780px;
-		margin: 0;
-		padding-left: 10px;
-		border-left: 2px solid var(--line);
-		color: var(--muted);
-		font-size: 12px;
-		font-style: italic;
-		line-height: 1.6;
-		overflow-wrap: anywhere;
 	}
 
 	.table-wrap {
