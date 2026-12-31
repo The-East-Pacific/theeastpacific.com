@@ -51,6 +51,22 @@ Worker names and domain routes are in each app's `wrangler.jsonc`.
 
 All other requests are served from the static build via the `ASSETS` binding.
 
+### Urth AI cross-check (optional)
+
+Snapshot Check has an optional AI cross-check button backed by
+`POST /api/ai-check`. It calls a self-hosted `LiquidAI/LFM3-1.7B` vLLM server on
+Modal (`apps/urth/modal/app.py`), returns strict JSON findings, and drops any
+finding whose quote is not found in the public TEPwiki page. The Worker needs
+three secrets (or `.dev.vars` values for local development):
+
+- `MODAL_AI_URL` — deployed Modal Server URL, without a trailing slash
+- `MODAL_PROXY_TOKEN_ID` — Modal proxy token ID (`wk-...`)
+- `MODAL_PROXY_TOKEN_SECRET` — Modal proxy token secret
+
+Without them, `/api/ai-check` returns `503 ai_not_configured` and the page shows a
+plain “not connected in this deployment yet” message. Deployment, smoke test and
+cost notes are in [`apps/urth/modal/README.md`](apps/urth/modal/README.md).
+
 To publish `urth.tep.one`, the `Deploy Urth` workflow needs `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` repository secrets for the TEP Cloudflare account that owns the
 `tep.one` zone. Without them the workflow builds the app and skips the deploy with a
