@@ -353,7 +353,7 @@ ${charactersHtml ? `<section class="part"><h2>Characters</h2>${charactersHtml}</
 ${languagesHtml ? `<section class="part"><h2>Languages</h2>${languagesHtml}</section>` : ''}
 ${!charactersHtml && !languagesHtml ? '<p class="empty">This folio is empty.</p>' : ''}
 <footer class="folio-foot">
-<p>To restore: open <strong>urth.tep.one/characters</strong> or <strong>urth.tep.one/conlang-forge</strong>, choose “Restore or receive a folio” and select this file (or paste the restore code from a forum message).</p>
+<p>To restore: open <strong>urth.tep.one/tools/characters</strong> or <strong>urth.tep.one/tools/conlang-forge</strong>, choose “Restore or receive a folio” and select this file (or paste the restore code from a forum message).</p>
 <p>Everything in this file was made by its author in the Urth workbench. No AI model is used by the public workbench, and this file does not phone home.</p>
 </footer>
 </main>
@@ -381,7 +381,7 @@ export function buildForumPack(folio: UrthFolio, code: string): string {
 		characterNames ? `- Characters: ${characterNames}` : '- Characters: none',
 		languageNames ? `- Languages: ${languageNames}` : '- Languages: none',
 		'',
-		'Keep this message, or send it to a trusted archivist. To restore, open https://urth.tep.one/characters (or /conlang-forge), open "Restore or receive a folio", and paste the code below. The code is compressed text, not a link; no server stores it.',
+		'Keep this message, or send it to a trusted archivist. To restore, open https://urth.tep.one/tools/characters (or /tools/conlang-forge), open "Restore or receive a folio", and paste the code below. The code is compressed text, not a link; no server stores it.',
 		'',
 		'[details="Urth Folio restore code"]',
 		'',

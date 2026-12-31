@@ -1,8 +1,6 @@
 <script lang="ts">
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import foundingJson from '../../lib/data/founding.json';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
+	import foundingJson from '../../../lib/data/founding.json';
 
 	interface Comparator {
 		name: string;
@@ -287,10 +285,9 @@
 <Seo
 	title="Founding Office — plan a nation for Urth"
 	description="A founding worksheet for Urth: tentative area, comparator nations from public TEPwiki pages, and a brief for the Cartographers."
-	url="https://urth.tep.one/founding-office"
+	url="https://urth.tep.one/tools/founding-office"
 />
 
-<UrthHeader active="/founding-office" />
 
 <main class="office-page">
 	<div class="wrap">
@@ -531,7 +528,7 @@
 			</ol>
 			<p class="section-note">
 				Useful places: <a class="text-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas ↗</a>
-				and <a class="text-link" href="/snapshot/check">Snapshot Check</a>. Claims and map decisions
+				and <a class="text-link" href="/tools/snapshot/check">Snapshot Check</a>. Claims and map decisions
 				belong with the Cartographers.
 			</p>
 		</section>
@@ -558,7 +555,6 @@
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.office-page {

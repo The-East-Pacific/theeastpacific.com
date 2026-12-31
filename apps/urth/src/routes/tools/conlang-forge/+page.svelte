@@ -1,10 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
-	import CourierPanel from '../../lib/components/CourierPanel.svelte';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
+	import FolioTransfer from '../../../lib/components/FolioTransfer.svelte';
+	import CourierPanel from '../../../lib/components/CourierPanel.svelte';
 	import {
 		CONLANG_SCHEMA_VERSION,
 		CONLANG_STORAGE_KEY,
@@ -38,8 +36,8 @@
 		type EntryStatus,
 		type LanguageProject,
 		type LexiconEntry
-	} from '../../lib/conlang';
-	import { loadVaultValue, writeVaultValue, type VaultMode } from '../../lib/vault';
+	} from '../../../lib/conlang';
+	import { loadVaultValue, writeVaultValue, type VaultMode } from '../../../lib/vault';
 
 	type Tab = 'desk' | 'sounds' | 'dictionary' | 'grammar' | 'names' | 'export';
 	type ListField = 'onsets' | 'shortVowels' | 'longVowels' | 'codas' | 'nameEndings';
@@ -465,10 +463,9 @@
 <Seo
 	title="Conlang Forge — language workbench"
 	description="Build a language for Urth: sound rules, grammar notes, a personal dictionary and a procedural name forge. Saves in your browser."
-	url="https://urth.tep.one/conlang-forge"
+	url="https://urth.tep.one/tools/conlang-forge"
 />
 
-<UrthHeader active="/conlang-forge" />
 
 <main class="forge-page">
 	<div class="wrap">
@@ -1271,7 +1268,6 @@
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.forge-page {

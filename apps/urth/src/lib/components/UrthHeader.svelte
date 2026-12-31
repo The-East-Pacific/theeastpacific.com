@@ -4,16 +4,12 @@
 	let { active = '' }: { active?: string } = $props();
 	let open = $state(false);
 
-	const links = [
+	const links: Array<{ href: string; label: string; external?: boolean }> = [
 		{ href: '/', label: 'Home' },
-		{ href: '/passport', label: 'Passport' },
-		{ href: '/characters', label: 'Characters' },
-		{ href: '/snapshot', label: 'Snapshot' },
-		{ href: '/snapshot/check', label: 'Check' },
-		{ href: '/founding-office', label: 'Founding Office' },
-		{ href: '/chronicle', label: 'Chronicle' },
-		{ href: '/conlang-forge', label: 'Conlang Forge' },
-		{ href: '/how-it-works', label: 'How it works' }
+		{ href: '/tools', label: 'Tools' },
+		{ href: '/tools/how-it-works', label: 'How it works' },
+		{ href: 'https://urthmaps.com', label: 'UrthMaps ↗', external: true },
+		{ href: 'https://atlas.urthmaps.com', label: 'UrthAtlas ↗', external: true }
 	];
 </script>
 
@@ -34,7 +30,6 @@
 		</nav>
 
 		<div class="tools">
-			<a class="small-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas ↗</a>
 			<a class="join-link" href={discordUrl}>Join Discord</a>
 			<button
 				class="menu-button"
@@ -49,12 +44,14 @@
 	</div>
 
 	<div class="subnav-row">
-		<nav class="subnav" aria-label="Urth tools">
+		<nav class="subnav" aria-label="Urth">
 			{#each links as link}
 				<a
-					class:active={link.href === active}
+					class:active={!link.external && link.href === active}
 					href={link.href}
-					aria-current={link.href === active ? 'page' : undefined}
+					target={link.external ? '_blank' : undefined}
+					rel={link.external ? 'noopener' : undefined}
+					aria-current={!link.external && link.href === active ? 'page' : undefined}
 				>
 					{link.label}
 				</a>
@@ -68,18 +65,19 @@
 			{#each globalLinks as link}
 				<a href={link.href} target="_blank" rel="noopener" onclick={() => (open = false)}>{link.label}</a>
 			{/each}
-			<span class="mobile-heading">Urth tools</span>
+			<span class="mobile-heading">Urth</span>
 			{#each links as link}
 				<a
-					class:active={link.href === active}
+					class:active={!link.external && link.href === active}
 					href={link.href}
-					aria-current={link.href === active ? 'page' : undefined}
+					target={link.external ? '_blank' : undefined}
+					rel={link.external ? 'noopener' : undefined}
+					aria-current={!link.external && link.href === active ? 'page' : undefined}
 					onclick={() => (open = false)}
 				>
 					{link.label}
 				</a>
 			{/each}
-			<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener" onclick={() => (open = false)}>Urth Atlas ↗</a>
 			<a href={discordUrl} onclick={() => (open = false)}>Join Discord</a>
 		</nav>
 	{/if}
@@ -171,13 +169,6 @@
 		flex: 0 0 auto;
 	}
 
-	.small-link {
-		display: none;
-		color: var(--muted);
-		font-size: 11.5px;
-		font-weight: 600;
-	}
-
 	.join-link {
 		display: none;
 		align-items: center;
@@ -192,19 +183,9 @@
 	}
 
 	@media (min-width: 760px) {
-		.small-link {
-			display: inline;
-		}
-
 		.join-link {
 			display: inline-flex;
 		}
-	}
-
-	.small-link:hover {
-		color: var(--ink);
-		text-decoration: underline;
-		text-underline-offset: 3px;
 	}
 
 	.menu-button {

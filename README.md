@@ -40,14 +40,21 @@ Worker names and domain routes are in each app's `wrangler.jsonc`.
 
 ### Urth Worker and Snapshot Check
 
-`apps/urth` (urth.tep.one) is public and has no password gate. Its Worker in
-`apps/urth/worker/index.js` exposes one API route:
+`apps/urth` (urth.tep.one) is public and has no password gate. `/` is the Urth
+main page linking to the tool shelf, UrthMaps and UrthAtlas. Public tools live
+under `/tools` (`/tools/passport`, `/tools/characters`, `/tools/snapshot`,
+`/tools/snapshot/check`, `/tools/founding-office`, `/tools/chronicle`,
+`/tools/conlang-forge`, `/tools/how-it-works`); legacy top-level paths 301 to
+their `/tools/...` routes in the Worker. The Worker in
+`apps/urth/worker/index.js` exposes these API routes:
 
 - `GET /api/check?url=<TEPwiki article link or title>` — fetches the current public
   revision from the TEPwiki API and returns raw wikitext plus revision metadata.
   Only `tep.wiki` / `www.tep.wiki` article links are accepted; the Worker never
   fetches arbitrary URLs and does not store requests. The browser parses the
   infobox and runs the checks in `src/lib/checker.ts`.
+- `/api/courier/*` — invite-gated, encrypted Urth Courier archive routes
+  (`apps/urth/worker/courier.js`); no personal GitHub tokens.
 
 All other requests are served from the static build via the `ASSETS` binding.
 

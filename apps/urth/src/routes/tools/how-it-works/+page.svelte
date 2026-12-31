@@ -1,16 +1,13 @@
 <script lang="ts">
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
 </script>
 
 <Seo
 	title="How these tools work — Urth"
 	description="Sources, checks, privacy and the role of AI in Urth’s community tools."
-	url="https://urth.tep.one/how-it-works"
+	url="https://urth.tep.one/tools/how-it-works"
 />
 
-<UrthHeader active="/how-it-works" />
 
 <main class="article">
 	<div class="narrow">
@@ -86,7 +83,7 @@
 				</thead>
 				<tbody>
 					<tr>
-						<td><a class="text-link" href="/passport">Urth Passport</a></td>
+						<td><a class="text-link" href="/tools/passport">Urth Passport</a></td>
 						<td>Available</td>
 						<td>
 							Five-question quiz. Suggests three places and three roles. Runs entirely in the
@@ -94,7 +91,7 @@
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/characters">Character Builder</a></td>
+						<td><a class="text-link" href="/tools/characters">Character Builder</a></td>
 						<td>Available</td>
 						<td>
 							Local character sheets following the forum form, with optional additions and a sixth
@@ -103,7 +100,7 @@
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/snapshot">Urth Snapshot</a></td>
+						<td><a class="text-link" href="/tools/snapshot">Urth Snapshot</a></td>
 						<td>Available</td>
 						<td>
 							Downloadable info cards for nations and territories, sized for forum signatures or
@@ -112,7 +109,7 @@
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/snapshot/check">Snapshot Check</a></td>
+						<td><a class="text-link" href="/tools/snapshot/check">Snapshot Check</a></td>
 						<td>Available</td>
 						<td>
 							Paste a TEPwiki article link to read the current infobox facts and run basic sanity
@@ -120,7 +117,7 @@
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/founding-office">Founding Office</a></td>
+						<td><a class="text-link" href="/tools/founding-office">Founding Office</a></td>
 						<td>Available</td>
 						<td>
 							Nation-planning worksheet: tentative area, comparator density and GDP scale from
@@ -129,7 +126,7 @@
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/chronicle">The Chronicle</a></td>
+						<td><a class="text-link" href="/tools/chronicle">The Chronicle</a></td>
 						<td>Available</td>
 						<td>
 							Timeline of establishment events from public TEPwiki pages, filterable by era,
@@ -138,7 +135,7 @@
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/conlang-forge">Conlang Forge</a></td>
+						<td><a class="text-link" href="/tools/conlang-forge">Conlang Forge</a></td>
 						<td>Available</td>
 						<td>
 							Language workbench: local projects with sound rules, grammar notes, an editable
@@ -202,27 +199,28 @@
 				If you have a correction or a concern, tell a maintainer.
 			</p>
 			<p>
-				<a class="text-link" href="/passport">Take the Urth Passport →</a>
+				<a class="text-link" href="/tools/passport">Take the Urth Passport →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/characters">Build a character →</a>
+				<a class="text-link" href="/tools/characters">Build a character →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/snapshot">Make a Snapshot card →</a>
+				<a class="text-link" href="/tools/snapshot">Make a Snapshot card →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/snapshot/check">Check a TEPwiki page →</a>
+				<a class="text-link" href="/tools/snapshot/check">Check a TEPwiki page →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/founding-office">Founding Office →</a>
+				<a class="text-link" href="/tools/founding-office">Founding Office →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/chronicle">The Chronicle →</a>
+				<a class="text-link" href="/tools/chronicle">The Chronicle →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/conlang-forge">Conlang Forge →</a>
+				<a class="text-link" href="/tools/conlang-forge">Conlang Forge →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/">Back to the gazetteer</a>
+				<a class="text-link" href="/tools">Back to the tools</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/">Urth main page</a>
 			</p>
 		</footer>
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.article {

@@ -1,8 +1,6 @@
 <script lang="ts">
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import chronicleJson from '../../lib/data/chronicle.json';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
+	import chronicleJson from '../../../lib/data/chronicle.json';
 
 	interface ChronicleEvent {
 		id: string;
@@ -65,10 +63,9 @@
 <Seo
 	title="The Chronicle — an Urth timeline"
 	description="A timeline of foundings, unions, revolutions and transitions drawn from public TEPwiki pages."
-	url="https://urth.tep.one/chronicle"
+	url="https://urth.tep.one/tools/chronicle"
 />
 
-<UrthHeader active="/chronicle" />
 
 <main class="chronicle-page">
 	<div class="wrap">
@@ -172,7 +169,6 @@
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.chronicle-page {

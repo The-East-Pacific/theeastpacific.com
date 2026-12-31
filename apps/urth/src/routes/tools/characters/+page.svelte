@@ -1,10 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
-	import CourierPanel from '../../lib/components/CourierPanel.svelte';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
+	import FolioTransfer from '../../../lib/components/FolioTransfer.svelte';
+	import CourierPanel from '../../../lib/components/CourierPanel.svelte';
 	import {
 		CHARACTER_FIELDS,
 		CHARACTER_SCHEMA_VERSION,
@@ -22,8 +20,8 @@
 		sectionFilledCount,
 		type CharacterRecord,
 		type CharacterStore
-	} from '../../lib/characters';
-	import { loadVaultValue, writeVaultValue, type VaultMode } from '../../lib/vault';
+	} from '../../../lib/characters';
+	import { loadVaultValue, writeVaultValue, type VaultMode } from '../../../lib/vault';
 
 	let loaded = $state(false);
 	let characters = $state<CharacterRecord[]>([]);
@@ -255,10 +253,9 @@
 <Seo
 	title="Character Builder — people of Urth"
 	description="A local character sheet for Urth: identity, appearance, personality, gear, history and connections. Export as JSON or Markdown."
-	url="https://urth.tep.one/characters"
+	url="https://urth.tep.one/tools/characters"
 />
 
-<UrthHeader active="/characters" />
 
 <main class="characters-page">
 	<div class="wrap">
@@ -488,7 +485,6 @@
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.characters-page {

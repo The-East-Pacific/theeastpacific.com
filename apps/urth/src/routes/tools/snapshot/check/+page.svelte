@@ -1,9 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../../lib/components/UrthHeader.svelte';
-	import { checkPage, type PageCheckResult, type Severity } from '../../../lib/checker';
+	import Seo from '../../../../../../../packages/ui/src/components/Seo.svelte';
+	import { checkPage, type PageCheckResult, type Severity } from '../../../../lib/checker';
 
 	interface CheckApiResponse {
 		ok: boolean;
@@ -137,10 +135,9 @@
 <Seo
 	title="Snapshot Check — read a TEPwiki infobox"
 	description="Paste a TEPwiki article link to pull its infobox facts and run basic sanity checks on the numbers."
-	url="https://urth.tep.one/snapshot/check"
+	url="https://urth.tep.one/tools/snapshot/check"
 />
 
-<UrthHeader active="/snapshot/check" />
 
 <main class="check-page">
 	<div class="wrap">
@@ -302,15 +299,14 @@
 					is rewritten. A clean pass means only that no rule tripped.
 				</li>
 				<li>
-					<strong>Related tools:</strong> <a class="text-link" href="/snapshot">Urth Snapshot</a>
-					cards, and <a class="text-link" href="/how-it-works">how these tools work</a>.
+					<strong>Related tools:</strong> <a class="text-link" href="/tools/snapshot">Urth Snapshot</a>
+					cards, and <a class="text-link" href="/tools/how-it-works">how these tools work</a>.
 				</li>
 			</ul>
 		</section>
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.check-page {

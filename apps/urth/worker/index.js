@@ -18,6 +18,25 @@ import { handleCourier } from './courier.js';
 
 const WIKI_HOSTS = new Set(['tep.wiki', 'www.tep.wiki']);
 const WIKI_API = 'https://tep.wiki/w/api.php';
+const LEGACY_TOOL_REDIRECTS = new Map([
+	['/passport', '/tools/passport'],
+	['/characters', '/tools/characters'],
+	['/snapshot/check', '/tools/snapshot/check'],
+	['/snapshot', '/tools/snapshot'],
+	['/founding-office', '/tools/founding-office'],
+	['/chronicle', '/tools/chronicle'],
+	['/conlang-forge', '/tools/conlang-forge'],
+	['/how-it-works', '/tools/how-it-works']
+]);
+
+function legacyToolRedirect(url) {
+	const normalized = url.pathname.replace(/\/+$/, '') || '/';
+	const target = LEGACY_TOOL_REDIRECTS.get(normalized);
+	if (!target) return null;
+	const destination = new URL(target, url);
+	destination.search = url.search;
+	return Response.redirect(destination.toString(), 301);
+}
 const BLOCKED_NAMESPACE =
 	/^(special|file|image|media|category|user|user talk|talk|template|template talk|help|help talk|mediawiki|mediawiki talk|module|module talk|draft|draft talk|forum|forum talk):/i;
 
@@ -167,6 +186,8 @@ export default {
 		if (url.pathname === '/api/courier' || url.pathname.startsWith('/api/courier/')) {
 			return handleCourier(request, env, url);
 		}
+		const redirect = legacyToolRedirect(url);
+		if (redirect) return redirect;
 
 		const upstream = await env.ASSETS.fetch(request);
 		const response = new Response(upstream.body, upstream);

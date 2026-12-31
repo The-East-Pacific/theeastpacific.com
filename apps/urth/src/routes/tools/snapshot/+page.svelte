@@ -1,15 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import cardsJson from '../../lib/data/cards.json';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
+	import cardsJson from '../../../lib/data/cards.json';
 	import {
 		CARD_FORMATS,
 		drawSnapshotCard,
 		type CardDataSet,
 		type CardFormat
-	} from '../../lib/snapshot-card';
+	} from '../../../lib/snapshot-card';
 
 	const cards = cardsJson as unknown as CardDataSet;
 	const firstAvailable = cards.entities.find((entity) => entity.available) ?? cards.entities[0];
@@ -96,10 +94,9 @@
 <Seo
 	title="Urth Snapshot — info cards for forum signatures"
 	description="Make a downloadable Urth Snapshot info card for a nation or territory from TEPwiki data."
-	url="https://urth.tep.one/snapshot"
+	url="https://urth.tep.one/tools/snapshot"
 />
 
-<UrthHeader active="/snapshot" />
 
 <main class="card-page">
 	<div class="wrap">
@@ -170,7 +167,7 @@
 					<p>
 						<a
 							class="text-link"
-							href={`/snapshot/check${selectedEntity.wikiUrl ? `?url=${encodeURIComponent(selectedEntity.wikiUrl)}` : ''}`}
+							href={`/tools/snapshot/check${selectedEntity.wikiUrl ? `?url=${encodeURIComponent(selectedEntity.wikiUrl)}` : ''}`}
 						>
 							Check this page with Snapshot Check →
 						</a>
@@ -227,13 +224,12 @@
 			</ul>
 			<p>
 				Want to check a wiki page yourself?
-				<a class="text-link" href="/snapshot/check">Open Snapshot Check →</a>
+				<a class="text-link" href="/tools/snapshot/check">Open Snapshot Check →</a>
 			</p>
 		</section>
 	</div>
 </main>
 
-<SiteFooter />
 
 <style>
 	.card-page {

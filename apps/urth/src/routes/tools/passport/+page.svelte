@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
-	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
-	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import { QUESTIONS, type PassportAnswers } from '../../lib/passport/data';
+	import Seo from '../../../../../../packages/ui/src/components/Seo.svelte';
+	import { QUESTIONS, type PassportAnswers } from '../../../lib/passport/data';
 	import {
 		buildResult,
 		buildShareSummary,
 		decodeAnswers,
 		isValidAnswers,
 		shareUrlFor
-	} from '../../lib/passport/engine';
+	} from '../../../lib/passport/engine';
 
 	type Stage = 'intro' | 'quiz' | 'result';
 
@@ -142,10 +140,9 @@
 <Seo
 	title="Urth Passport — a starting sheet for Urth"
 	description="Five questions that point to places and roles in Urth. No signup, no nation required."
-	url="https://urth.tep.one/passport"
+	url="https://urth.tep.one/tools/passport"
 />
 
-<UrthHeader active="/passport" />
 
 <main>
 	{#if stage === 'intro'}
@@ -202,8 +199,8 @@
 					</p>
 					<p>
 						<strong>Not sure you want a Passport yet?</strong>
-						<a class="text-link" href="/snapshot/check">Check a TEPwiki page</a> or
-						<a class="text-link" href="/how-it-works">read how these tools work</a>.
+						<a class="text-link" href="/tools/snapshot/check">Check a TEPwiki page</a> or
+						<a class="text-link" href="/tools/how-it-works">read how these tools work</a>.
 					</p>
 				</section>
 			</div>
@@ -397,7 +394,6 @@
 	{/if}
 </main>
 
-<SiteFooter />
 
 <style>
 	.page {

@@ -5,8 +5,8 @@
 </script>
 
 <Seo
-	title="Urth — Tools and gazetteer"
-	description="Tools and a gazetteer for the world of Urth, a TEP community."
+	title="Urth — A TEP community"
+	description="Urth is a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps or UrthAtlas."
 	url="https://urth.tep.one/"
 />
 
@@ -16,26 +16,20 @@
 	<section class="masthead-plate">
 		<div class="wrap plate-grid">
 			<div class="plate-copy">
-				<span class="small-caps">A TEP community · Tools &amp; gazetteer</span>
+				<span class="small-caps">A TEP community</span>
 				<h1 class="wordmark">Urth</h1>
-				<p class="standfirst">Tools for reading, exploring and finding a way into the world of Urth.</p>
+				<p class="standfirst">A shared world of maps, nations, languages and stories.</p>
 				<p class="plate-body">
-					Urth is a shared world built over two decades by writers, mapmakers, conlangers and
-					players. This is a small set of public tools for finding your way around it — whether you
-					want to read first, join a story as a character, or start a nation of your own.
+					Urth is a collaborative worldbuilding community that began inside The East Pacific roleplay
+					and grew into its own setting and subcommunity. For over two decades, writers, mapmakers,
+					conlangers and players have built its nations, histories and places together.
 				</p>
 				<p class="plate-links">
-					<a href="/passport">Take the Urth Passport</a>
+					<a href="/tools">Open Urth Tools →</a>
 					<span>·</span>
-					<a href="/characters">Build a character</a>
+					<a href="https://urthmaps.com" target="_blank" rel="noopener">UrthMaps ↗</a>
 					<span>·</span>
-					<a href="/snapshot">Make a Snapshot card</a>
-					<span>·</span>
-					<a href="/snapshot/check">Check a TEPwiki page</a>
-					<span>·</span>
-					<a href="/founding-office">Sketch a nation</a>
-					<span>·</span>
-					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Open Urth Atlas ↗</a>
+					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">UrthAtlas ↗</a>
 				</p>
 			</div>
 
@@ -44,7 +38,7 @@
 				<figcaption>
 					Political map of Urth. Source: <a href="https://urthmaps.com" target="_blank" rel="noopener">UrthMaps</a>
 					/ Urth Cartography Department. For the current map and markers, use
-					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas</a>.
+					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">UrthAtlas</a>.
 				</figcaption>
 			</figure>
 		</div>
@@ -52,107 +46,61 @@
 
 	<hr class="rule" />
 
-	<section class="contents">
-		<div class="wrap contents-grid">
-			<div class="main-col">
-				<h2 class="section-title">Contents</h2>
-				<ol class="toc">
-					<li>
-						<div class="toc-head">
-							<h3><a href="/passport">Urth Passport</a></h3>
-						</div>
-						<p>
-							A five-question starting sheet for new members. It suggests three places to read
-							about and three roles to try. It runs in your browser; there is no signup, no nation
-							to own and nothing to write.
-						</p>
-					</li>
-					<li>
-						<div class="toc-head">
-							<h3><a href="/characters">Character Builder</a></h3>
-						</div>
-						<p>
-							A fuller local character sheet built from the community’s forum form: identity,
-							appearance, personality, gear, history and connections. Keep as many characters as
-							you like, preview a clean sheet, copy it as Markdown or export JSON.
-						</p>
-					</li>
-					<li>
-						<div class="toc-head">
-							<h3><a href="/snapshot">Urth Snapshot</a></h3>
-						</div>
-						<p>
-							Make a small info card for a nation or territory, sized for a forum signature or a
-							profile. Download the PNG straight from your browser.
-						</p>
-					</li>
-					<li>
-						<div class="toc-head">
-							<h3><a href="/snapshot/check">Snapshot Check</a></h3>
-						</div>
-						<p>
-							Paste a TEPwiki article link to read its infobox facts and run basic sanity checks on
-							the numbers. Every result links back to the revision it came from.
-						</p>
-					</li>
-					<li>
-						<div class="toc-head">
-							<h3><a href="/founding-office">Founding Office</a></h3>
-						</div>
-						<p>
-							A worksheet for sketching a nation before making a claim: tentative map area,
-							comparator nations drawn from public TEPwiki infoboxes, population and GDP
-							sanity ranges, and a downloadable brief for the Cartographers. Claims remain with
-							the Cartographers.
-						</p>
-					</li>
-					<li>
-						<div class="toc-head">
-							<h3><a href="/chronicle">The Chronicle</a></h3>
-						</div>
-						<p>
-							A growing timeline of foundings, unions, revolutions and transitions drawn from
-							public TEPwiki pages. Filter it by era, nation or text; every entry links to the
-							revision it came from.
-						</p>
-					</li>
-					<li>
-						<div class="toc-head">
-							<h3><a href="/conlang-forge">Conlang Forge</a></h3>
-						</div>
-						<p>
-							A language workbench: set out sounds and spelling, keep a dictionary of words and
-							meanings, record grammar notes and forge names from your own rules. Start blank or
-							from the source-backed Packilvanian starter; work saves in your browser and exports
-							as JSON, CSV or Markdown.
-						</p>
-					</li>
-				</ol>
-			</div>
+	<section class="destinations">
+		<div class="wrap">
+			<span class="small-caps">Where to begin</span>
+			<h2 class="section-title">Tools, maps and the atlas.</h2>
+			<p class="destinations-intro">
+				The public tools now have their own shelf under <strong>/tools</strong>. The maps and the live
+				atlas stay with the Urth Cartography Department.
+			</p>
 
-			<aside class="margin-col" aria-label="Notes">
-				<div class="margin-note">
-					<h3>New here?</h3>
-					<p>
-						You do not need a nation to start. <a href="/passport">Urth Passport</a> points to
-						places to read and roles like traveller, merchant, reporter or scholar.
-					</p>
-				</div>
-				<div class="margin-note">
-					<h3>What this is not</h3>
-					<p>
-						Not an official map, not TEPwiki, and not a ruling on canon. Snapshot cards are generated
-						from public TEPwiki infoboxes; Snapshot Check flags numbers that look inconsistent.
-					</p>
-				</div>
-				<div class="margin-note">
-					<h3>Sources</h3>
-					<p>
-						Public TEPwiki pages and Urth Atlas / UrthMaps only. No Discord messages, no forum
-						roleplay prose, no private drafts.
-					</p>
-				</div>
-			</aside>
+			<div class="door-list">
+				<article class="door">
+					<div class="door-label">Tools</div>
+					<div class="door-body">
+						<h3><a href="/tools">Urth Tools</a></h3>
+						<p>
+							Passport, Character Builder, Urth Snapshot, Snapshot Check, Founding Office, The
+							Chronicle and Conlang Forge — plus the notes on how they work. Public, account-free
+							and mostly local-first.
+						</p>
+						<a class="text-link" href="/tools">Open the workbench →</a>
+					</div>
+				</article>
+
+				<article class="door">
+					<div class="door-label">Maps</div>
+					<div class="door-body">
+						<h3>
+							<a href="https://urthmaps.com" target="_blank" rel="noopener">UrthMaps ↗</a>
+						</h3>
+						<p>
+							The home of Urth’s maps and the Urth Cartography Department: political maps, regional
+							sheets, map markers and the records behind them.
+						</p>
+						<a class="text-link" href="https://urthmaps.com" target="_blank" rel="noopener">
+							Visit UrthMaps →
+						</a>
+					</div>
+				</article>
+
+				<article class="door">
+					<div class="door-label">Atlas</div>
+					<div class="door-body">
+						<h3>
+							<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">UrthAtlas ↗</a>
+						</h3>
+						<p>
+							The live, searchable atlas: explore nations, cities and markers on the current map,
+							and follow places into their TEPwiki pages.
+						</p>
+						<a class="text-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">
+							Open UrthAtlas →
+						</a>
+					</div>
+				</article>
+			</div>
 		</div>
 	</section>
 
@@ -161,42 +109,36 @@
 	<section class="notes-band">
 		<div class="wrap notes-grid">
 			<div>
-				<h2 class="section-title">Notes on this edition</h2>
+				<h2 class="section-title">About this place</h2>
 				<ul class="plain-list">
 					<li>
+						<strong>Urth is its own TEP community.</strong> It began in The East Pacific roleplay and
+						grew into a separate world and subcommunity.
+					</li>
+					<li>
+						<strong>Tools live under /tools.</strong> The public workbench is at
+						<a class="text-link" href="/tools">urth.tep.one/tools</a>; new tools will be added there
+						rather than scattered across the site.
+					</li>
+					<li>
+						<strong>Public sources only.</strong> The tools read public TEPwiki pages and UrthMaps /
+						UrthAtlas. No Discord messages, forum roleplay prose or private drafts.
+					</li>
+					<li>
 						<strong>No AI model runs in the public tools.</strong> Passport matching, card drawing,
-						Snapshot Check, the Chronicle, the founding worksheet, the language workbench, the
-						character builder and name generation are plain deterministic code. An optional
-						model-assisted helper exists only backstage for maintainers and is never published
-						automatically.
-					</li>
-					<li>
-						<strong>Your work stays in your browser.</strong> Character sheets and language
-						projects save in a local IndexedDB vault, with a localStorage fallback. They are not
-						uploaded, scored or shared with anyone unless a verified member chooses
-						<strong>Urth Courier</strong>, which encrypts a folio and saves it to the community
-						GitHub archive; no personal GitHub account is needed. Export a <strong>Urth Folio</strong>
-						for a durable, publishable copy or a forum-DM restore code.
-					</li>
-					<li>
-						<strong>Snapshot Check flags, it does not rewrite.</strong> It reads one public TEPwiki
-						revision and checks the numbers. Nothing is auto-corrected, and fields with high or
-						medium flags are left off Urth Snapshot cards.
-					</li>
-					<li>
-						<strong>Urth is its own TEP community.</strong> It began in The East Pacific roleplay
-						and grew into a separate world and subcommunity.
+						checks, the Chronicle, the character builder, the language workbench and the community
+						archive are deterministic code.
 					</li>
 				</ul>
 			</div>
 			<div class="colophon">
 				<span class="small-caps">Colophon</span>
 				<p>
-					Built with SvelteKit and Cloudflare. Type: Climate Crisis, League Spartan and Sora;
-					colours from the official TEP brand guide. The political map is from UrthMaps. All tools
-					are public; no account is needed.
+					Built with SvelteKit and Cloudflare under TEP Digital. Type: Climate Crisis, League Spartan
+					and Sora; colours from the official TEP brand guide. The political map is from UrthMaps.
 				</p>
-				<p><a class="text-link" href="/how-it-works">How these tools work →</a></p>
+				<p><a class="text-link" href="/tools/how-it-works">How these tools work →</a></p>
+				<p><a class="text-link" href="/tools">All tools →</a></p>
 			</div>
 		</div>
 	</section>
@@ -250,6 +192,7 @@
 
 	.plate-body {
 		max-width: 500px;
+		margin: 0;
 		color: var(--muted);
 		font-size: 14px;
 		line-height: 1.72;
@@ -302,100 +245,77 @@
 		text-underline-offset: 2px;
 	}
 
-	.contents {
-		padding: 34px 0 42px;
+	.destinations {
+		padding: 34px 0 38px;
 	}
 
-	.contents-grid {
+	.destinations .section-title {
+		margin-top: 5px;
+	}
+
+	.destinations-intro {
+		max-width: 650px;
+		margin: 6px 0 0;
+		color: var(--muted);
+		font-size: 13.5px;
+		line-height: 1.7;
+	}
+
+	.door-list {
+		margin-top: 20px;
+		border-top: 1px solid var(--ink);
+	}
+
+	.door {
 		display: grid;
-		gap: 34px;
-	}
-
-	@media (min-width: 880px) {
-		.contents-grid {
-			grid-template-columns: minmax(0, 1fr) 260px;
-			gap: 52px;
-			align-items: start;
-		}
-	}
-
-	.toc {
-		margin: 14px 0 0;
-		padding: 0;
-		list-style: none;
-		border-top: 1px solid var(--line);
-	}
-
-	.toc > li {
-		padding: 15px 0 16px;
+		grid-template-columns: 1fr;
+		gap: 5px 24px;
+		padding: 18px 0 20px;
 		border-bottom: 1px solid var(--line);
 	}
 
-	.toc-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 4px 16px;
-		margin-bottom: 5px;
+	@media (min-width: 760px) {
+		.door {
+			grid-template-columns: 110px minmax(0, 1fr);
+		}
 	}
 
-	.toc h3 {
-		margin: 0;
+	.door-label {
+		color: var(--green);
+		font-size: 10px;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		line-height: 1.7;
+		text-transform: uppercase;
+	}
+
+	.door-body h3 {
+		margin: 0 0 4px;
 		font-family: var(--font-display);
-		font-size: 21px;
+		font-size: clamp(22px, 3vw, 27px);
 		font-weight: 900;
-		line-height: 1.1;
-		letter-spacing: -0.015em;
+		line-height: 1.04;
+		letter-spacing: -0.02em;
 	}
 
-	.toc h3 a {
+	.door-body h3 a {
 		color: var(--ink);
 		text-decoration: underline;
-		text-decoration-color: rgba(40, 31, 36, 0.3);
+		text-decoration-color: rgba(40, 31, 36, 0.28);
 		text-underline-offset: 4px;
 	}
 
-	.toc h3 a:hover {
+	.door-body h3 a:hover {
 		color: var(--green);
 		text-decoration-color: currentColor;
 	}
 
-	.toc p {
+	.door-body p {
 		max-width: 640px;
+		margin: 0 0 7px;
 		color: var(--muted);
 		font-size: 13px;
 		line-height: 1.68;
-	}
-
-	.margin-col {
-		display: grid;
-		gap: 20px;
-	}
-
-	.margin-note {
-		padding-left: 13px;
-		border-left: 2px solid var(--teal);
-	}
-
-	.margin-note h3 {
-		margin: 0 0 4px;
-		font-family: var(--font-body);
-		font-size: 12.5px;
-		font-weight: 700;
-		letter-spacing: 0;
-	}
-
-	.margin-note p {
-		color: var(--muted);
-		font-size: 12px;
-		line-height: 1.65;
-	}
-
-	.margin-note a {
-		color: var(--green);
-		text-decoration: underline;
-		text-underline-offset: 2px;
 	}
 
 	.notes-band {
