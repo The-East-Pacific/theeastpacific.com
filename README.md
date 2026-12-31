@@ -51,18 +51,23 @@ Worker names and domain routes are in each app's `wrangler.jsonc`.
 
 All other requests are served from the static build via the `ASSETS` binding.
 
-### Urth backstage AI helper (maintainer-only)
+### Urth backstage AI tasks (maintainer-only)
 
-The public tools use no AI model. The optional AI helper lives outside the
-website and is run by a maintainer from the command line:
-`apps/urth/modal/backstage_review.py`. It sends one public TEPwiki article
-excerpt to a self-hosted `LiquidAI/LFM3-1.7B` vLLM server on Modal
-(`apps/urth/modal/app.py`), verifies every returned quote against the page
-text, drops unverified candidates, and prints review notes. Nothing is applied
-or published automatically, and there is no public AI endpoint.
+The public tools use no AI model. The optional backstage helper lives outside the
+website and is run by a maintainer from the command line through
+`apps/urth/modal/backstage.py`. One self-hosted `LiquidAI/LFM3-1.7B` vLLM server
+on Modal (`apps/urth/modal/app.py`) serves fixed recipes from
+`apps/urth/modal/tasks.py` — for example `snapshot.review`,
+`conlang.extract_lexicon`, `chronicle.extract_events` and `founding.review`.
+Each recipe has its own instructions, strict JSON schema and source-quote
+verifier; callers send structured input and public TEPwiki pages, never arbitrary
+system prompts. Unverified candidates are dropped, and nothing is applied or
+published automatically. There is no public AI endpoint.
 
-Deployment, smoke test, proxy-token environment variables and cost notes are in
-[`apps/urth/modal/README.md`](apps/urth/modal/README.md).
+The Conlang Forge dictionary blueprint is documented in
+[`apps/urth/docs/conlang-dictionary-blueprint.md`](apps/urth/docs/conlang-dictionary-blueprint.md).
+Deployment, smoke test, proxy-token environment variables, task examples and
+cost notes are in [`apps/urth/modal/README.md`](apps/urth/modal/README.md).
 
 To publish `urth.tep.one`, the `Deploy Urth` workflow needs `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` repository secrets for the TEP Cloudflare account that owns the

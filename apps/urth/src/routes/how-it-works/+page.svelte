@@ -52,9 +52,9 @@
 					voices, constitutions or history for members.
 				</li>
 				<li>
-					<strong>Works with the model switched off.</strong> Urth Passport, Urth Snapshot,
-					Snapshot Check, Founding Office, The Chronicle and Conlang Forge are deterministic code
-					and call no language model at all.
+					<strong>Works with the model switched off.</strong> Urth Passport, Character Builder,
+					Urth Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge are
+					deterministic code and call no language model at all.
 				</li>
 			</ul>
 		</section>
@@ -76,6 +76,15 @@
 						<td>
 							Five-question quiz. Suggests three places and three roles. Runs entirely in the
 							browser; no account, no writing, no AI model.
+						</td>
+					</tr>
+					<tr>
+						<td><a class="text-link" href="/characters">Character Builder</a></td>
+						<td>Available</td>
+						<td>
+							Local character sheets following the forum form, with optional additions and a sixth
+							connections section. Several characters per browser, live preview, Markdown copy,
+							JSON import/export. No AI and no upload.
 						</td>
 					</tr>
 					<tr>
@@ -117,9 +126,10 @@
 						<td><a class="text-link" href="/conlang-forge">Conlang Forge</a></td>
 						<td>Available</td>
 						<td>
-							Procedural Packilvanian name forge using the phonology and place-name endings
-							documented on TEPwiki, plus a lexicon and phrasebook quoted from that page.
-							Generated names are clearly marked non-canon.
+							Language workbench: local projects with sound rules, grammar notes, an editable
+							dictionary of words and meanings, and a procedural name forge driven by the
+							project’s own rules. Includes a source-backed Packilvanian starter and
+							JSON/CSV/Markdown export. No AI runs in the workbench.
 						</td>
 					</tr>
 				</tbody>
@@ -135,16 +145,19 @@
 			<ul class="plain-list">
 				<li>
 					<strong>Public tools are deterministic:</strong> parsing, card drawing, TEPwiki fetching,
-					arithmetic checks, timeline filtering and rule-based name generation only. Cards and
-					founding briefs are built locally in your browser; Snapshot Check reads one public
-					TEPwiki revision and checks it in your browser.
+					arithmetic checks, timeline filtering, character-sheet storage and rule-based name
+					generation only. Cards, character sheets, language projects and founding briefs are
+					built locally in your browser; Snapshot Check reads one public TEPwiki revision and
+					checks it in your browser.
 				</li>
 				<li>
-					<strong>Backstage helper (maintainer-only):</strong> a self-hosted LFM3-1.7B model on
-					Modal can review a public TEPwiki article and suggest candidate inconsistencies. Every
-					candidate must carry an exact quote, a script verifies the quote against the page and
-					drops unverified suggestions, and a maintainer decides what to do next. There is no
-					public AI endpoint and no AI button on the site.
+					<strong>Backstage helper (maintainer-only):</strong> one self-hosted LFM3-1.7B model on
+					Modal is shared by fixed task recipes — for example `snapshot.review` for page
+					inconsistencies or `conlang.extract_lexicon` for dictionary rows from a public page.
+					Each recipe has its own instructions and strict JSON schema; callers choose a task, not
+					an arbitrary prompt. Every candidate must carry an exact quote and source id, code
+					verifies them and drops unverified output, and a maintainer decides what to do next.
+					There is no public AI endpoint and no AI button on the site.
 				</li>
 				<li>
 					<strong>No member writing or Discord data:</strong> public TEPwiki text only, on
@@ -175,6 +188,8 @@
 			</p>
 			<p>
 				<a class="text-link" href="/passport">Take the Urth Passport →</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/characters">Build a character →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/snapshot">Make a Snapshot card →</a>
 				<span class="dot">·</span>

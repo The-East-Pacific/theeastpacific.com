@@ -7,6 +7,7 @@
 	const links = [
 		{ href: '/', label: 'Home' },
 		{ href: '/passport', label: 'Passport' },
+		{ href: '/characters', label: 'Characters' },
 		{ href: '/snapshot', label: 'Snapshot' },
 		{ href: '/snapshot/check', label: 'Check' },
 		{ href: '/founding-office', label: 'Founding Office' },
@@ -235,7 +236,7 @@
 	.subnav {
 		display: flex;
 		align-items: center;
-		gap: 20px;
+		gap: clamp(10px, 1.6vw, 20px);
 		width: 100%;
 		max-width: 1060px;
 		margin: 0 auto;

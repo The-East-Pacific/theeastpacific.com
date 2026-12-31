@@ -27,6 +27,8 @@
 				<p class="plate-links">
 					<a href="/passport">Take the Urth Passport</a>
 					<span>·</span>
+					<a href="/characters">Build a character</a>
+					<span>·</span>
 					<a href="/snapshot">Make a Snapshot card</a>
 					<span>·</span>
 					<a href="/snapshot/check">Check a TEPwiki page</a>
@@ -63,6 +65,16 @@
 							A five-question starting sheet for new members. It suggests three places to read
 							about and three roles to try. It runs in your browser; there is no signup, no nation
 							to own and nothing to write.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3><a href="/characters">Character Builder</a></h3>
+						</div>
+						<p>
+							A fuller local character sheet built from the community’s forum form: identity,
+							appearance, personality, gear, history and connections. Keep as many characters as
+							you like, preview a clean sheet, copy it as Markdown or export JSON.
 						</p>
 					</li>
 					<li>
@@ -109,9 +121,10 @@
 							<h3><a href="/conlang-forge">Conlang Forge</a></h3>
 						</div>
 						<p>
-							A Packilvanian name forge built on the sound rules and place-name endings
-							documented on TEPwiki, with a short lexicon and phrasebook from the same public
-							page. Generated names are labelled as non-canon.
+							A language workbench: set out sounds and spelling, keep a dictionary of words and
+							meanings, record grammar notes and forge names from your own rules. Start blank or
+							from the source-backed Packilvanian starter; work saves in your browser and exports
+							as JSON, CSV or Markdown.
 						</p>
 					</li>
 				</ol>
@@ -152,9 +165,15 @@
 				<ul class="plain-list">
 					<li>
 						<strong>No AI model runs in the public tools.</strong> Passport matching, card drawing,
-						Snapshot Check, the Chronicle, the founding worksheet and name generation are plain
-						deterministic code. An optional model-assisted helper exists only backstage for
-						maintainers and is never published automatically.
+						Snapshot Check, the Chronicle, the founding worksheet, the language workbench, the
+						character builder and name generation are plain deterministic code. An optional
+						model-assisted helper exists only backstage for maintainers and is never published
+						automatically.
+					</li>
+					<li>
+						<strong>Your work stays in your browser.</strong> Character sheets and language
+						projects save locally in this browser until you export them. They are not uploaded,
+						scored or shared with anyone.
 					</li>
 					<li>
 						<strong>Snapshot Check flags, it does not rewrite.</strong> It reads one public TEPwiki

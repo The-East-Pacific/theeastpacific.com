@@ -12,8 +12,9 @@ Deploy from a machine logged into the TEP Modal workspace:
 
 This starts a vLLM OpenAI-compatible server on a scale-to-zero L4 Server
 with a Modal GPU memory snapshot for faster cold starts. It is private by
-default (Modal proxy-token auth). The maintainer CLI
-`apps/urth/modal/backstage_review.py` calls it with a Modal proxy token.
+default (Modal proxy-token auth). The maintainer task runner
+`apps/urth/modal/backstage.py` calls it with a Modal proxy token using fixed
+recipes from `tasks.py` (one model, many instructions).
 
 No request bodies are logged here. vLLM access/request logging is disabled
 in the command below. Only public TEPwiki text is sent for review.
