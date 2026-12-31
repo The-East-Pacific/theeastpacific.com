@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-30T23:21:53.231Z",
+  "updated": "2026-12-31T05:24:54.048Z",
   "source": "https://forum.theeastpacific.com/latest.rss",
   "items": [
+    {
+      "title": "About the Staff category",
+      "url": "https://forum.theeastpacific.com/t/about-the-staff-category/20335",
+      "author": "Emjay",
+      "date": "2026-12-31"
+    },
     {
       "title": "[JUDICIAL REVIEW] Disclosure Powers of the Archon",
       "url": "https://forum.theeastpacific.com/t/judicial-review-disclosure-powers-of-the-archon/20332",
@@ -55,12 +61,6 @@
       "url": "https://forum.theeastpacific.com/t/election-nominations-for-provost-of-the-72nd-magisterium/20320",
       "author": "AC5230",
       "date": "2026-12-26"
-    },
-    {
-      "title": "[PASSED] Communicable Disease Notification Act",
-      "url": "https://forum.theeastpacific.com/t/passed-communicable-disease-notification-act/20312",
-      "author": "Bai_Lung",
-      "date": "2026-12-19"
     }
   ]
 }
