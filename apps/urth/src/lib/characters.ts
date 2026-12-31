@@ -233,61 +233,6 @@ export function importCharacter(raw: unknown): CharacterRecord {
 	};
 }
 
-export function loadCharacterStore(): CharacterStore {
-	if (typeof localStorage === 'undefined') {
-		const blank = createBlankCharacter();
-		return { version: CHARACTER_SCHEMA_VERSION, characters: [blank], activeId: blank.id };
-	}
-	try {
-		const raw = localStorage.getItem(CHARACTER_STORAGE_KEY);
-		if (!raw) {
-			const blank = createBlankCharacter();
-			return { version: CHARACTER_SCHEMA_VERSION, characters: [blank], activeId: blank.id };
-		}
-		const parsed = JSON.parse(raw) as Record<string, unknown>;
-		const rawCharacters = Array.isArray(parsed.characters) ? parsed.characters : [];
-		const characters: CharacterRecord[] = [];
-		for (const item of rawCharacters) {
-			if (!item || typeof item !== 'object') continue;
-			const record = item as Record<string, unknown>;
-			const rawFields = record.fields && typeof record.fields === 'object' ? (record.fields as Record<string, unknown>) : {};
-			const fields: Record<string, string> = {};
-			for (const field of CHARACTER_FIELDS) {
-				const value = rawFields[field.key];
-				if (typeof value === 'string') fields[field.key] = value;
-			}
-			characters.push({
-				id: typeof record.id === 'string' && record.id ? record.id : newCharacterId(),
-				fields,
-				createdAt: typeof record.createdAt === 'number' ? record.createdAt : Date.now(),
-				updatedAt: typeof record.updatedAt === 'number' ? record.updatedAt : Date.now()
-			});
-		}
-		if (!characters.length) {
-			const blank = createBlankCharacter();
-			return { version: CHARACTER_SCHEMA_VERSION, characters: [blank], activeId: blank.id };
-		}
-		const activeId =
-			typeof parsed.activeId === 'string' && characters.some((character) => character.id === parsed.activeId)
-				? parsed.activeId
-				: characters[0].id;
-		return { version: CHARACTER_SCHEMA_VERSION, characters, activeId };
-	} catch {
-		const blank = createBlankCharacter();
-		return { version: CHARACTER_SCHEMA_VERSION, characters: [blank], activeId: blank.id };
-	}
-}
-
-export function saveCharacterStore(store: CharacterStore): boolean {
-	if (typeof localStorage === 'undefined') return false;
-	try {
-		localStorage.setItem(CHARACTER_STORAGE_KEY, JSON.stringify(store));
-		return true;
-	} catch {
-		return false;
-	}
-}
-
 export function downloadJsonFile(filename: string, content: string): void {
 	const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
 	const url = URL.createObjectURL(blob);

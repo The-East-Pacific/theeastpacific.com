@@ -3,8 +3,10 @@
 	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
+	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
 	import {
 		CONLANG_SCHEMA_VERSION,
+		CONLANG_STORAGE_KEY,
 		DICTIONARY_BLUEPRINT,
 		ENTRY_KINDS,
 		ENTRY_KIND_HELP,
@@ -15,6 +17,7 @@
 		createBlankProject,
 		createLexiconEntry,
 		createPackilvanianStarter,
+		defaultConlangStore,
 		dictionaryCsv,
 		dictionaryMarkdown,
 		downloadTextFile,
@@ -23,19 +26,19 @@
 		generateNames,
 		importProject,
 		listToText,
-		loadConlangStore,
 		newSeed,
 		parseEndingList,
 		parseSoundList,
 		projectWordCounts,
-		saveConlangStore,
 		slugifyFilename,
 		sortedLexicon,
+		type ConlangStore,
 		type EntryKind,
 		type EntryStatus,
 		type LanguageProject,
 		type LexiconEntry
 	} from '../../lib/conlang';
+	import { loadVaultValue, writeVaultValue, type VaultMode } from '../../lib/vault';
 
 	type Tab = 'desk' | 'sounds' | 'dictionary' | 'grammar' | 'names' | 'export';
 	type ListField = 'onsets' | 'shortVowels' | 'longVowels' | 'codas' | 'nameEndings';
@@ -54,6 +57,7 @@
 	let activeId = $state('');
 	let tab = $state<Tab>('desk');
 	let saveFailed = $state(false);
+	let storageMode = $state<VaultMode>('indexeddb');
 	let notice = $state('');
 	let noticeTimer: number | undefined;
 	let importError = $state('');
@@ -93,12 +97,23 @@
 	});
 
 	onMount(() => {
-		const store = loadConlangStore();
-		projects = store.projects;
-		activeId = store.activeId || store.projects[0]?.id || '';
-		nameEnding = projects.find((project) => project.id === activeId)?.nameEndings[0] ?? '';
-		loaded = true;
+		void initialize();
 	});
+
+	async function initialize() {
+		const result = await loadVaultValue<ConlangStore>('conlang.v1', CONLANG_STORAGE_KEY);
+		if (result.value?.projects?.length) {
+			projects = result.value.projects;
+			activeId = result.value.activeId || projects[0]?.id || '';
+		} else {
+			const store = defaultConlangStore();
+			projects = store.projects;
+			activeId = store.activeId;
+		}
+		nameEnding = projects.find((project) => project.id === activeId)?.nameEndings[0] ?? '';
+		storageMode = result.mode;
+		loaded = true;
+	}
 
 	$effect(() => {
 		if (!loaded) return;
@@ -106,9 +121,32 @@
 			version: CONLANG_SCHEMA_VERSION,
 			projects,
 			activeId
-		}) as { version: number; projects: LanguageProject[]; activeId: string };
-		saveFailed = !saveConlangStore(snapshot);
+		}) as ConlangStore;
+		void writeVaultValue('conlang.v1', snapshot).then((mode) => {
+			storageMode = mode;
+			saveFailed = mode === 'unavailable';
+		});
 	});
+
+	function handleFolioImport(result: { languages: LanguageProject[] }) {
+		const previousIds = new Set(projects.map((project) => project.id));
+		projects = result.languages;
+		const imported = result.languages.find((project) => !previousIds.has(project.id));
+		if (imported) {
+			switchProject(imported.id);
+			tab = 'desk';
+		} else if (!projects.some((project) => project.id === activeId) && projects.length) {
+			switchProject(projects[0].id);
+		}
+	}
+
+	const storageLabel = $derived(
+		storageMode === 'indexeddb'
+			? 'IndexedDB vault'
+			: storageMode === 'localstorage'
+				? 'localStorage fallback'
+				: 'local storage'
+	);
 
 	function notify(message: string) {
 		notice = message;
@@ -460,11 +498,11 @@
 				</div>
 				<p class="save-note" role="status">
 					{#if saveFailed}
-						Could not save to this browser — export a backup from the Export tab.
+						Could not save to this browser — download a Urth Folio below before closing.
 					{:else if notice}
 						{notice}
 					{:else}
-						Saved in this browser · export from the Export tab to keep a backup.
+						Saved in {storageLabel}{' '}· download a Urth Folio below for a durable copy.
 					{/if}
 				</p>
 			</div>
@@ -472,6 +510,8 @@
 			{#if importError}
 				<p class="inline-error" role="alert">{importError}</p>
 			{/if}
+
+			<FolioTransfer languages={projects} onImported={handleFolioImport} />
 
 			<nav class="tabs" aria-label="Workbench sections">
 				{#each TABS as item (item.id)}
@@ -1124,9 +1164,9 @@
 						<h2 class="section-title">Keep and move your words</h2>
 					</header>
 					<p class="panel-note">
-						Everything works in this browser, so export a backup before changing devices or clearing
-						site data. Project JSON includes the language profile and full dictionary; CSV and
-						Markdown are for reading, sharing or moving words into a spreadsheet.
+						These exports cover this language project: JSON includes the profile and full dictionary,
+						while CSV and Markdown are for reading, sharing or moving words into a spreadsheet. For one
+						archive of every character and language, use the Urth Folio panel above.
 					</p>
 					<div class="export-actions">
 						<button class="btn btn-yellow" type="button" onclick={downloadProject}>Download project JSON</button>
@@ -1214,7 +1254,7 @@
 			<a class="text-link" href="https://tep.wiki/wiki/Packilvanian_language" target="_blank" rel="noopener">
 				Packilvanian language on TEPwiki, revision 86085 ↗
 			</a>. Starter entries are public wiki notes, not automatic canon. User-created words stay in
-			this browser until exported.
+			this browser’s local vault (IndexedDB with localStorage fallback) until you export a Urth Folio.
 		</p>
 	</div>
 </main>

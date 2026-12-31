@@ -56,6 +56,13 @@
 					Urth Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge are
 					deterministic code and call no language model at all.
 				</li>
+				<li>
+					<strong>Local vault, durable folio.</strong> Character sheets and language projects save
+					in IndexedDB (with a localStorage fallback). Because browsers can clear local storage,
+					the workbench provides <strong>Urth Folio</strong>: one readable, self-contained HTML
+					archive, a JSON backup, or a compressed restore code/forum DM pack. The site stores none
+					of it.
+				</li>
 			</ul>
 		</section>
 

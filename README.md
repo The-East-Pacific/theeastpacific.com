@@ -64,6 +64,13 @@ verifier; callers send structured input and public TEPwiki pages, never arbitrar
 system prompts. Unverified candidates are dropped, and nothing is applied or
 published automatically. There is no public AI endpoint.
 
+Character Builder and Conlang Forge keep their working data in a browser
+IndexedDB vault (`src/lib/vault.ts`) with a localStorage fallback. Because
+browser storage is not an archive, both expose **Urth Folio** (`src/lib/folio.ts`,
+`src/lib/components/FolioTransfer.svelte`): a portable archive with a readable,
+publishable HTML file, JSON backup, compressed restore code, and a
+Discourse-ready forum DM pack. No server stores user folios or characters.
+
 The Conlang Forge dictionary blueprint is documented in
 [`apps/urth/docs/conlang-dictionary-blueprint.md`](apps/urth/docs/conlang-dictionary-blueprint.md).
 Deployment, smoke test, proxy-token environment variables, task examples and

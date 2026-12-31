@@ -3,10 +3,12 @@
 	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
+	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
 	import {
 		CHARACTER_FIELDS,
 		CHARACTER_SCHEMA_VERSION,
 		CHARACTER_SECTIONS,
+		CHARACTER_STORAGE_KEY,
 		characterFilledCount,
 		characterFilename,
 		characterMarkdown,
@@ -16,11 +18,11 @@
 		duplicateCharacter,
 		exportCharacterEnvelope,
 		importCharacter,
-		loadCharacterStore,
-		saveCharacterStore,
 		sectionFilledCount,
-		type CharacterRecord
+		type CharacterRecord,
+		type CharacterStore
 	} from '../../lib/characters';
+	import { loadVaultValue, writeVaultValue, type VaultMode } from '../../lib/vault';
 
 	let loaded = $state(false);
 	let characters = $state<CharacterRecord[]>([]);
@@ -28,6 +30,7 @@
 	let view = $state<'edit' | 'sheet'>('edit');
 	let sectionId = $state('information');
 	let saveFailed = $state(false);
+	let storageMode = $state<VaultMode>('indexeddb');
 	let notice = $state('');
 	let noticeTimer: number | undefined;
 	let importError = $state('');
@@ -51,11 +54,22 @@
 	const hasSheetDetail = $derived(sheetSections.length > 0);
 
 	onMount(() => {
-		const store = loadCharacterStore();
-		characters = store.characters;
-		activeId = store.activeId || store.characters[0]?.id || '';
-		loaded = true;
+		void initialize();
 	});
+
+	async function initialize() {
+		const result = await loadVaultValue<CharacterStore>('characters.v1', CHARACTER_STORAGE_KEY);
+		if (result.value?.characters?.length) {
+			characters = result.value.characters;
+			activeId = result.value.activeId || characters[0]?.id || '';
+		} else {
+			const blank = createBlankCharacter();
+			characters = [blank];
+			activeId = blank.id;
+		}
+		storageMode = result.mode;
+		loaded = true;
+	}
 
 	$effect(() => {
 		if (!loaded) return;
@@ -63,9 +77,33 @@
 			version: CHARACTER_SCHEMA_VERSION,
 			characters,
 			activeId
-		}) as { version: number; characters: CharacterRecord[]; activeId: string };
-		saveFailed = !saveCharacterStore(snapshot);
+		}) as CharacterStore;
+		void writeVaultValue('characters.v1', snapshot).then((mode) => {
+			storageMode = mode;
+			saveFailed = mode === 'unavailable';
+		});
 	});
+
+	function handleFolioImport(result: { characters: CharacterRecord[] }) {
+		const previousIds = new Set(characters.map((character) => character.id));
+		characters = result.characters;
+		const imported = result.characters.find((character) => !previousIds.has(character.id));
+		if (imported) {
+			activeId = imported.id;
+			view = 'edit';
+			sectionId = 'information';
+		} else if (!characters.some((character) => character.id === activeId) && characters.length) {
+			activeId = characters[0].id;
+		}
+	}
+
+	const storageLabel = $derived(
+		storageMode === 'indexeddb'
+			? 'IndexedDB vault'
+			: storageMode === 'localstorage'
+				? 'localStorage fallback'
+				: 'local storage'
+	);
 
 	function notify(message: string) {
 		notice = message;
@@ -249,11 +287,11 @@
 				</div>
 				<p class="save-note" role="status">
 					{#if saveFailed}
-						Could not save to this browser — export a backup before closing.
+						Could not save to this browser — download a Urth Folio below before closing.
 					{:else if notice}
 						{notice}
 					{:else}
-						Saved in this browser · export JSON for a backup or to move devices.
+						Saved in {storageLabel}{' '}· download a Urth Folio below for a durable copy.
 					{/if}
 				</p>
 			</div>
@@ -269,6 +307,8 @@
 			{#if importError}
 				<p class="inline-error" role="alert">{importError}</p>
 			{/if}
+
+			<FolioTransfer characters={characters} onImported={handleFolioImport} />
 
 			<div class="character-titlebar">
 				<div>
@@ -430,9 +470,9 @@
 		{/if}
 
 		<p class="source-note">
-			Character sheets are private to this browser until you export them. The fields follow the
-			community’s forum character form, with a few optional additions. No AI model is used to write,
-			change or score a character.
+			Character sheets live in this browser’s local vault (IndexedDB with localStorage fallback) until
+			you export them. The fields follow the community’s forum character form, with a few optional
+			additions. No AI model is used to write, change or score a character.
 		</p>
 	</div>
 </main>

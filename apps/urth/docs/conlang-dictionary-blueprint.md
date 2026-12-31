@@ -22,9 +22,12 @@ contains:
 5. **Name suggestions** — generated from the sound rules; only kept when the
    user explicitly adds one to the dictionary.
 
-Projects and dictionaries are saved locally under
-`urth.conlang.workbench.v1` (`localStorage`). Export is the backup and transfer
-path.
+Projects and dictionaries are saved locally in the **Urth vault**: IndexedDB
+database `urth-vault` (record `conlang.v1`), with a `localStorage` fallback if
+IndexedDB is unavailable. The old `urth.conlang.workbench.v1` record is migrated
+automatically on first load. Browser storage is still treated as a working shelf,
+not an archive: the workbench shows a **Urth Folio** backup panel and encourages
+regular export. Export is the durable backup and transfer path.
 
 ## 2. Dictionary entry shape
 
@@ -144,6 +147,32 @@ conservative subset of the profile rules and marks every generated name as
 non-attested.
 
 ## 4. Export formats
+
+### Urth Folio (whole archive)
+
+The shared **Urth Folio** panel appears on both Character Builder and Conlang
+Forge. A folio contains every character and every language in one
+`urth-folio` version 1 record. It can leave the browser in four ways:
+
+- **Publishable folio (`.html`)** — one self-contained, readable document with
+  all character sheets and dictionaries, embedded data and no network calls.
+  It can be opened offline, printed, published, or imported straight back into
+  the workbench.
+- **Backup (`.json`)** — the full folio record for safekeeping and re-import.
+- **Restore code** — `URTH-FOLIO-1:g:<base64url>` (gzip compressed in modern
+  browsers; `:u:` if compression is unavailable). Small enough for many
+  characters, but large dictionaries can exceed comfortable forum message
+  lengths; the UI warns when that happens.
+- **Forum DM pack** — Discourse-ready Markdown containing a short summary and
+  the restore code in a fenced block, ready to paste into a private message to
+  yourself or a trusted archivist. No server or bot is involved, and the site
+  never reads forum messages.
+
+The panel also shows vault mode (IndexedDB or fallback), whether the browser
+granted persistent storage, the last folio export time, and a “backup
+recommended” reminder when local records changed since the last folio.
+
+### Per-language exports
 
 - **Project JSON** — full profile plus dictionary; re-importable on another
   device or browser.
