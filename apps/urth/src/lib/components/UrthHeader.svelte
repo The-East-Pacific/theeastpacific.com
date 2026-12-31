@@ -8,6 +8,7 @@
 		{ href: '/', label: 'Home' },
 		{ href: '/passport', label: 'Passport' },
 		{ href: '/snapshot', label: 'Snapshot' },
+		{ href: '/snapshot/review', label: 'Review' },
 		{ href: '/how-it-works', label: 'How it works' }
 	];
 </script>

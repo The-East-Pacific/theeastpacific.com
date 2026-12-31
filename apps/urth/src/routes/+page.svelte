@@ -32,7 +32,7 @@
 				<p class="plate-links">
 					<a href="/passport">Take the Urth Passport</a>
 					<span>·</span>
-					<a href="/snapshot">Open the Snapshot pilot</a>
+					<a href="/snapshot">Make a Snapshot card</a>
 					<span>·</span>
 					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Open Urth Atlas ↗</a>
 				</p>
@@ -69,13 +69,23 @@
 					</li>
 					<li>
 						<div class="toc-head">
-							<h3><a href="/snapshot">Urth Snapshot — pilot 01</a></h3>
+							<h3><a href="/snapshot">Urth Snapshot — info cards</a></h3>
+							<span class="small-caps status-live">Available now</span>
+						</div>
+						<p>
+							Make a small info card for a nation or territory from the pilot dataset — sized for
+							a forum signature or a profile card. Download the PNG straight from your browser.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3><a href="/snapshot/review">Snapshot Review — pilot 01</a></h3>
 							<span class="small-caps">Awaiting review</span>
 						</div>
 						<p>
-							A source-linked reference for eight nations and territories, built from public
-							TEPwiki infoboxes. Every value keeps its wiki revision; open questions are marked
-							for volunteers rather than silently corrected.
+							The review layer behind the cards: eight TEPwiki pages, every snapshot value beside
+							its raw infobox value, and open questions collected for a volunteer rather than
+							silently corrected.
 						</p>
 					</li>
 					<li>
@@ -123,8 +133,9 @@
 				<div class="margin-note">
 					<h3>What this is not</h3>
 					<p>
-						Not an official map, not TEPwiki, and not a ruling on canon. Urth Snapshot is a pilot
-						awaiting review; everything here is a password-protected preview.
+						Not an official map, not TEPwiki, and not a ruling on canon. Urth Snapshot cards use
+						unreviewed pilot data; Snapshot Review is where it is being checked. Everything here is
+						a password-protected preview.
 					</p>
 				</div>
 				<div class="margin-note">
@@ -151,8 +162,9 @@
 						planned for later, behind human review; it is not in use.
 					</li>
 					<li>
-						<strong>Snapshot values are unreviewed.</strong> The pilot is waiting on a volunteer to
-						check each page against its linked revision. Nothing is auto-corrected.
+						<strong>Snapshot data is unreviewed.</strong> The pilot is waiting on a volunteer to
+						check each page against its linked revision. Nothing is auto-corrected, and fields with
+						open high or medium flags are hidden from cards. <a href="/snapshot/review">Snapshot Review</a>.
 					</li>
 					<li>
 						<strong>Urth is its own TEP community.</strong> It began in The East Pacific roleplay

@@ -85,10 +85,20 @@
 					</tr>
 					<tr>
 						<td><a class="text-link" href="/snapshot">Urth Snapshot</a></td>
+						<td>Available now</td>
+						<td>
+							Downloadable info cards for nations and territories, sized for forum signatures or
+							profiles. Draws from the eight-page pilot dataset; fields with open high or medium
+							review flags are hidden until checked.
+						</td>
+					</tr>
+					<tr>
+						<td><a class="text-link" href="/snapshot/review">Snapshot Review</a></td>
 						<td>Pilot, awaiting review</td>
 						<td>
-							Source-linked reference for eight TEPwiki pages. Every value keeps its raw infobox
-							text and revision link. Unreviewed; not approved canon.
+							The review layer behind the cards: raw infobox values beside extracted values, with
+							arithmetic and format questions collected for a volunteer. Unreviewed; not approved
+							canon.
 						</td>
 					</tr>
 					<tr>
@@ -128,7 +138,8 @@
 			</p>
 			<ul class="plain-list">
 				<li>
-					<strong>Current Snapshot pilot:</strong> deterministic parsing and arithmetic checks only.
+					<strong>Current Snapshot cards and Review pilot:</strong> deterministic parsing, drawing
+					and arithmetic checks only. The cards are rendered locally in your browser on a canvas.
 				</li>
 				<li>
 					<strong>Possible later fallback:</strong> a small self-hosted model may help read
@@ -166,7 +177,7 @@
 			<p>
 				<a class="text-link" href="/passport">Take the Urth Passport →</a>
 				<span class="dot">·</span>
-				<a class="text-link" href="/snapshot">Open the Snapshot pilot →</a>
+				<a class="text-link" href="/snapshot">Make a Snapshot card →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/">Back to the gazetteer</a>
 			</p>

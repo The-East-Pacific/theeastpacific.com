@@ -1,288 +1,293 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Seo from '../../../../../packages/ui/src/components/Seo.svelte';
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
-	import snapshotJson from '../../lib/data/snapshot.json';
+	import cardsJson from '../../lib/data/cards.json';
 	import {
-		SEVERITIES,
-		SEVERITY_LABEL,
-		kindLabel,
-		type Severity,
-		type SnapshotData
-	} from '../../lib/snapshot';
+		CARD_FORMATS,
+		drawSnapshotCard,
+		type CardDataSet,
+		type CardFormat
+	} from '../../lib/snapshot-card';
 
-	const snapshot = snapshotJson as unknown as SnapshotData;
+	const cards = cardsJson as unknown as CardDataSet;
+	const firstAvailable = cards.entities.find((entity) => entity.available) ?? cards.entities[0];
 
-	let filter = $state<Severity | 'all'>('all');
-
-	const filteredIssues = $derived(
-		filter === 'all' ? snapshot.issues : snapshot.issues.filter((issue) => issue.severity === filter)
-	);
-
-	const filters: Array<{ value: Severity | 'all'; label: string; count: number }> = [
-		{ value: 'all', label: 'All', count: snapshot.summary.issue_count },
-		...SEVERITIES.map((severity) => ({
-			value: severity,
-			label: SEVERITY_LABEL[severity],
-			count: snapshot.summary.issues_by_severity[severity]
-		}))
+	const formatOptions: Array<{ value: CardFormat; label: string; hint: string }> = [
+		{ value: 'signature', label: CARD_FORMATS.signature.label, hint: CARD_FORMATS.signature.hint },
+		{ value: 'profile', label: CARD_FORMATS.profile.label, hint: CARD_FORMATS.profile.hint }
 	];
 
-	function entityIssues(entityId: string) {
-		return snapshot.issues.filter((issue) => issue.entity_id === entityId);
+	let entityId = $state(firstAvailable.id);
+	let format = $state<CardFormat>('signature');
+	let canvasEl = $state<HTMLCanvasElement | undefined>();
+	let iconImage: HTMLImageElement | null = null;
+	let ready = $state(false);
+	let drawError = $state('');
+	let downloadStatus = $state('');
+
+	const selectedEntity = $derived(
+		cards.entities.find((entity) => entity.id === entityId) ?? firstAvailable
+	);
+	const selectedFormat = $derived(CARD_FORMATS[format]);
+	const selectedIsAvailable = $derived(Boolean(selectedEntity?.available));
+
+	async function draw() {
+		if (!canvasEl || !selectedEntity) return;
+		drawError = '';
+		try {
+			await drawSnapshotCard(canvasEl, selectedEntity, format, iconImage, 2);
+		} catch {
+			drawError = 'This browser could not draw the canvas card.';
+		}
 	}
 
-	function entitySourceUrl(entity: SnapshotData['entities'][number]) {
-		return entity.sources.revision_url || entity.sources.wiki_url || 'https://tep.wiki';
+	onMount(() => {
+		const image = new Image();
+		image.onload = () => {
+			iconImage = image;
+			ready = true;
+			void draw();
+		};
+		image.onerror = () => {
+			ready = true;
+			void draw();
+		};
+		image.src = '/icons/urth-icon.png';
+
+		void document.fonts.ready.then(() => {
+			if (!ready) ready = true;
+			void draw();
+		});
+	});
+
+	$effect(() => {
+		// Re-draw whenever the selected entity or format changes.
+		void entityId;
+		void format;
+		if (ready && canvasEl) void draw();
+	});
+
+	async function downloadCard() {
+		if (!canvasEl || !selectedEntity || !selectedEntity.available) return;
+		downloadStatus = '';
+		await draw();
+		const filename = `${selectedEntity.id.replaceAll('_', '-')}-urth-snapshot-${format}.png`;
+		const blob = await new Promise<Blob | null>((resolve) => {
+			canvasEl?.toBlob(resolve, 'image/png');
+		});
+		if (!blob) {
+			drawError = 'The browser could not export the PNG.';
+			return;
+		}
+		const url = URL.createObjectURL(blob);
+		const link = document.createElement('a');
+		link.href = url;
+		link.download = filename;
+		document.body.appendChild(link);
+		link.click();
+		link.remove();
+		URL.revokeObjectURL(url);
+		downloadStatus = `Downloaded ${filename}`;
 	}
 </script>
 
 <Seo
-	title="Urth Snapshot — pilot 01 — Urth"
-	description="Pilot preview of Urth Snapshot: a source-linked view of Urth’s nations and territories, built from public TEPwiki infoboxes."
+	title="Urth Snapshot — info cards for forum signatures"
+	description="Make a downloadable Urth Snapshot info card for a nation or territory from the pilot dataset."
 	url="https://urth.tep.one/snapshot"
 	noindex={true}
 />
 
 <div class="notice-bar">
-	Preview edition · pilot data is unreviewed and not official canon · <a href="/">Back to the gazetteer</a>
+	Preview edition · cards use unreviewed pilot data · <a href="/snapshot/review">Open Snapshot Review</a>
 </div>
 
 <UrthHeader active="/snapshot" />
 
-<main class="report">
+<main class="card-page">
 	<div class="wrap">
-		<header class="report-head">
-			<span class="small-caps">Urth Snapshot · Pilot 01</span>
-			<h1 class="display-title">The record so far.</h1>
+		<header class="page-head">
+			<span class="small-caps">Urth Snapshot · Info cards</span>
+			<h1 class="display-title">Urth Snapshot cards.</h1>
 			<p class="lede">
-				A source-linked reference for eight nations and territories, built from public TEPwiki
-				infoboxes. Nothing here is approved canon: every value stays tied to the wiki revision it came
-				from, and open questions are collected for a volunteer to check.
+				Make a small info card for a nation or territory from the pilot dataset, sized for a forum
+				signature or a profile. Download it as a PNG and use it wherever signatures are allowed.
+				Values come from public TEPwiki pages; fields with unresolved high or medium review flags are
+				left off until Snapshot Review clears them.
 			</p>
-			<dl class="meta-table">
-				<div>
-					<dt>Pages</dt>
-					<dd>{snapshot.summary.entity_count}</dd>
-				</div>
-				<div>
-					<dt>Open questions</dt>
-					<dd>
-						{snapshot.summary.issue_count} ({snapshot.summary.issues_by_severity.high} high,
-						{snapshot.summary.issues_by_severity.medium} medium,
-						{snapshot.summary.issues_by_severity.low} low,
-						{snapshot.summary.issues_by_severity.info} info)
-					</dd>
-				</div>
-				<div>
-					<dt>Method</dt>
-					<dd>Deterministic wikitext parsing and arithmetic checks. No AI model was used.</dd>
-				</div>
-				<div>
-					<dt>Generated</dt>
-					<dd>{snapshot.meta.generated_at.slice(0, 10)} · sources: public TEPwiki pages only</dd>
-				</div>
-			</dl>
 		</header>
 
-		<section class="report-block">
-			<h2 class="section-title">Review questions</h2>
-			<p class="block-note">
-				Checks flag arithmetic or format mismatches for a volunteer to compare with the linked revision.
-				A flag does not mean the wiki is wrong; it means someone should look. No value is auto-corrected.
-			</p>
-
-			<div class="filters" role="group" aria-label="Filter review questions by severity">
-				{#each filters as item}
-					<button
-						type="button"
-						class="filter-link"
-						class:active={filter === item.value}
-						aria-pressed={filter === item.value}
-						onclick={() => (filter = item.value)}
-					>
-						{item.label} ({item.count})
-					</button>
-				{/each}
-			</div>
-
-			<div class="issue-list">
-				{#each filteredIssues as issue (issue.id)}
-					<article
-						class="issue-item"
-						class:high={issue.severity === 'high'}
-						class:medium={issue.severity === 'medium'}
-						class:low={issue.severity === 'low'}
-						class:info={issue.severity === 'info'}
-						id={issue.id}
-					>
-						<p class="issue-meta">
-							<span class="issue-id">{issue.id}</span>
-							<span>{issue.entity_name}</span>
-							<span class="issue-severity">{SEVERITY_LABEL[issue.severity]}</span>
-						</p>
-						<p class="issue-message">{issue.message}</p>
-						{#if issue.suggestion}
-							<p class="issue-action"><strong>Reviewer action:</strong> {issue.suggestion}</p>
-						{/if}
-						<p class="issue-code">
-							<code>{issue.code}</code>
-							{#if issue.fields.length}
-								<span> · {issue.fields.join(', ')}</span>
-							{/if}
-						</p>
-					</article>
-				{/each}
-			</div>
-
-			{#if filteredIssues.length === 0}
-				<p class="empty-note">No open questions at this severity.</p>
-			{/if}
-		</section>
-
-		<section class="report-block">
-			<h2 class="section-title">Pilot pages</h2>
-			<p class="block-note">
-				Three detailed sovereign states plus five territories and edge cases around Free Pax States.
-				Each entry shows the extracted values, the raw infobox value, and the source revision.
-			</p>
-
-			{#each snapshot.entities as entity (entity.id)}
-				{@const eIssues = entityIssues(entity.id)}
-				<article class="entity-entry" id="entity-{entity.id}">
-					<header class="entity-head">
-						<h3>{entity.name}</h3>
-						<p class="entity-meta">
-							<span class="small-caps">{kindLabel(entity.kind)} / {entity.status}</span>
-							{#if entity.subtype && entity.subtype !== kindLabel(entity.kind)}
-								<span> · {entity.subtype}</span>
-							{/if}
-							<span> · </span>
-							<a href={entitySourceUrl(entity)} target="_blank" rel="noopener">
-								{entity.sources.wiki_title}, revision {entity.sources.revision_id} ↗
-							</a>
-						</p>
-					</header>
-
-					<p class="entity-basis">{entity.kind_basis}</p>
-					{#if entity.review_context}
-						<p class="entity-context"><strong>Pilot note:</strong> {entity.review_context}</p>
-					{/if}
-
-					<dl class="facts-table">
-						{#each entity.key_facts as fact}
-							<div>
-								<dt>{fact.label}</dt>
-								<dd>{fact.value}</dd>
-							</div>
+		<div class="maker-grid">
+			<form class="controls" onsubmit={(event) => event.preventDefault()}>
+				<div class="control-field">
+					<label for="entity-select">Nation or territory</label>
+					<select id="entity-select" bind:value={entityId}>
+						{#each cards.entities as entity (entity.id)}
+							<option value={entity.id} disabled={!entity.available}>
+								{entity.name}{entity.available ? '' : ' — no usable pilot data'}
+							</option>
 						{/each}
-					</dl>
+					</select>
+				</div>
 
-					{#if eIssues.length}
-						<div class="entity-questions">
-							<span class="small-caps">Open questions</span>
-							<ul>
-								{#each eIssues as issue}
-									<li>
-										<a href="#{issue.id}">
-											<span class="eq-sev">{SEVERITY_LABEL[issue.severity]}</span>
-											{issue.message}
-										</a>
-									</li>
-								{/each}
-							</ul>
-						</div>
+				<fieldset class="control-field">
+					<legend>Format</legend>
+					{#each formatOptions as option (option.value)}
+						<label class="radio-row">
+							<input type="radio" name="card-format" value={option.value} bind:group={format} />
+							<span>
+								<strong>{option.label}</strong>
+								<small>{option.hint}</small>
+							</span>
+						</label>
+					{/each}
+				</fieldset>
+
+				<div class="control-actions">
+					<button
+						class="btn btn-yellow"
+						type="button"
+						onclick={downloadCard}
+						disabled={!ready || !selectedIsAvailable}
+					>
+						Download PNG
+					</button>
+				</div>
+
+				{#if downloadStatus}
+					<p class="status-msg" role="status">{downloadStatus}</p>
+				{/if}
+				{#if drawError}
+					<p class="status-msg error" role="alert">{drawError}</p>
+				{/if}
+
+				<div class="source-note">
+					<span class="small-caps">Source</span>
+					{#if selectedEntity.wikiUrl}
+						<p>
+							<a class="text-link" href={selectedEntity.wikiUrl} target="_blank" rel="noopener">
+								{selectedEntity.wikiTitle} ↗
+							</a>
+							· revision {selectedEntity.revisionId}
+						</p>
 					{/if}
+					<p>
+						<a class="text-link" href="/snapshot/review#entity-{selectedEntity.id}">
+							Check this page in Snapshot Review →
+						</a>
+					</p>
+					{#if selectedEntity.omittedNotes.length}
+						<p class="omitted">
+							<strong>Not on the card:</strong> {selectedEntity.omittedNotes.join(' ')}
+						</p>
+					{/if}
+				</div>
+			</form>
 
-					<details class="fields-details">
-						<summary>All extracted fields ({entity.rows.length})</summary>
-						<div class="table-wrap">
-							<table>
-								<thead>
-									<tr>
-										<th>Field</th>
-										<th>Snapshot value</th>
-										<th>Raw infobox value</th>
-										<th>Status</th>
-										<th>Issue</th>
-									</tr>
-								</thead>
-								<tbody>
-									{#each entity.rows as row}
-										<tr>
-											<td><code>{row.field}</code></td>
-											<td>{row.value || '—'}</td>
-											<td class="raw-cell">{row.raw || '—'}</td>
-											<td>{row.status}</td>
-											<td>{row.issues || '—'}</td>
-										</tr>
-									{/each}
-								</tbody>
-							</table>
-						</div>
-					</details>
-				</article>
-			{/each}
+			<section class="preview" aria-label="Card preview">
+				<div class="preview-head">
+					<span class="small-caps">Preview</span>
+					<span class="small-caps">{selectedFormat.label} · {selectedFormat.hint}</span>
+				</div>
+				<div
+					class="canvas-frame"
+					class:portrait={format === 'profile'}
+					role="img"
+					aria-label={`Urth Snapshot card preview for ${selectedEntity.name}`}
+				>
+					<canvas bind:this={canvasEl} width="1200" height="400" aria-hidden="true"></canvas>
+				</div>
+				<p class="preview-note">
+					The PNG downloads at twice the preview size. Cards use the pilot data and may change after
+					review. Missing fields are omitted rather than invented.
+				</p>
+			</section>
+		</div>
+
+		<section class="notes-section">
+			<h2 class="section-title">About these cards</h2>
+			<ul class="plain-list">
+				<li>
+					<strong>Forum signatures.</strong> The signature card is 600 × 200 (downloaded at
+					1200 × 400). It fits forum signature blocks that allow images.
+				</li>
+				<li>
+					<strong>Profile cards.</strong> The profile card is 480 × 600 (downloaded at 960 × 1200)
+					for profile pages, wiki user pages, or places without a signature limit.
+				</li>
+				<li>
+					<strong>Pilot data, not canon.</strong> Cards use the same eight-page pilot that Snapshot
+					Review is checking. Review flags can hide fields; nothing on a card is an official map
+					claim or canon ruling.
+				</li>
+				<li>
+					<strong>Drawn in your browser.</strong> No model and no external image service are used.
+					Choosing a card sends no request; the PNG is generated locally from the embedded pilot
+					dataset.
+				</li>
+			</ul>
+			<p>
+				Want to check the numbers behind a card?
+				<a class="text-link" href="/snapshot/review">Open Snapshot Review →</a>
+			</p>
 		</section>
-
-		<footer class="report-foot">
-			<p>
-				This pilot is waiting on a reviewer to compare each page with its wiki revision. Approved
-				values will feed later tools; the next integration is linking Urth Atlas places and
-				coordinates to each entity. Nothing here is official canon.
-			</p>
-			<p>
-				<a class="text-link" href="/how-it-works">How these tools work →</a>
-				<span class="dot">·</span>
-				<a class="text-link" href="/">Back to the gazetteer</a>
-			</p>
-		</footer>
 	</div>
 </main>
 
 <SiteFooter />
 
 <style>
-	.report {
-		padding: 32px 0 44px;
+	.card-page {
+		padding: 32px 0 46px;
 	}
 
 	@media (min-width: 800px) {
-		.report {
-			padding: 44px 0 56px;
+		.card-page {
+			padding: 42px 0 56px;
 		}
 	}
 
-	.report-head {
-		padding-bottom: 20px;
+	.page-head {
+		padding-bottom: 18px;
 		border-bottom: 1px solid var(--line);
 	}
 
-	.report-head .display-title {
+	.page-head .display-title {
 		margin-top: 8px;
 	}
 
-	.meta-table {
+	.maker-grid {
 		display: grid;
-		grid-template-columns: 1fr;
-		gap: 0;
-		margin: 20px 0 0;
-		border-top: 1px solid var(--line);
+		gap: 28px;
+		margin-top: 24px;
 	}
 
-	@media (min-width: 760px) {
-		.meta-table {
-			grid-template-columns: 110px 1fr;
+	@media (min-width: 880px) {
+		.maker-grid {
+			grid-template-columns: 260px minmax(0, 1fr);
+			gap: 36px;
+			align-items: start;
 		}
 	}
 
-	.meta-table div {
-		display: contents;
+	.controls {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
 	}
 
-	.meta-table dt {
-		padding: 7px 0;
-		border-bottom: 1px solid var(--line);
+	.control-field {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.control-field > label,
+	.control-field legend {
+		display: block;
+		margin-bottom: 6px;
 		color: var(--muted);
 		font-size: 10px;
 		font-weight: 800;
@@ -290,338 +295,180 @@
 		text-transform: uppercase;
 	}
 
-	.meta-table dd {
-		margin: 0;
-		padding: 7px 0;
-		border-bottom: 1px solid var(--line);
-		font-size: 12.5px;
-		line-height: 1.55;
-	}
-
-	@media (min-width: 760px) {
-		.meta-table dd {
-			padding-left: 16px;
-		}
-	}
-
-	.report-block {
-		padding: 28px 0 8px;
-	}
-
-	.block-note {
-		max-width: 720px;
-		margin: 0;
-		color: var(--muted);
+	.control-field select {
+		width: 100%;
+		min-height: 38px;
+		padding: 0 8px;
+		border: 1px solid var(--line);
+		border-radius: 2px;
+		background: #fff;
+		color: var(--ink);
+		font: inherit;
 		font-size: 13px;
-		line-height: 1.68;
 	}
 
-	.filters {
+	.control-field select:focus {
+		outline: 2px solid var(--green);
+		outline-offset: 1px;
+	}
+
+	.radio-row {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 14px;
-		margin: 18px 0 8px;
-		padding-bottom: 8px;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.filter-link {
-		padding: 0 0 2px;
-		border: 0;
-		border-bottom: 2px solid transparent;
-		background: transparent;
-		color: var(--muted);
-		font-size: 12px;
-		font-weight: 600;
+		gap: 8px;
+		align-items: flex-start;
+		padding: 8px 0;
+		border-bottom: 1px dotted var(--line);
 		cursor: pointer;
 	}
 
-	.filter-link:hover {
+	.control-field .radio-row {
+		margin: 0;
 		color: var(--ink);
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: 0;
+		text-transform: none;
 	}
 
-	.filter-link.active {
-		border-bottom-color: var(--green);
-		color: var(--ink);
-		font-weight: 700;
+	.radio-row:first-of-type {
+		border-top: 1px dotted var(--line);
 	}
 
-	.issue-item {
-		padding: 13px 0 14px 12px;
-		border-top: 1px solid var(--line);
-		border-left: 3px solid var(--line);
+	.radio-row input {
+		margin-top: 3px;
+		accent-color: var(--green);
 	}
 
-	.issue-item:first-child {
-		border-top: 0;
+	.radio-row strong {
+		display: block;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.3;
 	}
 
-	.issue-item.high {
-		border-left-color: var(--ink);
+	.radio-row small {
+		display: block;
+		margin-top: 1px;
+		color: var(--muted);
+		font-size: 10.5px;
+		line-height: 1.4;
 	}
 
-	.issue-item.medium {
+	.control-actions .btn:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	.status-msg {
+		margin: 0;
+		padding: 7px 9px;
+		border-left: 3px solid var(--green);
+		background: #fff;
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+
+	.status-msg.error {
 		border-left-color: var(--yellow);
+		color: var(--ink);
 	}
 
-	.issue-item.low {
-		border-left-color: var(--teal);
+	.source-note {
+		padding-top: 12px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.55;
 	}
 
-	.issue-item.info {
-		border-left-color: var(--line);
+	.source-note p {
+		margin: 5px 0 0;
 	}
 
-	.issue-meta {
+	.source-note .omitted {
+		padding-left: 8px;
+		border-left: 2px solid var(--yellow);
+	}
+
+	.omitted strong {
+		color: var(--ink);
+	}
+
+	.preview-head {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 10px;
-		margin: 0 0 5px;
-		color: var(--muted);
-		font-size: 10.5px;
-		font-weight: 700;
-		letter-spacing: 0.04em;
+		justify-content: space-between;
+		gap: 6px 14px;
+		margin-bottom: 7px;
 	}
 
-	.issue-id,
-	.issue-code code {
-		font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-		font-size: 10px;
+	.canvas-frame {
+		display: flex;
+		justify-content: center;
+		padding: 12px;
+		border: 1px solid var(--line);
+		background: #fff;
 	}
 
-	.issue-severity {
-		color: var(--ink);
-		font-weight: 800;
-		text-transform: uppercase;
+	.canvas-frame canvas {
+		display: block;
+		width: 100%;
+		max-width: 600px;
+		height: auto;
 	}
 
-	.issue-message {
-		max-width: 840px;
-		margin: 0 0 5px;
-		font-size: 13px;
-		line-height: 1.62;
+	.canvas-frame.portrait canvas {
+		max-width: 340px;
 	}
 
-	.issue-action {
-		max-width: 840px;
-		margin: 0 0 5px;
-		color: var(--muted);
-		font-size: 12px;
-		line-height: 1.6;
-	}
-
-	.issue-action strong {
-		color: var(--ink);
-	}
-
-	.issue-code {
-		margin: 0;
-		color: var(--muted);
-		font-size: 10.5px;
-		line-height: 1.5;
-	}
-
-	.empty-note {
-		padding: 16px 0;
-		color: var(--muted);
-		font-size: 12.5px;
-	}
-
-	.entity-entry {
-		padding: 22px 0 22px;
-		border-top: 1px solid var(--ink);
-	}
-
-	.entity-entry:first-of-type {
-		margin-top: 18px;
-	}
-
-	.entity-head h3 {
-		margin: 0 0 4px;
-		font-family: var(--font-display);
-		font-size: 26px;
-		font-weight: 900;
-		line-height: 1;
-		letter-spacing: -0.02em;
-	}
-
-	.entity-meta {
-		margin: 0;
+	.preview-note {
+		margin: 8px 0 0;
 		color: var(--muted);
 		font-size: 11px;
 		line-height: 1.55;
 	}
 
-	.entity-meta a {
-		color: var(--green);
-		text-decoration: underline;
-		text-underline-offset: 2px;
-	}
-
-	.entity-basis {
-		margin: 9px 0 0;
-		color: var(--muted);
-		font-size: 11.5px;
-		line-height: 1.55;
-	}
-
-	.entity-context {
-		max-width: 780px;
-		margin: 8px 0 0;
-		padding: 7px 0 7px 11px;
-		border-left: 2px solid var(--teal);
-		color: var(--muted);
-		font-size: 12px;
-		line-height: 1.62;
-	}
-
-	.entity-context strong {
-		color: var(--ink);
-	}
-
-	.facts-table {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 0;
-		margin: 14px 0 0;
-		border-top: 1px solid var(--line);
-	}
-
-	@media (min-width: 700px) {
-		.facts-table {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			column-gap: 22px;
-		}
-	}
-
-	.facts-table div {
-		padding: 8px 0 9px;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.facts-table dt {
-		color: var(--muted);
-		font-size: 9.5px;
-		font-weight: 800;
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
-	}
-
-	.facts-table dd {
-		margin: 2px 0 0;
-		font-size: 12.5px;
-		font-weight: 600;
-		line-height: 1.42;
-		overflow-wrap: anywhere;
-	}
-
-	.entity-questions {
-		margin-top: 12px;
-	}
-
-	.entity-questions ul {
-		display: grid;
-		gap: 6px;
-		margin: 7px 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.entity-questions a {
-		display: flex;
-		gap: 8px;
-		align-items: baseline;
-		color: var(--muted);
-		font-size: 12px;
-		line-height: 1.55;
-	}
-
-	.entity-questions a:hover {
-		color: var(--ink);
-		text-decoration: underline;
-		text-underline-offset: 2px;
-	}
-
-	.eq-sev {
-		flex: 0 0 44px;
-		color: var(--ink);
-		font-size: 9.5px;
-		font-weight: 800;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.fields-details {
-		margin-top: 14px;
-		padding-top: 10px;
-		border-top: 1px solid var(--line);
-	}
-
-	.fields-details summary {
-		cursor: pointer;
-		color: var(--green);
-		font-size: 12px;
-		font-weight: 700;
-	}
-
-	.table-wrap {
-		margin-top: 10px;
-		overflow-x: auto;
-		border-top: 1px solid var(--line);
-	}
-
-	table {
-		width: 100%;
-		min-width: 720px;
-		border-collapse: collapse;
-		font-size: 11.5px;
-		line-height: 1.5;
-	}
-
-	th,
-	td {
-		padding: 6px 9px 6px 0;
-		border-bottom: 1px solid var(--line);
-		text-align: left;
-		vertical-align: top;
-		overflow-wrap: anywhere;
-	}
-
-	th {
-		padding-top: 9px;
-		color: var(--muted);
-		font-size: 9.5px;
-		font-weight: 800;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	td code {
-		font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-		font-size: 10px;
-	}
-
-	.raw-cell {
-		color: var(--muted);
-		font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-		font-size: 10px;
-	}
-
-	.report-foot {
+	.notes-section {
+		margin-top: 32px;
 		padding-top: 22px;
-		border-top: 1px solid var(--line);
+		border-top: 1px solid var(--ink);
 	}
 
-	.report-foot p {
-		max-width: 780px;
-		margin: 0 0 10px;
+	.notes-section .plain-list {
+		margin-top: 10px;
+	}
+
+	.notes-section > p {
+		margin: 13px 0 0;
 		color: var(--muted);
 		font-size: 12.5px;
-		line-height: 1.68;
+		line-height: 1.65;
 	}
 
-	.dot {
-		margin: 0 4px;
-		color: var(--line);
+	@media print {
+		:global(.notice-bar),
+		:global(header.masthead),
+		:global(footer.footer),
+		.controls,
+		.preview-head,
+		.preview-note,
+		.notes-section {
+			display: none !important;
+		}
+
+		.maker-grid {
+			display: block;
+		}
+
+		.canvas-frame {
+			border: 0;
+			padding: 0;
+		}
+
+		.canvas-frame canvas {
+			max-width: 600px;
+		}
 	}
 </style>

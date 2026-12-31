@@ -207,7 +207,7 @@
 					</p>
 					<p>
 						<strong>Not sure you want a Passport yet?</strong>
-						<a class="text-link" href="/snapshot">Browse the Snapshot pilot</a> or
+						<a class="text-link" href="/snapshot/review">Browse Snapshot Review</a> or
 						<a class="text-link" href="/how-it-works">read how these tools work</a>.
 					</p>
 				</section>
