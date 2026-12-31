@@ -222,7 +222,7 @@
 		health = await getStorageHealth();
 		status = granted
 			? 'This browser granted persistent storage for the local vault.'
-			: 'The browser did not grant persistent storage. Keep a folio export as your durable copy.';
+			: 'The browser did not grant persistent storage. Keep a folio export as a backup.';
 	}
 
 	function triggerFile() {
@@ -294,7 +294,7 @@
 	<div class="folio-head">
 		<div>
 			<span class="small-caps">Urth Folio · backup &amp; transfer</span>
-			<h2 id="folio-title" class="folio-title">Your work, portable.</h2>
+			<h2 id="folio-title" class="folio-title">Backup and transfer</h2>
 		</div>
 		{#if ready}
 			<div class="folio-state" aria-live="polite">
@@ -312,8 +312,8 @@
 
 	<p class="folio-note">
 		Characters and languages save in this browser’s local vault, but browser storage is not an archive.
-		Export a folio often: one self-contained file carries every character and language, opens offline as a
-		readable document, and can be imported back. A compact restore code can also be kept in a forum DM or
+		Export a folio to back up or move your work. One file carries every character and language, opens
+		offline as a document and can be imported back. A restore code can also be kept in a forum DM or
 		trusted archive.
 	</p>
 
@@ -390,8 +390,8 @@
 	<p class="folio-foot">
 		After copying a forum pack, open a
 		<a class="text-link" href="https://forum.theeastpacific.com/new-message" target="_blank" rel="noopener">new forum message ↗</a>
-		and paste it into a message to yourself or a trusted archivist. The folio never leaves this browser until
-		you copy or download it; no server stores it and no AI model touches it.
+		and paste it into a message to yourself or a trusted archivist. The folio leaves this browser only when
+		you copy or download it; no server stores it.
 	</p>
 </section>
 

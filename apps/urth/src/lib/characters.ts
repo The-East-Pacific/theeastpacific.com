@@ -46,7 +46,7 @@ export const CHARACTER_SECTIONS: CharacterSection[] = [
 		label: 'Information',
 		title: 'Information',
 		roman: 'I',
-		intro: 'Who they are at a glance: the facts a scene or profile needs first.',
+		intro: 'Basic identity and role.',
 		fields: [
 			{ key: 'name', label: 'Name', placeholder: 'Full name or the name they use' },
 			{ key: 'nickname', label: 'Nickname', placeholder: 'What friends, rivals or colleagues call them' },
@@ -65,7 +65,7 @@ export const CHARACTER_SECTIONS: CharacterSection[] = [
 		label: 'Appearance',
 		title: 'Appearance',
 		roman: 'II',
-		intro: 'What someone notices first, and what they remember afterwards.',
+		intro: 'Physical description.',
 		fields: [
 			{ key: 'height', label: 'Height', hint: 'Feet/inches and metres.', placeholder: 'e.g. 5 ft 8 in / 1.73 m' },
 			{ key: 'weight', label: 'Weight', hint: 'Pounds and kilograms.', placeholder: 'e.g. 150 lb / 68 kg' },
@@ -82,7 +82,7 @@ export const CHARACTER_SECTIONS: CharacterSection[] = [
 		label: 'Personality',
 		title: 'Personality',
 		roman: 'III',
-		intro: 'The working interior: beliefs, habits, appetites and contradictions.',
+		intro: 'Beliefs, habits and goals.',
 		fields: [
 			{ key: 'temperament', label: 'Temperament', multiline: true, placeholder: 'How they usually respond to the world' },
 			{ key: 'morals', label: 'Moral / ethical beliefs', multiline: true, placeholder: 'What they think is right, fair or unforgivable' },
@@ -107,7 +107,7 @@ export const CHARACTER_SECTIONS: CharacterSection[] = [
 		label: 'Gear',
 		title: 'Gear',
 		roman: 'IV',
-		intro: 'What they carry, and what that says about how they live.',
+		intro: 'Items carried and signature possessions.',
 		fields: [
 			{ key: 'alwaysHas', label: 'Always has', hint: 'Items carried on hand or within easy reach.', multiline: true, placeholder: 'Everyday objects, tools, tokens, weapons' },
 			{ key: 'sometimesHas', label: 'Sometimes has', hint: 'Occasional tools, documents, finery or companions.', multiline: true, placeholder: 'Things they carry only when the occasion calls for it' },
@@ -119,7 +119,7 @@ export const CHARACTER_SECTIONS: CharacterSection[] = [
 		label: 'Events & history',
 		title: 'Events and history',
 		roman: 'V',
-		intro: 'The dates and wounds that made the person in the first section.',
+		intro: 'Past events and background.',
 		fields: [
 			{ key: 'recentEvents', label: 'Recent notable events', multiline: true, placeholder: 'What has happened to them lately' },
 			{ key: 'badEvents', label: 'Bad events in the past', multiline: true, placeholder: 'Losses, failures, betrayals, disasters' },
@@ -132,7 +132,7 @@ export const CHARACTER_SECTIONS: CharacterSection[] = [
 		label: 'Connections',
 		title: 'Connections',
 		roman: 'VI',
-		intro: 'No one is a nation of one. Keep the people and ties around them here.',
+		intro: 'Family, allies, rivals and other ties.',
 		fields: [
 			{ key: 'family', label: 'Family', multiline: true, placeholder: 'Parents, siblings, children, chosen family' },
 			{ key: 'allies', label: 'Friends and allies', multiline: true, placeholder: 'People they trust or work with' },

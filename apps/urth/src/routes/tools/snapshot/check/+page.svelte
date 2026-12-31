@@ -133,8 +133,8 @@
 </script>
 
 <Seo
-	title="Snapshot Check — read a TEPwiki infobox"
-	description="Paste a TEPwiki article link to pull its infobox facts and run basic sanity checks on the numbers."
+	title="Snapshot Check — Urth"
+	description="Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers."
 	url="https://urth.tep.one/tools/snapshot/check"
 />
 
@@ -143,10 +143,10 @@
 	<div class="wrap">
 		<header class="page-head">
 			<span class="small-caps">Snapshot Check</span>
-			<h1 class="display-title">Check a TEPwiki page.</h1>
+			<h1 class="display-title">Snapshot Check</h1>
 			<p class="lede">
-				Paste a TEPwiki article link to pull the page’s infobox facts and run basic sanity checks on
-				the numbers. Every result links back to the revision it came from.
+				Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers.
+				Results link back to the revision they came from.
 			</p>
 		</header>
 
@@ -275,9 +275,8 @@
 				</section>
 
 				<p class="result-note">
-					Snapshot Check reads the current public TEPwiki infobox and runs deterministic arithmetic
-					and format checks. Values are shown as written; nothing is auto-corrected. No AI model is
-					used.
+					Snapshot Check reads the current public TEPwiki infobox and runs arithmetic and format
+					checks. Values are shown as written; nothing is auto-corrected.
 				</p>
 			</article>
 		{/if}

@@ -3,7 +3,7 @@
 </script>
 
 <Seo
-	title="Urth Tools — the workbench"
+	title="Urth Tools"
 	description="Public tools for the world of Urth: Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge."
 	url="https://urth.tep.one/tools"
 />
@@ -12,10 +12,10 @@
 	<section class="tools-head">
 		<div class="wrap">
 			<span class="small-caps">Urth · Tools index</span>
-			<h1 class="display-title">The workbench.</h1>
+			<h1 class="display-title">Urth Tools</h1>
 			<p class="lede">
-				Public tools for reading, making and keeping the world of Urth. Everything here lives under
-				<strong>/tools</strong>; new tools will join this shelf as they are built. No account is needed.
+				Public tools for the world of Urth, all collected under <strong>/tools</strong>. No account is
+				needed.
 			</p>
 		</div>
 	</section>
@@ -32,9 +32,8 @@
 							<h3><a href="/tools/passport">Urth Passport</a></h3>
 						</div>
 						<p>
-							A five-question starting sheet for new members. It suggests three places to read
-							about and three roles to try. It runs in your browser; there is no signup, no nation
-							to own and nothing to write.
+							A five-question sheet for new members. It suggests three places to read about and
+							three roles to try. It runs in your browser; no signup or nation is required.
 						</p>
 					</li>
 					<li>
@@ -42,9 +41,9 @@
 							<h3><a href="/tools/characters">Character Builder</a></h3>
 						</div>
 						<p>
-							A fuller local character sheet built from the community’s forum form: identity,
-							appearance, personality, gear, history and connections. Keep as many characters as you
-							like, preview a clean sheet, copy it as Markdown or export JSON.
+							A local character sheet based on the community forum form: identity, appearance,
+							personality, gear, history and connections. Keep multiple characters, preview a
+							sheet, copy it as Markdown or export JSON.
 						</p>
 					</li>
 					<li>
@@ -52,8 +51,8 @@
 							<h3><a href="/tools/snapshot">Urth Snapshot</a></h3>
 						</div>
 						<p>
-							Make a small info card for a nation or territory, sized for a forum signature or a
-							profile. Download the PNG straight from your browser.
+							Make an info card for a nation or territory, sized for a forum signature or a
+							profile. Download the PNG from your browser.
 						</p>
 					</li>
 					<li>
@@ -61,8 +60,8 @@
 							<h3><a href="/tools/snapshot/check">Snapshot Check</a></h3>
 						</div>
 						<p>
-							Paste a TEPwiki article link to read its infobox facts and run basic sanity checks on
-							the numbers. Every result links back to the revision it came from.
+							Paste a TEPwiki article link to read its infobox facts and run basic checks on the
+							numbers. Results link back to the revision they came from.
 						</p>
 					</li>
 					<li>
@@ -70,10 +69,9 @@
 							<h3><a href="/tools/founding-office">Founding Office</a></h3>
 						</div>
 						<p>
-							A worksheet for sketching a nation before making a claim: tentative map area,
-							comparator nations drawn from public TEPwiki infoboxes, population and GDP sanity
-							ranges, and a downloadable brief for the Cartographers. Claims remain with the
-							Cartographers.
+							A worksheet for sketching a nation before making a claim: tentative area, comparator
+							nations from public TEPwiki infoboxes, population and GDP ranges, and a downloadable
+							brief for the Cartographers. Claims remain with the Cartographers.
 						</p>
 					</li>
 					<li>
@@ -81,9 +79,8 @@
 							<h3><a href="/tools/chronicle">The Chronicle</a></h3>
 						</div>
 						<p>
-							A growing timeline of foundings, unions, revolutions and transitions drawn from
-							public TEPwiki pages. Filter it by era, nation or text; every entry links to the
-							revision it came from.
+							A timeline of foundings, unions, revolutions and transitions from public TEPwiki
+							pages. Filter by era, nation or text; entries link to their source revisions.
 						</p>
 					</li>
 					<li>
@@ -91,10 +88,9 @@
 							<h3><a href="/tools/conlang-forge">Conlang Forge</a></h3>
 						</div>
 						<p>
-							A language workbench: set out sounds and spelling, keep a dictionary of words and
-							meanings, record grammar notes and forge names from your own rules. Start blank or
-							from the source-backed Packilvanian starter; work saves in your browser and exports
-							as JSON, CSV or Markdown.
+							A language workspace for sounds, spelling, grammar notes, a personal dictionary and
+							rule-based names. Includes a source-backed Packilvanian starter; exports JSON, CSV
+							or Markdown.
 						</p>
 					</li>
 					<li>
@@ -102,8 +98,7 @@
 							<h3><a href="/tools/how-it-works">How these tools work</a></h3>
 						</div>
 						<p>
-							Sources, checks, privacy, local storage, Urth Courier and the role of AI — the rules
-							the tools are built on, in plain language.
+							Sources, checks, privacy, local storage, Urth Courier and AI policy for the tools.
 						</p>
 					</li>
 				</ol>
@@ -111,26 +106,25 @@
 
 			<aside class="margin-col" aria-label="Notes">
 				<div class="margin-note">
-					<h3>Public by default</h3>
+					<h3>Access</h3>
 					<p>
-						Every tool is free to open and needs no account. Local work stays in your browser; you
-						decide if and when to export or save it.
+						Every tool is public and needs no account. Local work stays in your browser; export or
+						save it when you choose.
 					</p>
 				</div>
 				<div class="margin-note">
-					<h3>Local-first tools</h3>
+					<h3>Local work</h3>
 					<p>
 						Character Builder and Conlang Forge save in this browser’s vault. Export a
-						<a href="/tools/characters">Urth Folio</a> for a durable, publishable copy or a forum-DM
-						restore code.
+						<a href="/tools/characters">Urth Folio</a> to back up or move your work.
 					</p>
 				</div>
 				<div class="margin-note">
-					<h3>Verified archive</h3>
+					<h3>Community archive</h3>
 					<p>
-						Members verified by a maintainer invite code can use <strong>Urth Courier</strong> to
-						keep an encrypted archive in the community GitHub and reopen it with a Waybill — no
-						personal GitHub account needed. See
+						Members with a maintainer invite code can use <strong>Urth Courier</strong> to save an
+						encrypted archive in the community GitHub and reopen it with a Waybill. No personal
+						GitHub account is needed. See
 						<a href="/tools/how-it-works">how it works</a>.
 					</p>
 				</div>
@@ -143,12 +137,6 @@
 					</p>
 				</div>
 			</aside>
-		</div>
-	</section>
-
-	<section class="tools-foot">
-		<div class="wrap">
-			<p class="small-caps">More tools will appear under /tools as they are built.</p>
 		</div>
 	</section>
 </main>
@@ -266,11 +254,4 @@
 		text-underline-offset: 2px;
 	}
 
-	.tools-foot {
-		padding: 0 0 44px;
-	}
-
-	.tools-foot .small-caps {
-		margin: 0;
-	}
 </style>

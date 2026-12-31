@@ -61,8 +61,8 @@
 </script>
 
 <Seo
-	title="The Chronicle — an Urth timeline"
-	description="A timeline of foundings, unions, revolutions and transitions drawn from public TEPwiki pages."
+	title="The Chronicle — Urth"
+	description="A timeline of foundings, unions, revolutions and transitions from public TEPwiki pages."
 	url="https://urth.tep.one/tools/chronicle"
 />
 
@@ -71,11 +71,11 @@
 	<div class="wrap">
 		<header class="page-head">
 			<span class="small-caps">The Chronicle</span>
-			<h1 class="display-title">Urth in time.</h1>
+			<h1 class="display-title">The Chronicle</h1>
 			<p class="lede">
-				A timeline drawn from public TEPwiki pages: foundings, unions, revolutions and transitions,
-				with every entry linked to the revision it came from. {data.events.length} entries from
-				{data.sourceCount} pages so far.
+				A timeline from public TEPwiki pages: foundings, unions, revolutions and transitions, with
+				every entry linked to the revision it came from. {data.events.length} entries from
+				{data.sourceCount} pages.
 			</p>
 		</header>
 
@@ -161,8 +161,7 @@
 				</li>
 				<li>
 					<strong>Not a complete history.</strong> This is a starting chronology that can grow as
-					more pages are added. It uses no AI model and includes no events that are not on the
-					linked page.
+					more pages are added. It includes only events that appear on the linked pages.
 				</li>
 			</ul>
 		</section>

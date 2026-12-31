@@ -92,8 +92,8 @@
 </script>
 
 <Seo
-	title="Urth Snapshot — info cards for forum signatures"
-	description="Make a downloadable Urth Snapshot info card for a nation or territory from TEPwiki data."
+	title="Urth Snapshot — Urth"
+	description="Make an info card for a nation or territory from TEPwiki data."
 	url="https://urth.tep.one/tools/snapshot"
 />
 
@@ -102,11 +102,11 @@
 	<div class="wrap">
 		<header class="page-head">
 			<span class="small-caps">Urth Snapshot · Info cards</span>
-			<h1 class="display-title">Urth Snapshot cards.</h1>
+			<h1 class="display-title">Urth Snapshot</h1>
 			<p class="lede">
-				Make a small info card for a nation or territory, sized for a forum signature or a profile.
-				Download it as a PNG and use it wherever signatures are allowed. Values come from public
-				TEPwiki pages; fields with high or medium Snapshot Check flags are left off the card.
+				Make an info card for a nation or territory, sized for a forum signature or a profile.
+				Download it as a PNG. Values come from public TEPwiki pages; fields flagged high or medium by
+				Snapshot Check are left off the card.
 			</p>
 		</header>
 
@@ -201,7 +201,7 @@
 		</div>
 
 		<section class="notes-section">
-			<h2 class="section-title">About these cards</h2>
+			<h2 class="section-title">Card formats and data</h2>
 			<ul class="plain-list">
 				<li>
 					<strong>Forum signatures.</strong> The signature card is 600 × 200 (downloaded at
@@ -217,14 +217,13 @@
 					missing fields stay blank.
 				</li>
 				<li>
-					<strong>Drawn in your browser.</strong> No model and no external image service are used.
-					Choosing a card sends no request; the PNG is generated locally from the embedded page
-					data.
+					<strong>Drawn in your browser.</strong> The PNG is generated locally from the embedded
+					page data; no request is sent.
 				</li>
 			</ul>
 			<p>
-				Want to check a wiki page yourself?
-				<a class="text-link" href="/tools/snapshot/check">Open Snapshot Check →</a>
+				You can check any TEPwiki page with
+				<a class="text-link" href="/tools/snapshot/check">Snapshot Check →</a>
 			</p>
 		</section>
 	</div>

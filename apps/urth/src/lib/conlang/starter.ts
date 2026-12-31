@@ -92,7 +92,7 @@ export function createPackilvanianStarter(): LanguageProject {
 		phonologyNotes:
 			'Default stress falls on the penultimate syllable unless shifted by a long vowel. Long vowels aa, ee and oo cannot end a word. Nasal consonants cannot precede another consonant; consonant clusters of two occur, but not every pair is allowed. The name forge uses a conservative subset of these rules.',
 		orthographyNotes:
-			'The source describes a Packilvanian script in Cursive and Regular forms. This workbench works with the romanized spelling used on the public page.',
+			'The source describes a Packilvanian script in Cursive and Regular forms. The Conlang Forge uses the romanized spelling from the public page.',
 		grammarNotes:
 			'The article discusses noun classes (lu-, le-, mu-, me-) and verb derivation, among other topics. Add your own grammar notes here; this starter is not a complete grammar.',
 		lexicon: STARTER_ENTRIES.map((item) => ({ ...item })),

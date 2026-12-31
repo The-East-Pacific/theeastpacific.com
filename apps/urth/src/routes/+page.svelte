@@ -20,9 +20,9 @@
 				<h1 class="wordmark">Urth</h1>
 				<p class="standfirst">A shared world of maps, nations, languages and stories.</p>
 				<p class="plate-body">
-					Urth is a collaborative worldbuilding community that began inside The East Pacific roleplay
-					and grew into its own setting and subcommunity. For over two decades, writers, mapmakers,
-					conlangers and players have built its nations, histories and places together.
+					Urth is a collaborative worldbuilding community that began in The East Pacific roleplay
+					and grew into its own setting and subcommunity. Writers, mapmakers, conlangers and players
+					have built its nations, histories and places together.
 				</p>
 				<p class="plate-links">
 					<a href="/tools">Open Urth Tools →</a>
@@ -48,11 +48,10 @@
 
 	<section class="destinations">
 		<div class="wrap">
-			<span class="small-caps">Where to begin</span>
-			<h2 class="section-title">Tools, maps and the atlas.</h2>
+			<span class="small-caps">Urth</span>
+			<h2 class="section-title">Where to begin</h2>
 			<p class="destinations-intro">
-				The public tools now have their own shelf under <strong>/tools</strong>. The maps and the live
-				atlas stay with the Urth Cartography Department.
+				Urth Tools are at <strong>/tools</strong>. UrthMaps and UrthAtlas are the map sites.
 			</p>
 
 			<div class="door-list">
@@ -62,10 +61,9 @@
 						<h3><a href="/tools">Urth Tools</a></h3>
 						<p>
 							Passport, Character Builder, Urth Snapshot, Snapshot Check, Founding Office, The
-							Chronicle and Conlang Forge — plus the notes on how they work. Public, account-free
-							and mostly local-first.
+							Chronicle and Conlang Forge, with notes on how they work.
 						</p>
-						<a class="text-link" href="/tools">Open the workbench →</a>
+						<a class="text-link" href="/tools">Open Urth Tools →</a>
 					</div>
 				</article>
 
@@ -76,11 +74,11 @@
 							<a href="https://urthmaps.com" target="_blank" rel="noopener">UrthMaps ↗</a>
 						</h3>
 						<p>
-							The home of Urth’s maps and the Urth Cartography Department: political maps, regional
-							sheets, map markers and the records behind them.
+							Maps of Urth from the Urth Cartography Department: political maps, regional sheets
+							and markers.
 						</p>
 						<a class="text-link" href="https://urthmaps.com" target="_blank" rel="noopener">
-							Visit UrthMaps →
+							Open UrthMaps →
 						</a>
 					</div>
 				</article>
@@ -92,8 +90,7 @@
 							<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">UrthAtlas ↗</a>
 						</h3>
 						<p>
-							The live, searchable atlas: explore nations, cities and markers on the current map,
-							and follow places into their TEPwiki pages.
+							The searchable atlas of the current map, with links to TEPwiki pages.
 						</p>
 						<a class="text-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">
 							Open UrthAtlas →
@@ -116,27 +113,17 @@
 						grew into a separate world and subcommunity.
 					</li>
 					<li>
-						<strong>Tools live under /tools.</strong> The public workbench is at
-						<a class="text-link" href="/tools">urth.tep.one/tools</a>; new tools will be added there
-						rather than scattered across the site.
+						<strong>Tools are at /tools.</strong> The public tools are collected at
+						<a class="text-link" href="/tools">urth.tep.one/tools</a>.
 					</li>
 					<li>
 						<strong>Public sources only.</strong> The tools read public TEPwiki pages and UrthMaps /
 						UrthAtlas. No Discord messages, forum roleplay prose or private drafts.
 					</li>
-					<li>
-						<strong>No AI model runs in the public tools.</strong> Passport matching, card drawing,
-						checks, the Chronicle, the character builder, the language workbench and the community
-						archive are deterministic code.
-					</li>
 				</ul>
 			</div>
 			<div class="colophon">
-				<span class="small-caps">Colophon</span>
-				<p>
-					Built with SvelteKit and Cloudflare under TEP Digital. Type: Climate Crisis, League Spartan
-					and Sora; colours from the official TEP brand guide. The political map is from UrthMaps.
-				</p>
+				<span class="small-caps">More</span>
 				<p><a class="text-link" href="/tools/how-it-works">How these tools work →</a></p>
 				<p><a class="text-link" href="/tools">All tools →</a></p>
 			</div>

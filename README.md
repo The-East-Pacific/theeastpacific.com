@@ -91,6 +91,8 @@ chooses the local or community copy. See
 
 The Conlang Forge dictionary blueprint is documented in
 [`apps/urth/docs/conlang-dictionary-blueprint.md`](apps/urth/docs/conlang-dictionary-blueprint.md).
+All public page and workbench copy, with source file locations for rewriting, is
+indexed in [`apps/urth/docs/copy-deck.md`](apps/urth/docs/copy-deck.md).
 Deployment, smoke test, proxy-token environment variables, task examples and
 cost notes are in [`apps/urth/modal/README.md`](apps/urth/modal/README.md).
 

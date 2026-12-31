@@ -581,7 +581,7 @@
 	<div class="courier-head">
 		<div>
 			<span class="small-caps">Urth Courier · community saving</span>
-			<h2 id="courier-title" class="courier-title">Keep it in the community archive.</h2>
+			<h2 id="courier-title" class="courier-title">Community archive</h2>
 		</div>
 		{#if ready && statusInfo}
 			<p class="courier-account">

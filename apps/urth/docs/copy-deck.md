@@ -1,0 +1,245 @@
+# Urth tools — copy deck
+
+This is the editable copy deck for the public Urth pages and the shared workbench
+components. Headings, intros, notes and footers are listed with the file that
+contains them. Functional labels (field names, button labels, validation
+messages, table headers, dialog text) are intentionally not listed; they live in
+the same files and can stay neutral unless you want to change them too.
+
+Baseline tone: plain descriptions, tool names as headings, no slogans, and AI /
+source policy kept in one place — `/tools/how-it-works`.
+
+## Shared
+
+- **Header:** Home · Tools · How it works · UrthMaps ↗ · UrthAtlas ↗
+  - `src/lib/components/UrthHeader.svelte`
+- **Tools sub-navigation:** Tools index · Passport · Characters · Snapshot ·
+  Check · Founding Office · Chronicle · Conlang Forge · How it works
+  - `src/lib/components/ToolsNav.svelte`
+- **Footer:** shared TEP footer from `packages/ui/src/components/SiteFooter.svelte`
+  (not Urth-specific).
+
+## Main page — `/`
+
+File: `src/routes/+page.svelte`
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title | Urth — A TEP community |
+| SEO description | Urth is a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps or UrthAtlas. |
+| Kicker | A TEP community |
+| H1 / wordmark | Urth |
+| Standfirst | A shared world of maps, nations, languages and stories. |
+| Body | Urth is a collaborative worldbuilding community that began in The East Pacific roleplay and grew into its own setting and subcommunity. Writers, mapmakers, conlangers and players have built its nations, histories and places together. |
+| Key links | Open Urth Tools → · UrthMaps ↗ · UrthAtlas ↗ |
+| Map caption | Political map of Urth. Source: UrthMaps / Urth Cartography Department. For the current map and markers, use UrthAtlas. |
+| Section label / H2 | Urth / Where to begin |
+| Intro | Urth Tools are at /tools. UrthMaps and UrthAtlas are the map sites. |
+| Tools row | **Urth Tools** — Passport, Character Builder, Urth Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge, with notes on how they work. *Open Urth Tools →* |
+| Maps row | **UrthMaps ↗** — Maps of Urth from the Urth Cartography Department: political maps, regional sheets and markers. *Open UrthMaps →* |
+| Atlas row | **UrthAtlas ↗** — The searchable atlas of the current map, with links to TEPwiki pages. *Open UrthAtlas →* |
+| Notes H2 | About this place |
+| Note 1 | **Urth is its own TEP community.** It began in The East Pacific roleplay and grew into a separate world and subcommunity. |
+| Note 2 | **Tools are at /tools.** The public tools are collected at urth.tep.one/tools. |
+| Note 3 | **Public sources only.** The tools read public TEPwiki pages and UrthMaps / UrthAtlas. No Discord messages, forum roleplay prose or private drafts. |
+| More column | How these tools work → · All tools → |
+
+## Tools index — `/tools`
+
+File: `src/routes/tools/+page.svelte`
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Urth Tools / Public tools for the world of Urth: Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge. |
+| Kicker | Urth · Tools index |
+| H1 | Urth Tools |
+| Lede | Public tools for the world of Urth, all collected under /tools. No account is needed. |
+| Section H2 | Tools |
+| Passport blurb | A five-question sheet for new members. It suggests three places to read about and three roles to try. It runs in your browser; no signup or nation is required. |
+| Character Builder blurb | A local character sheet based on the community forum form: identity, appearance, personality, gear, history and connections. Keep multiple characters, preview a sheet, copy it as Markdown or export JSON. |
+| Snapshot blurb | Make an info card for a nation or territory, sized for a forum signature or a profile. Download the PNG from your browser. |
+| Check blurb | Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers. Results link back to the revision they came from. |
+| Founding Office blurb | A worksheet for sketching a nation before making a claim: tentative area, comparator nations from public TEPwiki infoboxes, population and GDP ranges, and a downloadable brief for the Cartographers. Claims remain with the Cartographers. |
+| Chronicle blurb | A timeline of foundings, unions, revolutions and transitions from public TEPwiki pages. Filter by era, nation or text; entries link to their source revisions. |
+| Conlang Forge blurb | A language workspace for sounds, spelling, grammar notes, a personal dictionary and rule-based names. Includes a source-backed Packilvanian starter; exports JSON, CSV or Markdown. |
+| How it works blurb | Sources, checks, privacy, local storage, Urth Courier and AI policy for the tools. |
+| Note — Access | Every tool is public and needs no account. Local work stays in your browser; export or save it when you choose. |
+| Note — Local work | Character Builder and Conlang Forge save in this browser’s vault. Export a Urth Folio to back up or move your work. |
+| Note — Community archive | Members with a maintainer invite code can use Urth Courier to save an encrypted archive in the community GitHub and reopen it with a Waybill. No personal GitHub account is needed. See how it works. |
+| Note — Elsewhere on Urth | Urth main page · UrthMaps ↗ · UrthAtlas ↗ |
+
+## Urth Passport — `/tools/passport`
+
+File: `src/routes/tools/passport/+page.svelte`  
+Question prompts, place blurbs, roles and first-step text live in
+`src/lib/passport/data.ts` and `src/lib/passport/engine.ts`.
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Urth Passport / Five questions that suggest places to read about and roles to try in Urth. No signup or nation required. |
+| Intro kicker / H1 | Urth Passport · Starting sheet / Urth Passport |
+| Intro lede | Five questions about what you enjoy, then three places to read about and three roles to try. Results are suggestions, not a test or a rule. |
+| Sheet note | No signup. No nation required. Nothing to write. Your answers and optional name stay in this browser; shared links include only your choices. |
+| After-notes H2 | What you get at the end |
+| After-notes list | Three places to read about, drawn from 17 nations, territories and regions with links to their public TEPwiki pages. · Three roles to try — from delegate, merchant or scholar to traveller, artist or officer. · A short list of first steps. You do not need to own a nation: you can arrive as a character, a reader, or a founder. |
+| After-notes paragraph | If you only want to read first, choose that on the last question. It is a real answer. You can retake the sheet at any time. |
+| Related line | Not sure you want a Passport yet? Check a TEPwiki page or read how these tools work. |
+| Privacy note | Nothing here is sent to a server or saved to an account. Your answers stay in this browser tab. |
+| Result kicker / H1 | Urth Passport · Result / Your result |
+| Result lede | Three places to read about, three roles to try and some first steps. Nothing here obliges you to join, claim or write anything. |
+| Result sheet label | Keepsake · not an official document |
+| Places heading / note | Places to read first / Matched from your choices, not from a ranking. Blurbs are drawn from the linked public TEPwiki pages. |
+| Roles heading / note | Roles to try / Starting points, not rules. Ask a nation’s players what they need before settling on one. |
+| Result footnote | Urth Passport is a keepsake and orientation sheet, not an official document, map claim or canon ruling. Descriptions come from public TEPwiki pages linked above. The sheet runs entirely in your browser. |
+
+## Character Builder — `/tools/characters`
+
+File: `src/routes/tools/characters/+page.svelte`  
+Section names, field labels and hints live in `src/lib/characters.ts`
+(`CHARACTER_SECTIONS`).
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Character Builder — Urth / A local character sheet for Urth: identity, appearance, personality, gear, history and connections. Export as JSON or Markdown. |
+| Kicker / H1 | Character Builder · Urth / Character Builder |
+| Lede | A character sheet for Urth: identity, appearance, personality, gear, history and connections. Keep multiple characters; everything saves in this browser. Export a sheet as Markdown or JSON when you need it. |
+| Section intros | Basic identity and role. · Physical description. · Beliefs, habits and goals. · Items carried and signature possessions. · Past events and background. · Family, allies, rivals and other ties. |
+| Source note | Character sheets are saved in this browser (IndexedDB with a localStorage fallback) until you export them. Fields follow the community forum character form, with a few optional additions. |
+| Saved status | Saved in {IndexedDB vault / localStorage fallback} · download a Urth Folio below to back up. |
+
+## Urth Snapshot — `/tools/snapshot`
+
+File: `src/routes/tools/snapshot/+page.svelte`  
+Card values come from `src/lib/data/cards.json`.
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Urth Snapshot — Urth / Make an info card for a nation or territory from TEPwiki data. |
+| Kicker / H1 | Urth Snapshot · Info cards / Urth Snapshot |
+| Lede | Make an info card for a nation or territory, sized for a forum signature or a profile. Download it as a PNG. Values come from public TEPwiki pages; fields flagged high or medium by Snapshot Check are left off the card. |
+| Notes H2 | Card formats and data |
+| Notes list | **Forum signatures.** The signature card is 600 × 200 (downloaded at 1200 × 400). It fits forum signature blocks that allow images. · **Profile cards.** The profile card is 480 × 600 (downloaded at 960 × 1200) for profile pages, wiki user pages, or places without a signature limit. · **Checked fields.** The card set currently covers eight TEPwiki pages. Fields with high or medium Snapshot Check flags are left off until the page is cleaned up; missing fields stay blank. · **Drawn in your browser.** The PNG is generated locally from the embedded page data; no request is sent. |
+| Related line | You can check any TEPwiki page with Snapshot Check → |
+| Preview note | The PNG downloads at twice the preview size. Missing fields are omitted rather than invented. |
+
+## Snapshot Check — `/tools/snapshot/check`
+
+File: `src/routes/tools/snapshot/check/+page.svelte`  
+Issue messages and suggestions live in `src/lib/checker.ts`.
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Snapshot Check — Urth / Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers. |
+| Kicker / H1 | Snapshot Check / Snapshot Check |
+| Lede | Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers. Results link back to the revision they came from. |
+| Result note | Snapshot Check reads the current public TEPwiki infobox and runs arithmetic and format checks. Values are shown as written; nothing is auto-corrected. |
+| About H2 | How this check works |
+| About list | **Reads one current revision.** The link is resolved through the public TEPwiki API; nothing is stored by this site. · **Checks the numbers.** Area conversions, population density, GDP total versus per-capita × population, population fields that look like years, Gini and HDI ranges, currency code format and missing core infobox fields. · **Flags are questions, not verdicts.** Missing fields stay blank and nothing is rewritten. A clean pass means only that no rule tripped. · **Related tools:** Urth Snapshot cards, and how these tools work. |
+
+## Founding Office — `/tools/founding-office`
+
+File: `src/routes/tools/founding-office/+page.svelte`  
+Comparator figures and their source revisions live in `src/lib/data/founding.json`.
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Founding Office — Urth / A nation-planning worksheet for Urth: tentative area, comparator nations from public TEPwiki pages, and a brief for the Cartographers. |
+| Kicker / H1 | Founding Office · Urth / Founding Office |
+| Lede | A planning worksheet for a nation before making a claim. Enter a tentative area, compare it with nations from public TEPwiki infoboxes, and download a brief. This is not a claim, application or approval; claims remain with the Cartographers. |
+| Section labels / H2s | Sketch / Basic outline · Comparators / Comparator nations · Numbers / Population and GDP estimates · Checklist / Before posting a claim · Brief / Brief |
+| Comparator note | Density is computed from the latest valid population and area in each public TEPwiki infobox. GDP per capita is shown as reported on the page; units are not converted. Links go to the page and the exact revision used. |
+| Results notes | For {area} km² across {n} comparators. A sanity-check sketch, not a rule or a prediction. · Implied total GDP using {benchmark}’s reported per capita figure, applied to {expected/typical} population. No currency conversion; this is a scale check, not a forecast. |
+| Checklist | Six items: measure the area; read the map and registration guides; look at the neighbours; keep the numbers defensible; sketch the page before the claim; post the claim with the Cartographers. (Full text in the page’s `checklist` array.) |
+| Brief note | Everything below is built in your browser from the fields above and the public figures in the comparison table. Nothing you type is sent anywhere. |
+| Source note | Pulled from `founding.json` `note`: population density from latest valid infobox population/area; GDP per capita as reported, units not converted; planning references, not canon. |
+
+## The Chronicle — `/tools/chronicle`
+
+File: `src/routes/tools/chronicle/+page.svelte`  
+Event entries and dates live in `src/lib/data/chronicle.json`.
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | The Chronicle — Urth / A timeline of foundings, unions, revolutions and transitions from public TEPwiki pages. |
+| Kicker / H1 | The Chronicle / The Chronicle |
+| Lede | A timeline from public TEPwiki pages: foundings, unions, revolutions and transitions, with every entry linked to the revision it came from. {n} entries from {m} pages. |
+| About H2 | About this timeline |
+| About list | **Where the dates come from:** the “established” fields in public TEPwiki infoboxes, plus two dated diplomatic milestones from the Christie Island article. Each entry links to the page and revision it came from. · **Dates are shown as written.** Approximate and century dates are marked with “c.” and placed in the era of their earliest likely year. · **Not a complete history.** This is a starting chronology that can grow as more pages are added. It includes only events that appear on the linked pages. |
+
+## Conlang Forge — `/tools/conlang-forge`
+
+File: `src/routes/tools/conlang-forge/+page.svelte`  
+Field definitions and blueprint text live in `src/lib/conlang/model.ts`; the
+Packilvanian starter lives in `src/lib/conlang/starter.ts`.
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Conlang Forge — Urth / Build a language for Urth: sound rules, grammar notes, a personal dictionary and a name generator. Saves in your browser. |
+| Kicker / H1 | Conlang Forge / Conlang Forge |
+| Lede | Set out sounds and spelling, keep a dictionary of words and meanings, write grammar notes and generate names from your own rules. Start with a blank language or the Packilvanian starter. Work saves in this browser; export JSON, CSV or Markdown when you need a copy. |
+| Tab labels | Desk · Sounds & spelling · Dictionary · Grammar & notes · Name generator · Export & blueprint |
+| Desk H2 / note | Language profile / Keep the name, purpose and source of this language here. The other tabs hold the working parts: sounds, dictionary, grammar notes, name generator and exports. |
+| Sounds H2 / note | Sound rules / The name generator uses these lists to build new names. Separate sounds with commas or spaces; digraphs such as sh or th count as one item. These are working rules for your language, not a claim about real-world linguistics. |
+| Dictionary H2 / note | Dictionary / Keep the language’s vocabulary here: words, phrases, affixes and names you want to remember. Source-backed entries cite a page and revision; drafts are your own notes; reviewed entries have been checked by a conlanger. Nothing here is automatic canon. |
+| Grammar H2 / note | Grammar and notes / A few starters for the shape of the language. Keep notes short or long; this is your working notebook, not a finished reference grammar. |
+| Name generator H2 / note | Name generator / Names are generated from this language’s onset, vowel, coda and ending rules. They are suggestions, not attested words; keep one as a draft dictionary entry if it fits. |
+| Export H2 / note | Export and import / These exports cover this language project: JSON includes the profile and full dictionary, while CSV and Markdown are for reading, sharing or moving words into a spreadsheet. For one archive of every character and language, use the Urth Folio panel above. |
+| Blueprint heading / note | Dictionary blueprint / Every entry in the Dictionary tab uses the same fields, whether you type it, import it or later have a backstage recipe propose a source-backed row for review. |
+| Blueprint footnote | Source-backed entries carry a page label, URL and revision. Drafts are the user’s own working words. The written blueprint lives in `apps/urth/docs/conlang-dictionary-blueprint.md`. |
+| Source note | Built-in starter source: Packilvanian language on TEPwiki, revision 86085 ↗. User-created words stay in this browser’s local vault (IndexedDB with localStorage fallback) until you export a Urth Folio. |
+
+## How these tools work — `/tools/how-it-works`
+
+File: `src/routes/tools/how-it-works/+page.svelte`
+
+This is the single page for sources, privacy, local storage, Urth Courier and AI
+policy. Its current headings are:
+
+- Ground rules
+- What exists now
+- Where a model fits, and where it does not
+- What these tools do not do
+
+Keep the disclosure here (and edit in place) rather than repeating “no AI” lines
+on every tool page. The page currently includes the one-model backstage task
+recipe explanation (`snapshot.review`, `conlang.extract_lexicon`, etc.).
+
+## Shared workbench components
+
+### Urth Folio — `src/lib/components/FolioTransfer.svelte`
+
+| Element | Current baseline |
+| --- | --- |
+| Kicker / H2 | Urth Folio · backup & transfer / Backup and transfer |
+| Note | Characters and languages save in this browser’s local vault, but browser storage is not an archive. Export a folio to back up or move your work. One file carries every character and language, opens offline as a document and can be imported back. A restore code can also be kept in a forum DM or trusted archive. |
+| Footer note | After copying a forum pack, open a new forum message ↗ and paste it into a message to yourself or a trusted archivist. The folio leaves this browser only when you copy or download it; no server stores it. |
+| Panel buttons | Download publishable folio (.html) · Download backup (.json) · Copy restore code · Copy forum DM pack · Restore or receive a folio |
+
+The standalone exported HTML folio has its own intro/footer copy in
+`src/lib/folio.ts` (`buildFolioHtml` and `buildForumPack`).
+
+### Urth Courier — `src/lib/components/CourierPanel.svelte`
+
+| Element | Current baseline |
+| --- | --- |
+| Kicker / H2 | Urth Courier · community saving / Community archive |
+| Note | Urth Courier keeps an encrypted copy of your Folio in the community GitHub archive and syncs it across your devices. Only members verified by a maintainer invite code can save. Everyone can still use the local tools and export a Urth Folio. The archive never sees your Waybill key or plaintext. |
+| Verified note | You are verified. Create a new community archive or join an existing one with a Waybill. |
+| Storage warning | Community archive storage is not switched on yet. A maintainer still needs to finish the community GitHub setup. |
+| Auto-save note | Changes save automatically a few seconds after you stop typing. This page also checks the community archive on load, on focus, every minute, and when you press Sync now. |
+| Waybill hint | A verified member with this Waybill can open this archive on another device. Keep it like a password. Lose it and the archive cannot be decrypted; export a Urth Folio as a backup too. |
+| Archive note | Deleting removes the current archive from GitHub; earlier encrypted versions may remain in Git history. Disconnecting leaves the archive for other devices. |
+
+## Where the dynamic content lives
+
+- Passport questions, places, roles and first steps: `src/lib/passport/data.ts`,
+  `src/lib/passport/engine.ts`
+- Character sections, field labels and hints: `src/lib/characters.ts`
+- Snapshot card data and omission notes: `src/lib/data/cards.json`
+- Snapshot Check issue wording: `src/lib/checker.ts`
+- Founding Office comparator figures and government descriptions:
+  `src/lib/data/founding.json`
+- Chronicle events and era labels: `src/lib/data/chronicle.json`
+- Conlang dictionary blueprint fields, statuses and starter project:
+  `src/lib/conlang/model.ts`, `src/lib/conlang/starter.ts`
+- Exported Folio HTML copy: `src/lib/folio.ts`

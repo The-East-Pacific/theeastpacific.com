@@ -157,7 +157,7 @@
 		activeId = copy.id;
 		view = 'edit';
 		sectionId = 'information';
-		notify('Character duplicated. The copy is yours to edit.');
+		notify('Character duplicated.');
 	}
 
 	function deleteActive() {
@@ -251,7 +251,7 @@
 </script>
 
 <Seo
-	title="Character Builder — people of Urth"
+	title="Character Builder — Urth"
 	description="A local character sheet for Urth: identity, appearance, personality, gear, history and connections. Export as JSON or Markdown."
 	url="https://urth.tep.one/tools/characters"
 />
@@ -261,11 +261,11 @@
 	<div class="wrap">
 		<header class="page-head">
 			<span class="small-caps">Character Builder · Urth</span>
-			<h1 class="display-title">People of Urth.</h1>
+			<h1 class="display-title">Character Builder</h1>
 			<p class="lede">
-				A character sheet rebuilt for the site: keep as many people as you like, fill in only what
-				the story needs, and carry a clean sheet into the forum or a scene. Everything saves in this
-				browser; nothing is sent anywhere and no AI writes for you.
+				A character sheet for Urth: identity, appearance, personality, gear, history and connections.
+				Keep multiple characters; everything saves in this browser. Export a sheet as Markdown or JSON
+				when you need it.
 			</p>
 		</header>
 
@@ -298,7 +298,7 @@
 					{:else if notice}
 						{notice}
 					{:else}
-						Saved in {storageLabel}{' '}· download a Urth Folio below for a durable copy.
+						Saved in {storageLabel}{' '}· download a Urth Folio below to back up.
 					{/if}
 				</p>
 			</div>
@@ -478,9 +478,8 @@
 		{/if}
 
 		<p class="source-note">
-			Character sheets live in this browser’s local vault (IndexedDB with localStorage fallback) until
-			you export them. The fields follow the community’s forum character form, with a few optional
-			additions. No AI model is used to write, change or score a character.
+			Character sheets are saved in this browser (IndexedDB with a localStorage fallback) until you
+			export them. Fields follow the community forum character form, with a few optional additions.
 		</p>
 	</div>
 </main>

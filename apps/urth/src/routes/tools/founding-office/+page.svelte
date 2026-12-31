@@ -283,8 +283,8 @@
 </script>
 
 <Seo
-	title="Founding Office — plan a nation for Urth"
-	description="A founding worksheet for Urth: tentative area, comparator nations from public TEPwiki pages, and a brief for the Cartographers."
+	title="Founding Office — Urth"
+	description="A nation-planning worksheet for Urth: tentative area, comparator nations from public TEPwiki pages, and a brief for the Cartographers."
 	url="https://urth.tep.one/tools/founding-office"
 />
 
@@ -293,18 +293,18 @@
 	<div class="wrap">
 		<header class="page-head">
 			<span class="small-caps">Founding Office · Urth</span>
-			<h1 class="display-title">A first sketch of a nation.</h1>
+			<h1 class="display-title">Founding Office</h1>
 			<p class="lede">
-				A planning desk for prospective Urth founders. Enter a tentative area, compare it with
-				real nations drawn from public TEPwiki infoboxes, and carry a tidy brief into the
-				map-claim conversation. This is a worksheet — not a claim, an application or an approval.
+				A planning worksheet for a nation before making a claim. Enter a tentative area, compare it
+				with nations from public TEPwiki infoboxes, and download a brief. This is not a claim,
+				application or approval; claims remain with the Cartographers.
 			</p>
 		</header>
 
 		<section class="office-section">
 			<div class="section-heading">
 				<span class="small-caps">Sketch</span>
-				<h2 class="section-title">The broad outline</h2>
+				<h2 class="section-title">Basic outline</h2>
 			</div>
 			<div class="form-grid">
 				<div class="form-field">
@@ -377,7 +377,7 @@
 			<div class="section-heading section-heading-row">
 				<div>
 					<span class="small-caps">Comparators</span>
-					<h2 class="section-title">Nations of a similar scale</h2>
+					<h2 class="section-title">Comparator nations</h2>
 				</div>
 				<div class="table-actions">
 					<button class="btn btn-light btn-sm" type="button" onclick={selectAll}>Select all</button>
@@ -440,7 +440,7 @@
 		<section class="office-section">
 			<div class="section-heading">
 				<span class="small-caps">Numbers</span>
-				<h2 class="section-title">What that area implies</h2>
+				<h2 class="section-title">Population and GDP estimates</h2>
 			</div>
 
 			<div class="result-sheet">
@@ -536,7 +536,7 @@
 		<section class="office-section">
 			<div class="section-heading">
 				<span class="small-caps">Brief</span>
-				<h2 class="section-title">Your founding sheet</h2>
+				<h2 class="section-title">Brief</h2>
 			</div>
 			<p class="section-note">
 				Everything below is built in your browser from the fields above and the public figures

@@ -47,7 +47,7 @@
 		{ id: 'sounds', label: 'Sounds & spelling' },
 		{ id: 'dictionary', label: 'Dictionary' },
 		{ id: 'grammar', label: 'Grammar & notes' },
-		{ id: 'names', label: 'Name forge' },
+		{ id: 'names', label: 'Name generator' },
 		{ id: 'export', label: 'Export & blueprint' }
 	];
 
@@ -461,8 +461,8 @@
 </script>
 
 <Seo
-	title="Conlang Forge — language workbench"
-	description="Build a language for Urth: sound rules, grammar notes, a personal dictionary and a procedural name forge. Saves in your browser."
+	title="Conlang Forge — Urth"
+	description="Build a language for Urth: sound rules, grammar notes, a personal dictionary and a name generator. Saves in your browser."
 	url="https://urth.tep.one/tools/conlang-forge"
 />
 
@@ -470,13 +470,12 @@
 <main class="forge-page">
 	<div class="wrap">
 		<header class="page-head">
-			<span class="small-caps">Conlang Forge · Language workbench</span>
-			<h1 class="display-title">A workbench for languages.</h1>
+			<span class="small-caps">Conlang Forge</span>
+			<h1 class="display-title">Conlang Forge</h1>
 			<p class="lede">
-				Shape a language for Urth: set out its sounds and spelling, keep a dictionary of words and
-				meanings, note its grammar, and forge names that follow your own rules. Begin with a blank
-				language or use the source-backed Packilvanian starter. Everything saves in this browser;
-				no AI model runs here and nothing is sent anywhere.
+				Set out sounds and spelling, keep a dictionary of words and meanings, write grammar notes
+				and generate names from your own rules. Start with a blank language or the Packilvanian
+				starter. Work saves in this browser; export JSON, CSV or Markdown when you need a copy.
 			</p>
 		</header>
 
@@ -510,7 +509,7 @@
 					{:else if notice}
 						{notice}
 					{:else}
-						Saved in {storageLabel}{' '}· download a Urth Folio below for a durable copy.
+						Saved in {storageLabel}{' '}· download a Urth Folio below to back up.
 					{/if}
 				</p>
 			</div>
@@ -540,7 +539,7 @@
 				<section class="panel-section">
 					<header class="panel-head">
 						<span class="small-caps">Language profile</span>
-						<h2 class="section-title">The language at a glance</h2>
+						<h2 class="section-title">Language profile</h2>
 					</header>
 					<p class="panel-note">
 						Keep the name, purpose and source of this language here. The other tabs hold the working
@@ -647,10 +646,10 @@
 				<section class="panel-section">
 					<header class="panel-head">
 						<span class="small-caps">Sounds &amp; spelling</span>
-						<h2 class="section-title">The sound rules</h2>
+						<h2 class="section-title">Sound rules</h2>
 					</header>
 					<p class="panel-note">
-						The Name forge uses these lists to build new names. Separate sounds with commas or spaces;
+						The name generator uses these lists to build new names. Separate sounds with commas or spaces;
 						digraphs such as <em>sh</em> or <em>th</em> count as one item. These are working rules for
 						your language, not a claim about real-world linguistics.
 					</p>
@@ -733,7 +732,7 @@
 				<section class="panel-section">
 					<header class="panel-head">
 						<span class="small-caps">Dictionary</span>
-						<h2 class="section-title">Words and meanings</h2>
+						<h2 class="section-title">Dictionary</h2>
 					</header>
 					<p class="panel-note">
 						Keep the language’s vocabulary here: words, phrases, affixes and names you want to
@@ -998,7 +997,7 @@
 				<section class="panel-section">
 					<header class="panel-head">
 						<span class="small-caps">Grammar &amp; notes</span>
-						<h2 class="section-title">How the language fits together</h2>
+						<h2 class="section-title">Grammar and notes</h2>
 					</header>
 					<p class="panel-note">
 						A few starters for the shape of the language. Keep notes short or long; this is your
@@ -1069,12 +1068,11 @@
 				<section class="panel-section">
 					<header class="panel-head">
 						<span class="small-caps">Name forge</span>
-						<h2 class="section-title">Names in this language’s shape</h2>
+						<h2 class="section-title">Name generator</h2>
 					</header>
 					<p class="panel-note">
-						Procedural names assembled from this language’s onset, vowel, coda and ending rules.
-						They are suggestions, not attested words or canon; keep one as a draft dictionary entry
-						if it fits.
+						Names are generated from this language’s onset, vowel, coda and ending rules. They are
+						suggestions, not attested words; keep one as a draft dictionary entry if it fits.
 					</p>
 					<div class="names-layout">
 						<div class="name-controls">
@@ -1120,7 +1118,7 @@
 									<option value={5}>5</option>
 								</select>
 							</div>
-							<button class="btn btn-yellow" type="button" onclick={forgeNames}>Forge names</button>
+							<button class="btn btn-yellow" type="button" onclick={forgeNames}>Generate names</button>
 						</div>
 						<div class="name-output">
 							<div class="name-output-head">
@@ -1157,7 +1155,7 @@
 									{/each}
 								</ul>
 							{:else}
-								<p class="empty-note">Forge a batch to see suggestions.</p>
+								<p class="empty-note">Generate a batch to see suggestions.</p>
 							{/if}
 							<p class="name-footnote">
 								Names follow the rules on the Sounds tab. They are not checked against TEPwiki, and
@@ -1170,7 +1168,7 @@
 				<section class="panel-section">
 					<header class="panel-head">
 						<span class="small-caps">Export, import &amp; blueprint</span>
-						<h2 class="section-title">Keep and move your words</h2>
+						<h2 class="section-title">Export and import</h2>
 					</header>
 					<p class="panel-note">
 						These exports cover this language project: JSON includes the profile and full dictionary,
@@ -1244,9 +1242,8 @@
 						</div>
 						<p class="blueprint-footnote">
 							Source-backed entries carry a page label, URL and revision. Drafts are the user’s own
-							working words. No AI runs in this workbench; a future backstage extraction task only
-							proposes rows with exact quotes for a conlanger to review. The written blueprint
-							lives in <code>apps/urth/docs/conlang-dictionary-blueprint.md</code>.
+							working words. The written blueprint lives in
+							<code>apps/urth/docs/conlang-dictionary-blueprint.md</code>.
 						</p>
 					</section>
 				</section>
@@ -1262,8 +1259,8 @@
 			Built-in starter source:
 			<a class="text-link" href="https://tep.wiki/wiki/Packilvanian_language" target="_blank" rel="noopener">
 				Packilvanian language on TEPwiki, revision 86085 ↗
-			</a>. Starter entries are public wiki notes, not automatic canon. User-created words stay in
-			this browser’s local vault (IndexedDB with localStorage fallback) until you export a Urth Folio.
+			</a>. User-created words stay in this browser’s local vault (IndexedDB with localStorage
+			fallback) until you export a Urth Folio.
 		</p>
 	</div>
 </main>

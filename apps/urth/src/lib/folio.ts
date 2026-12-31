@@ -346,15 +346,15 @@ code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <header class="folio-head">
 <p class="kicker">A TEP community · Urth</p>
 <h1>Urth Folio</h1>
-<p class="meta">Portable copy · exported ${escapeHtml(dateLabel)} · ${folio.characters.length} character${folio.characters.length === 1 ? '' : 's'} · ${folio.languages.length} language${folio.languages.length === 1 ? '' : 's'}</p>
-<p class="intro">This folio is a self-contained reading copy and backup archive. Open it offline, print it or publish it as a document. The same file can be imported back into the Urth workbench at urth.tep.one.</p>
+<p class="meta">Exported ${escapeHtml(dateLabel)} · ${folio.characters.length} character${folio.characters.length === 1 ? '' : 's'} · ${folio.languages.length} language${folio.languages.length === 1 ? '' : 's'}</p>
+<p class="intro">This file contains a readable copy and backup of the data. Open it offline, print it or publish it as a document. The same file can be imported back into the Urth tools at urth.tep.one.</p>
 </header>
 ${charactersHtml ? `<section class="part"><h2>Characters</h2>${charactersHtml}</section>` : ''}
 ${languagesHtml ? `<section class="part"><h2>Languages</h2>${languagesHtml}</section>` : ''}
 ${!charactersHtml && !languagesHtml ? '<p class="empty">This folio is empty.</p>' : ''}
 <footer class="folio-foot">
 <p>To restore: open <strong>urth.tep.one/tools/characters</strong> or <strong>urth.tep.one/tools/conlang-forge</strong>, choose “Restore or receive a folio” and select this file (or paste the restore code from a forum message).</p>
-<p>Everything in this file was made by its author in the Urth workbench. No AI model is used by the public workbench, and this file does not phone home.</p>
+<p>Everything in this file was made by its author in the Urth tools. This file is self-contained and does not send data anywhere.</p>
 </footer>
 </main>
 <script id="urth-folio-data" type="application/json">${safeJson}</script>

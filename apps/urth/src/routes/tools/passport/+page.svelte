@@ -138,8 +138,8 @@
 </script>
 
 <Seo
-	title="Urth Passport — a starting sheet for Urth"
-	description="Five questions that point to places and roles in Urth. No signup, no nation required."
+	title="Urth Passport"
+	description="Five questions that suggest places to read about and roles to try in Urth. No signup or nation required."
 	url="https://urth.tep.one/tools/passport"
 />
 
@@ -150,11 +150,10 @@
 			<div class="narrow">
 				<header class="page-head">
 					<span class="small-caps">Urth Passport · Starting sheet</span>
-					<h1 class="display-title">Find somewhere to start.</h1>
+					<h1 class="display-title">Urth Passport</h1>
 					<p class="lede">
-						Urth is large and old, and it can be hard to know where to look first. This sheet asks
-						five questions about what you enjoy, then points to three places to read about and
-						three roles to try. It is a starting point, not a test.
+						Five questions about what you enjoy, then three places to read about and three roles
+						to try. Results are suggestions, not a test or a rule.
 					</p>
 				</header>
 
@@ -260,10 +259,10 @@
 			<div class="narrow">
 				<header class="page-head result-head">
 					<span class="small-caps">Urth Passport · Result</span>
-					<h1 class="display-title">Your starting sheet.</h1>
+					<h1 class="display-title">Your result</h1>
 					<p class="lede">
-						Three places worth reading first, three ways to step in, and some first steps. Nothing
-						here obliges you to join, claim, or write anything.
+						Three places to read about, three roles to try and some first steps. Nothing here
+						obliges you to join, claim or write anything.
 					</p>
 					{#if startedFromLink}
 						<p class="linked-note">Loaded from a shared link. Take the sheet again to change your answers.</p>
@@ -385,9 +384,9 @@
 				</section>
 
 				<p class="footnote">
-					Urth Passport is a keepsake and orientation sheet, not an official document, map claim, or
+					Urth Passport is a keepsake and orientation sheet, not an official document, map claim or
 					canon ruling. Descriptions come from public TEPwiki pages linked above. The sheet runs
-					entirely in your browser and calls no AI model or external API.
+					entirely in your browser.
 				</p>
 			</div>
 		</section>
