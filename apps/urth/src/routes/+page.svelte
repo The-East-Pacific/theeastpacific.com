@@ -8,12 +8,7 @@
 	title="Urth — Tools and gazetteer"
 	description="Tools and a gazetteer for the world of Urth, a TEP community."
 	url="https://urth.tep.one/"
-	noindex={true}
 />
-
-<div class="notice-bar">
-	Preview edition · not official canon · <a href="/how-it-works">About these tools and how they work</a>
-</div>
 
 <UrthHeader active="/" />
 
@@ -33,6 +28,8 @@
 					<a href="/passport">Take the Urth Passport</a>
 					<span>·</span>
 					<a href="/snapshot">Make a Snapshot card</a>
+					<span>·</span>
+					<a href="/snapshot/check">Check a TEPwiki page</a>
 					<span>·</span>
 					<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Open Urth Atlas ↗</a>
 				</p>
@@ -59,7 +56,6 @@
 					<li>
 						<div class="toc-head">
 							<h3><a href="/passport">Urth Passport</a></h3>
-							<span class="small-caps status-live">Available now</span>
 						</div>
 						<p>
 							A five-question starting sheet for new members. It suggests three places to read
@@ -69,23 +65,20 @@
 					</li>
 					<li>
 						<div class="toc-head">
-							<h3><a href="/snapshot">Urth Snapshot — info cards</a></h3>
-							<span class="small-caps status-live">Available now</span>
+							<h3><a href="/snapshot">Urth Snapshot</a></h3>
 						</div>
 						<p>
-							Make a small info card for a nation or territory from the pilot dataset — sized for
-							a forum signature or a profile card. Download the PNG straight from your browser.
+							Make a small info card for a nation or territory, sized for a forum signature or a
+							profile. Download the PNG straight from your browser.
 						</p>
 					</li>
 					<li>
 						<div class="toc-head">
-							<h3><a href="/snapshot/review">Snapshot Review — pilot 01</a></h3>
-							<span class="small-caps">Awaiting review</span>
+							<h3><a href="/snapshot/check">Snapshot Check</a></h3>
 						</div>
 						<p>
-							The review layer behind the cards: eight TEPwiki pages, every snapshot value beside
-							its raw infobox value, and open questions collected for a volunteer rather than
-							silently corrected.
+							Paste a TEPwiki article link to read its infobox facts and run basic sanity checks on
+							the numbers. Every result links back to the revision it came from.
 						</p>
 					</li>
 					<li>
@@ -133,9 +126,8 @@
 				<div class="margin-note">
 					<h3>What this is not</h3>
 					<p>
-						Not an official map, not TEPwiki, and not a ruling on canon. Urth Snapshot cards use
-						unreviewed pilot data; Snapshot Review is where it is being checked. Everything here is
-						a password-protected preview.
+						Not an official map, not TEPwiki, and not a ruling on canon. Snapshot cards are generated
+						from public TEPwiki infoboxes; Snapshot Check flags numbers that look inconsistent.
 					</p>
 				</div>
 				<div class="margin-note">
@@ -157,14 +149,15 @@
 				<h2 class="section-title">Notes on this edition</h2>
 				<ul class="plain-list">
 					<li>
-						<strong>No AI model runs in the current tools.</strong> Passport matching and Snapshot
-						parsing are plain, deterministic code. A model-assisted fallback for messy wiki text is
-						planned for later, behind human review; it is not in use.
+						<strong>No AI model runs in the current tools.</strong> Passport matching, card drawing,
+						Snapshot Check and TEPwiki lookups are plain deterministic code. A model-assisted
+						fallback for messy wiki text is planned for later, behind human review; it is not in
+						use.
 					</li>
 					<li>
-						<strong>Snapshot data is unreviewed.</strong> The pilot is waiting on a volunteer to
-						check each page against its linked revision. Nothing is auto-corrected, and fields with
-						open high or medium flags are hidden from cards. <a href="/snapshot/review">Snapshot Review</a>.
+						<strong>Snapshot Check flags, it does not rewrite.</strong> It reads one public TEPwiki
+						revision and checks the numbers. Nothing is auto-corrected, and fields with high or
+						medium flags are left off Urth Snapshot cards.
 					</li>
 					<li>
 						<strong>Urth is its own TEP community.</strong> It began in The East Pacific roleplay
@@ -176,7 +169,8 @@
 				<span class="small-caps">Colophon</span>
 				<p>
 					Built with SvelteKit and Cloudflare. Type: Climate Crisis, League Spartan and Sora;
-					colours from the official TEP brand guide. The political map is from UrthMaps.
+					colours from the official TEP brand guide. The political map is from UrthMaps. All tools
+					are public; no account is needed.
 				</p>
 				<p><a class="text-link" href="/how-it-works">How these tools work →</a></p>
 			</div>

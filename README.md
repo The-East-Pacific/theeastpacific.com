@@ -8,7 +8,7 @@ SvelteKit monorepo for TEP's main websites.
 - `apps/portal` - tep.one (TEP Hub)
 - `apps/network` - tep.network (Tep Network)
 - `apps/ledger` - ledger.theeastpacific.com (public Discord archive)
-- `apps/urth` - urth.tep.one (Urth Passport + Urth Snapshot pilot preview, password-gated)
+- `apps/urth` - urth.tep.one (Urth Passport, Urth Snapshot cards and Snapshot Check)
 - `packages/ui` - shared colors, fonts and site components
 
 Brand colors and typography: https://tep.one/brand
@@ -38,20 +38,24 @@ cd apps/urth && npm run build && npx wrangler deploy
 
 Worker names and domain routes are in each app's `wrangler.jsonc`.
 
-### Urth preview gate
+### Urth Worker and Snapshot Check
 
-`apps/urth` (urth.tep.one) is password-protected while in development. The Worker in
-`apps/urth/worker/index.js` runs before every request and checks the `SITE_PASSWORD`
-Worker secret (set with `npx wrangler secret put SITE_PASSWORD` from `apps/urth`, or
-through the `URTH_SITE_PASSWORD` GitHub Actions secret used by `Deploy Urth`). The
-gate fails closed if the secret is missing. Rotating the password invalidates all
-existing preview sessions.
+`apps/urth` (urth.tep.one) is public and has no password gate. Its Worker in
+`apps/urth/worker/index.js` exposes one API route:
+
+- `GET /api/check?url=<TEPwiki article link or title>` — fetches the current public
+  revision from the TEPwiki API and returns raw wikitext plus revision metadata.
+  Only `tep.wiki` / `www.tep.wiki` article links are accepted; the Worker never
+  fetches arbitrary URLs and does not store requests. The browser parses the
+  infobox and runs the checks in `src/lib/checker.ts`.
+
+All other requests are served from the static build via the `ASSETS` binding.
 
 To publish `urth.tep.one`, the `Deploy Urth` workflow needs `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` repository secrets for the TEP Cloudflare account that owns the
-`tep.one` zone, in addition to `URTH_SITE_PASSWORD`. Without them the workflow builds
-the app and skips the deploy with a warning. The Worker config uses a Cloudflare
-Custom Domain route (`urth.tep.one`) so DNS and the certificate are created on deploy.
+`tep.one` zone. Without them the workflow builds the app and skips the deploy with a
+warning. The Worker config uses a Cloudflare Custom Domain route (`urth.tep.one`) so
+DNS and the certificate are created on deploy.
 
 ## Content
 

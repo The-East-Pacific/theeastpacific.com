@@ -1,313 +1,170 @@
 /**
- * Urth preview gate.
+ * Urth site Worker.
  *
- * The site is a static SvelteKit build served through the ASSETS binding.
- * While the tools are in development, this Worker runs before every request
- * and requires a shared password (Cloudflare secret SITE_PASSWORD).
+ * - GET /api/check?url=<TEPwiki article link or title>
+ *     Fetches the current public page revision from TEPwiki and returns the
+ *     raw wikitext + metadata for the browser-side Snapshot Check parser.
+ *     Only tep.wiki is contacted; this endpoint never fetches arbitrary URLs.
+ * - Everything else is served from the static build via the ASSETS binding.
  *
- * - Password is never stored in the repo or in the built assets.
- * - Sessions are stateless HMAC-signed cookies; rotating SITE_PASSWORD
- *   invalidates every existing session.
- * - Fails closed if SITE_PASSWORD is missing.
+ * No password gate and no request-body logging.
  */
 
-const COOKIE_NAME = 'urth_preview';
-const SESSION_SECONDS = 7 * 24 * 60 * 60; // 7 days
-const encoder = new TextEncoder();
+const WIKI_HOSTS = new Set(['tep.wiki', 'www.tep.wiki']);
+const WIKI_API = 'https://tep.wiki/w/api.php';
+const BLOCKED_NAMESPACE =
+	/^(special|file|image|media|category|user|user talk|talk|template|template talk|help|help talk|mediawiki|mediawiki talk|module|module talk|draft|draft talk|forum|forum talk):/i;
 
-function base64url(bytes) {
-	let binary = '';
-	for (const byte of bytes) binary += String.fromCharCode(byte);
-	return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
-}
-
-function escapeHtml(value) {
-	return String(value)
-		.replaceAll('&', '&amp;')
-		.replaceAll('<', '&lt;')
-		.replaceAll('>', '&gt;')
-		.replaceAll('"', '&quot;')
-		.replaceAll("'", '&#39;');
-}
-
-function securityHeaders(extra = {}) {
-	return {
-		'X-Robots-Tag': 'noindex, nofollow',
-		'X-Content-Type-Options': 'nosniff',
-		'X-Frame-Options': 'DENY',
-		'Referrer-Policy': 'no-referrer',
-		...extra
-	};
-}
-
-function timingSafeEqual(a, b) {
-	const left = encoder.encode(a);
-	const right = encoder.encode(b);
-	if (left.length !== right.length) return false;
-	let diff = 0;
-	for (let i = 0; i < left.length; i += 1) diff |= left[i] ^ right[i];
-	return diff === 0;
-}
-
-async function passwordMatches(input, expected) {
-	// Hash both sides first so the comparison does not depend on the password length.
-	const [a, b] = await Promise.all([
-		crypto.subtle.digest('SHA-256', encoder.encode(String(input ?? ''))),
-		crypto.subtle.digest('SHA-256', encoder.encode(String(expected ?? '')))
-	]);
-	const left = new Uint8Array(a);
-	const right = new Uint8Array(b);
-	let diff = 0;
-	for (let i = 0; i < left.length; i += 1) diff |= left[i] ^ right[i];
-	return diff === 0;
-}
-
-async function signSession(expiry, secret) {
-	const key = await crypto.subtle.importKey(
-		'raw',
-		encoder.encode(secret),
-		{ name: 'HMAC', hash: 'SHA-256' },
-		false,
-		['sign']
-	);
-	const signature = await crypto.subtle.sign(
-		'HMAC',
-		key,
-		encoder.encode(`urth-preview-session:v1:${expiry}`)
-	);
-	return `${expiry}.${base64url(new Uint8Array(signature))}`;
-}
-
-function readCookie(request, name) {
-	const header = request.headers.get('Cookie') || '';
-	for (const part of header.split(';')) {
-		const index = part.indexOf('=');
-		if (index === -1) continue;
-		if (part.slice(0, index).trim() === name) return part.slice(index + 1).trim();
-	}
-	return null;
-}
-
-async function isAuthenticated(request, secret) {
-	const token = readCookie(request, COOKIE_NAME);
-	if (!token) return false;
-	const dot = token.indexOf('.');
-	if (dot === -1) return false;
-	const expiryRaw = token.slice(0, dot);
-	const expiry = Number(expiryRaw);
-	if (!Number.isFinite(expiry) || expiry < Math.floor(Date.now() / 1000)) return false;
-	const expected = await signSession(expiry, secret);
-	return timingSafeEqual(token, expected);
-}
-
-function cookieHeader(value, request, maxAge) {
-	const secure = new URL(request.url).protocol === 'https:' ? 'Secure; ' : '';
-	return `${COOKIE_NAME}=${value}; Path=/; HttpOnly; ${secure}SameSite=Lax; Max-Age=${maxAge}`;
-}
-
-function redirect(location, extraHeaders = {}) {
-	return new Response(null, {
-		status: 303,
-		headers: securityHeaders({ Location: location, 'Cache-Control': 'no-store', ...extraHeaders })
-	});
-}
-
-function sanitizeNext(value) {
-	if (typeof value !== 'string') return '/';
-	if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/';
-	if (/[\r\n]/.test(value)) return '/';
-	if (value.startsWith('/__auth') || value.startsWith('/__logout')) return '/';
-	return value;
-}
-
-function loginPage({ status = 401, error = '', next = '/', disabled = false }) {
-	const form = disabled
-		? '<div class="notice">The preview gate is not configured yet. A maintainer needs to set the <code>SITE_PASSWORD</code> secret for this Worker.</div>'
-		: `
-		<form method="POST" action="/__auth" autocomplete="off">
-			<input type="hidden" name="next" value="${escapeHtml(next)}" />
-			<label for="preview-password">Preview password</label>
-			<div class="row">
-				<input id="preview-password" name="password" type="password" required autofocus autocomplete="current-password" placeholder="Enter the shared password" />
-				<button type="submit">Enter</button>
-			</div>
-		</form>
-		${error ? `<p class="error" role="alert">${escapeHtml(error)}</p>` : ''}`;
-
-	const html = `<!doctype html>
-<html lang="en">
-<head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="robots" content="noindex, nofollow" />
-	<title>Urth — Private preview</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=League+Spartan:wght@700;800;900&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-	<style>
-		/* Official TEP brand palette: Jewel #1A6F34, Ripe Lemon #F5E423, Sea Nymph #6EA7A1, Thunder #281F24, Desert Storm #F2F2F0. */
-		:root { color-scheme: light; }
-		* { box-sizing: border-box; }
-		body {
-			margin: 0;
-			min-height: 100vh;
-			display: grid;
-			place-items: center;
-			padding: 24px;
-			background: #f2f2f0;
-			color: #281f24;
-			font-family: "Sora", "Segoe UI", system-ui, sans-serif;
-		}
-		.card {
-			width: min(100%, 420px);
-			padding: 24px 24px 20px;
-			border: 1px solid #dcdad4;
-			border-top: 4px solid #1a6f34;
-			background: #fff;
-		}
-		.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
-		.seal {
-			display: grid; place-items: center; width: 34px; height: 34px;
-			border: 1px solid #1a6f34; color: #1a6f34; font-family: "Climate Crisis", "League Spartan", sans-serif;
-			font-weight: 400; font-size: 12px; line-height: 1;
-		}
-		.brand strong { display: block; font-family: "Climate Crisis", "League Spartan", sans-serif; font-weight: 400; font-size: 24px; line-height: 0.85; letter-spacing: 0; }
-		.brand span { display: block; margin-top: 3px; font-size: 9.5px; color: #6d6469; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
-		h1 { margin: 0 0 8px; font-family: "League Spartan", "Segoe UI", sans-serif; font-weight: 900; font-size: 28px; line-height: 0.98; letter-spacing: -0.025em; }
-		p { margin: 0 0 17px; color: #6d6469; font-size: 12.5px; line-height: 1.68; }
-		label { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #6d6469; }
-		.row { display: flex; gap: 7px; }
-		input[type="password"] {
-			flex: 1; min-width: 0; height: 38px; padding: 0 10px; border-radius: 2px;
-			border: 1px solid #dcdad4; background: #fff; color: #281f24; font: inherit; font-size: 13px;
-		}
-		input[type="password"]::placeholder { color: #6d6469; opacity: 0.75; }
-		input[type="password"]:focus { outline: 2px solid #1a6f34; outline-offset: 1px; }
-		button {
-			height: 38px; padding: 0 16px; border: 0; border-radius: 2px; background: #f5e423; color: #281f24;
-			font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
-		}
-		button:hover { background: #ffe94f; }
-		.error { margin: 11px 0 0; padding: 7px 9px; border-left: 3px solid #1a6f34; background: #f2f2f0; color: #281f24; font-size: 12px; font-weight: 600; }
-		.notice { padding: 10px 11px; border: 1px solid #dcdad4; border-left: 3px solid #1a6f34; background: #f2f2f0; color: #6d6469; font-size: 12px; line-height: 1.6; }
-		code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; color: #281f24; }
-		.foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 12px; border-top: 1px solid #dcdad4; color: #6d6469; font-size: 10.5px; line-height: 1.5; }
-		.foot a { color: #1a6f34; text-decoration: underline; text-underline-offset: 2px; }
-	</style>
-</head>
-<body>
-	<main class="card">
-		<div class="brand">
-			<div class="seal" aria-hidden="true">U</div>
-			<div>
-				<strong>Urth</strong>
-				<span>A TEP community</span>
-			</div>
-		</div>
-		<h1>Private preview</h1>
-		<p>Urth’s tools are in a password-protected preview while the first pilot is under review. Enter the preview password to continue.</p>
-		${form}
-		<div class="foot">
-			<span>Private development preview · not official canon</span>
-			<a href="https://tep.one">tep.one ↗</a>
-		</div>
-	</main>
-</body>
-</html>`;
-
-	return new Response(html, {
+function json(data, status = 200) {
+	return new Response(JSON.stringify(data), {
 		status,
-		headers: securityHeaders({
-			'Content-Type': 'text/html; charset=utf-8',
-			'Cache-Control': 'no-store'
-		})
+		headers: {
+			'Content-Type': 'application/json; charset=utf-8',
+			'Cache-Control': 'no-store',
+			'X-Content-Type-Options': 'nosniff',
+			'Referrer-Policy': 'strict-origin-when-cross-origin'
+		}
 	});
 }
 
-async function handleAuth(request, env, url) {
-	if (url.pathname === '/__logout') {
-		return redirect('/', {
-			'Set-Cookie': cookieHeader('', request, 0)
-		});
+function parseWikiTarget(input) {
+	if (!input || typeof input !== 'string' || !input.trim()) {
+		return { error: 'Paste a TEPwiki article link.' };
 	}
+	const raw = input.trim();
+	if (raw.length > 600) return { error: 'That link is too long.' };
 
-	if (url.pathname === '/__auth' && request.method === 'GET') {
-		if (await isAuthenticated(request, env.SITE_PASSWORD)) return redirect('/');
-		return loginPage({ status: 200, next: '/' });
-	}
+	let title = raw;
+	const looksLikeLink = /^https?:\/\//i.test(raw) || /^(www\.)?tep\.wiki\//i.test(raw);
 
-	if (url.pathname === '/__auth' && request.method === 'POST') {
-		let form;
+	if (looksLikeLink) {
+		let parsed;
 		try {
-			form = await request.formData();
+			parsed = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
 		} catch {
-			return loginPage({ status: 400, error: 'Could not read that request. Please try again.', next: '/' });
+			return { error: 'That does not look like a valid link.' };
 		}
-		const password = form.get('password');
-		const next = sanitizeNext(form.get('next'));
-		if (typeof password === 'string' && (await passwordMatches(password, env.SITE_PASSWORD))) {
-			const expiry = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
-			const token = await signSession(expiry, env.SITE_PASSWORD);
-			return redirect(next, {
-				'Set-Cookie': cookieHeader(token, request, SESSION_SECONDS)
-			});
+		if (!WIKI_HOSTS.has(parsed.hostname.toLowerCase())) {
+			return { error: 'Only TEPwiki links (tep.wiki) are supported.' };
 		}
-		return loginPage({
-			status: 401,
-			error: 'That password did not match. Please try again.',
-			next
-		});
+		const match = parsed.pathname.match(/^\/wiki\/(.+)$/);
+		if (match) {
+			try {
+				title = decodeURIComponent(match[1]);
+			} catch {
+				return { error: 'The page title in that link could not be read.' };
+			}
+		} else if (/^\/w\/index\.php$/i.test(parsed.pathname) && parsed.searchParams.get('title')) {
+			title = parsed.searchParams.get('title');
+		} else {
+			return { error: 'Use an article link like https://tep.wiki/wiki/Free_Pax_States.' };
+		}
 	}
 
-	return new Response('Method not allowed', {
-		status: 405,
-		headers: securityHeaders({ 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, POST' })
+	title = title.replaceAll('_', ' ').replace(/\s+/g, ' ').trim();
+	if (!title) return { error: 'Paste a TEPwiki article link.' };
+	if (title.length > 200) return { error: 'That page title is too long.' };
+	if (BLOCKED_NAMESPACE.test(title)) {
+		return { error: 'Only article pages can be checked (not talk, user, file, template or special pages).' };
+	}
+	if (/[<>\[\]{}|#]/.test(title)) {
+		return { error: 'That page title contains characters that cannot be checked.' };
+	}
+	return { title };
+}
+
+async function handleCheck(request, url) {
+	if (request.method !== 'GET') {
+		return json({ ok: false, error: 'method_not_allowed', message: 'Use GET for /api/check.' }, 405);
+	}
+	const input = url.searchParams.get('url') ?? url.searchParams.get('title') ?? '';
+	const target = parseWikiTarget(input);
+	if (target.error) {
+		return json({ ok: false, error: 'invalid_input', message: target.error }, 400);
+	}
+
+	const apiUrl = new URL(WIKI_API);
+	apiUrl.search = new URLSearchParams({
+		action: 'query',
+		prop: 'revisions',
+		rvprop: 'ids|timestamp|content',
+		rvslots: 'main',
+		titles: target.title,
+		format: 'json',
+		formatversion: '2',
+		redirects: '1'
+	}).toString();
+
+	let upstream;
+	try {
+		upstream = await fetch(apiUrl.toString(), {
+			headers: { 'User-Agent': 'UrthSnapshotCheck/1.0 (TEP community wiki checker)' },
+			signal: AbortSignal.timeout(15000)
+		});
+	} catch {
+		return json(
+			{ ok: false, error: 'wiki_unreachable', message: 'Could not reach TEPwiki right now. Try again in a moment.' },
+			502
+		);
+	}
+	if (!upstream.ok) {
+		return json(
+			{
+				ok: false,
+				error: 'wiki_unavailable',
+				message: `TEPwiki returned an error (${upstream.status}). Try again in a moment.`
+			},
+			502
+		);
+	}
+
+	let data;
+	try {
+		data = await upstream.json();
+	} catch {
+		return json({ ok: false, error: 'bad_response', message: 'TEPwiki sent an unreadable response.' }, 502);
+	}
+
+	const page = data?.query?.pages?.[0];
+	if (!page || page.missing !== undefined || !Array.isArray(page.revisions) || page.revisions.length === 0) {
+		return json(
+			{ ok: false, error: 'not_found', message: `No TEPwiki article found for “${target.title}”.` },
+			404
+		);
+	}
+
+	const revision = page.revisions[0];
+	const title = page.title;
+	const wikiUrl = `https://tep.wiki/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
+	const revisionUrl = `https://tep.wiki/index.php?${new URLSearchParams({
+		title,
+		oldid: String(revision.revid)
+	}).toString()}`;
+
+	return json({
+		ok: true,
+		title,
+		pageid: page.pageid,
+		revid: revision.revid,
+		timestamp: revision.timestamp,
+		wikitext: revision.slots?.main?.content ?? '',
+		wikiUrl,
+		revisionUrl
 	});
 }
 
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
-		const secret = env.SITE_PASSWORD;
-
-		if (!secret) {
-			return loginPage({
-				status: 503,
-				disabled: true,
-				next: url.pathname
-			});
-		}
-
-		if (url.pathname === '/__auth' || url.pathname === '/__logout') {
-			return handleAuth(request, env, url);
-		}
-
-		if (!(await isAuthenticated(request, secret))) {
-			if (request.method !== 'GET' && request.method !== 'HEAD') {
-				return new Response('Authentication required', {
-					status: 401,
-					headers: securityHeaders({
-						'Content-Type': 'text/plain; charset=utf-8',
-						'Cache-Control': 'no-store'
-					})
-				});
-			}
-			return loginPage({
-				status: 401,
-				next: url.pathname + url.search
-			});
+		if (url.pathname === '/api/check') {
+			return handleCheck(request, url);
 		}
 
 		const upstream = await env.ASSETS.fetch(request);
 		const response = new Response(upstream.body, upstream);
-		response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 		response.headers.set('X-Content-Type-Options', 'nosniff');
 		response.headers.set('X-Frame-Options', 'DENY');
-		response.headers.set('Referrer-Policy', 'no-referrer');
-		const contentType = response.headers.get('Content-Type') || '';
-		if (contentType.includes('text/html')) {
-			response.headers.set('Cache-Control', 'private, no-store');
-		}
+		response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 		return response;
 	}
 };

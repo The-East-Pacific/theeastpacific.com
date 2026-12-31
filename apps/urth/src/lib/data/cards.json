@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-30",
-  "note": "Pilot data from public TEPwiki pages; not yet reviewed.",
+  "note": "Public TEPwiki data; fields with high or medium Snapshot Check flags are omitted.",
   "entities": [
     {
       "id": "free_pax_states",
@@ -35,7 +35,7 @@
         }
       ],
       "omittedNotes": [
-        "A GDP figure is under review and hidden until checked."
+        "A GDP figure was flagged by Snapshot Check and is hidden."
       ],
       "available": true,
       "wikiTitle": "Free Pax States",
@@ -80,7 +80,7 @@
         }
       ],
       "omittedNotes": [
-        "A GDP figure is under review and hidden until checked."
+        "A GDP figure was flagged by Snapshot Check and is hidden."
       ],
       "available": true,
       "wikiTitle": "Packilvania",
@@ -242,7 +242,7 @@
         }
       ],
       "omittedNotes": [
-        "Population under review; hidden until checked."
+        "Population was flagged by Snapshot Check and is hidden."
       ],
       "available": true,
       "wikiTitle": "Kuter Kebir",

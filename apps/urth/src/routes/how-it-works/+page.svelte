@@ -6,32 +6,27 @@
 
 <Seo
 	title="How these tools work — Urth"
-	description="Sources, review, privacy and the role of AI in Urth’s community tools."
+	description="Sources, checks, privacy and the role of AI in Urth’s community tools."
 	url="https://urth.tep.one/how-it-works"
-	noindex={true}
 />
-
-<div class="notice-bar">
-	Preview edition · not official canon · <a href="/">Back to the gazetteer</a>
-</div>
 
 <UrthHeader active="/how-it-works" />
 
 <main class="article">
 	<div class="narrow">
 		<header class="article-head">
-			<span class="small-caps">Notes · Edition 01</span>
+			<span class="small-caps">Notes</span>
 			<h1 class="display-title">How these tools work</h1>
 			<p class="lede">
 				Urth has twenty years of maps, wiki pages and history, and a community with good reason to be
-				wary of AI. These are the rules the tools are built on: public sources, visible review, and a
-				small enough footprint that anyone can check the work.
+				wary of AI. These are the rules the tools are built on: public sources, visible checks, and a
+				small enough footprint that anyone can see the work.
 			</p>
 		</header>
 
 		<section>
-			<h2 class="section-title">1. Ground rules</h2>
-			<ol class="rules">
+			<h2 class="section-title">Ground rules</h2>
+			<ul class="rules">
 				<li>
 					<strong>Public sources only.</strong> The tools read public TEPwiki pages and Urth Atlas /
 					UrthMaps. They do not read Discord messages, the community Ledger, forum roleplay prose,
@@ -44,13 +39,12 @@
 					logging.
 				</li>
 				<li>
-					<strong>Flag, never silently rewrite.</strong> Arithmetic and format checks raise review
-					questions. The raw wiki value stays visible, nothing is auto-corrected, and reviewer
-					decisions are tied to the revision they checked.
+					<strong>Flag, never silently rewrite.</strong> Arithmetic and format checks raise questions
+					about a page; the raw wiki value stays visible and nothing is auto-corrected.
 				</li>
 				<li>
-					<strong>People own canon.</strong> Urth Snapshot is a reference, not an authority.
-					Cartographers decide claims, wiki editors and volunteers decide accuracy, and no output is
+					<strong>People own canon.</strong> Urth Snapshot and Snapshot Check are references, not
+					authorities. Cartographers decide claims, wiki editors decide accuracy, and no output is
 					official canon because a tool produced it.
 				</li>
 				<li>
@@ -58,14 +52,14 @@
 					voices, constitutions or history for members.
 				</li>
 				<li>
-					<strong>Works with the model switched off.</strong> Urth Passport and the Snapshot pilot
-					are deterministic code and call no language model at all.
+					<strong>Works with the model switched off.</strong> Urth Passport, Urth Snapshot and
+					Snapshot Check are deterministic code and call no language model at all.
 				</li>
-			</ol>
+			</ul>
 		</section>
 
 		<section>
-			<h2 class="section-title">2. What exists now</h2>
+			<h2 class="section-title">What exists now</h2>
 			<table class="status-table">
 				<thead>
 					<tr>
@@ -77,7 +71,7 @@
 				<tbody>
 					<tr>
 						<td><a class="text-link" href="/passport">Urth Passport</a></td>
-						<td>Available now</td>
+						<td>Available</td>
 						<td>
 							Five-question quiz. Suggests three places and three roles. Runs entirely in the
 							browser; no account, no writing, no AI model.
@@ -85,20 +79,19 @@
 					</tr>
 					<tr>
 						<td><a class="text-link" href="/snapshot">Urth Snapshot</a></td>
-						<td>Available now</td>
+						<td>Available</td>
 						<td>
 							Downloadable info cards for nations and territories, sized for forum signatures or
-							profiles. Draws from the eight-page pilot dataset; fields with open high or medium
-							review flags are hidden until checked.
+							profiles. Draws from eight TEPwiki pages; fields with high or medium Snapshot Check
+							flags are left off the card.
 						</td>
 					</tr>
 					<tr>
-						<td><a class="text-link" href="/snapshot/review">Snapshot Review</a></td>
-						<td>Pilot, awaiting review</td>
+						<td><a class="text-link" href="/snapshot/check">Snapshot Check</a></td>
+						<td>Available</td>
 						<td>
-							The review layer behind the cards: raw infobox values beside extracted values, with
-							arithmetic and format questions collected for a volunteer. Unreviewed; not approved
-							canon.
+							Paste a TEPwiki article link to read the current infobox facts and run basic sanity
+							checks on the numbers. No storage; flags are questions to check, not verdicts.
 						</td>
 					</tr>
 					<tr>
@@ -131,35 +124,36 @@
 		</section>
 
 		<section>
-			<h2 class="section-title">3. Where a model fits, and where it does not</h2>
+			<h2 class="section-title">Where a model fits, and where it does not</h2>
 			<p>
 				The current tools use no AI model. That is the baseline. The intended model-assisted work is
 				narrow, backstage and reviewable:
 			</p>
 			<ul class="plain-list">
 				<li>
-					<strong>Current Snapshot cards and Review pilot:</strong> deterministic parsing, drawing
-					and arithmetic checks only. The cards are rendered locally in your browser on a canvas.
+					<strong>Current tools:</strong> deterministic parsing, drawing and arithmetic checks only.
+					Cards are rendered locally in your browser; Snapshot Check reads one public TEPwiki
+					revision and checks it in your browser.
 				</li>
 				<li>
 					<strong>Possible later fallback:</strong> a small self-hosted model may help read
 					irregular wiki text that plain parsing cannot handle. It would return a value only with
-					the exact source text it came from; code would verify the quote, and a volunteer would
-					approve the result before it counts as reviewed.
+					the exact source text it came from, and code would verify the quote before anything used
+					it.
 				</li>
 				<li>
 					<strong>No member writing or Discord data:</strong> public TEPwiki text only, on
 					infrastructure we control, with no training and no retention of request payloads.
 				</li>
 				<li>
-					<strong>Community consent first:</strong> this is a private preview. Any model-assisted
-					feature will be disclosed here and in the tool before it appears.
+					<strong>Community consent first:</strong> any model-assisted feature will be disclosed
+					here and in the tool before it appears. Nothing is added silently.
 				</li>
 			</ul>
 		</section>
 
 		<section>
-			<h2 class="section-title">4. What these tools do not do</h2>
+			<h2 class="section-title">What these tools do not do</h2>
 			<ul class="plain-list">
 				<li><strong>No archive scraping.</strong> No Ledger, Discord channels or forum roleplay threads.</li>
 				<li><strong>No automatic canon.</strong> No tool edits TEPwiki, approves a map claim, or changes a nation’s wiki page.</li>
@@ -170,14 +164,16 @@
 
 		<footer class="article-foot">
 			<p>
-				This site is password-protected while the tools are in development. Pilot values are
-				unreviewed. If you have a correction or a concern, tell a maintainer; that is the point of
-				opening it early.
+				Urth’s tools are public and need no account. Snapshot Check reads current public TEPwiki
+				revisions; Urth Snapshot cards and checks flag inconsistencies without changing source data.
+				If you have a correction or a concern, tell a maintainer.
 			</p>
 			<p>
 				<a class="text-link" href="/passport">Take the Urth Passport →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/snapshot">Make a Snapshot card →</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/snapshot/check">Check a TEPwiki page →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/">Back to the gazetteer</a>
 			</p>
@@ -220,30 +216,20 @@
 	}
 
 	.rules {
-		margin: 12px 0 0;
-		padding: 0;
-		list-style: none;
-		counter-reset: rule;
-	}
-
-	.rules li {
-		position: relative;
-		margin: 0;
-		padding: 0 0 11px 26px;
+		margin: 10px 0 0;
+		padding-left: 1.2rem;
 		color: var(--muted);
 		font-size: 13.5px;
 		line-height: 1.7;
-		counter-increment: rule;
 	}
 
-	.rules li::before {
-		content: counter(rule) '.';
-		position: absolute;
-		left: 0;
-		top: 0;
+	.rules li {
+		margin: 0;
+		padding: 0 0 8px;
+	}
+
+	.rules li::marker {
 		color: var(--green);
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 	}
 
 	.rules li:last-child {

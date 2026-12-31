@@ -8,7 +8,7 @@
 		{ href: '/', label: 'Home' },
 		{ href: '/passport', label: 'Passport' },
 		{ href: '/snapshot', label: 'Snapshot' },
-		{ href: '/snapshot/review', label: 'Review' },
+		{ href: '/snapshot/check', label: 'Check' },
 		{ href: '/how-it-works', label: 'How it works' }
 	];
 </script>
@@ -31,9 +31,6 @@
 
 		<div class="tools">
 			<a class="small-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas ↗</a>
-			<form method="POST" action="/__logout">
-				<button class="small-button" type="submit">Lock</button>
-			</form>
 			<a class="join-link" href={discordUrl}>Join Discord</a>
 			<button
 				class="menu-button"
@@ -80,9 +77,6 @@
 			{/each}
 			<a href="https://atlas.urthmaps.com" target="_blank" rel="noopener" onclick={() => (open = false)}>Urth Atlas ↗</a>
 			<a href={discordUrl} onclick={() => (open = false)}>Join Discord</a>
-			<form method="POST" action="/__logout" onsubmit={() => (open = false)}>
-				<button class="mobile-lock" type="submit">Lock preview</button>
-			</form>
 		</nav>
 	{/if}
 </header>
@@ -173,19 +167,11 @@
 		flex: 0 0 auto;
 	}
 
-	.small-link,
-	.small-button {
+	.small-link {
 		display: none;
 		color: var(--muted);
 		font-size: 11.5px;
 		font-weight: 600;
-	}
-
-	.small-button {
-		padding: 0;
-		border: 0;
-		background: transparent;
-		cursor: pointer;
 	}
 
 	.join-link {
@@ -202,30 +188,19 @@
 	}
 
 	@media (min-width: 760px) {
-		.small-link,
-		.small-button {
+		.small-link {
 			display: inline;
 		}
 
 		.join-link {
 			display: inline-flex;
 		}
-
-		.tools form {
-			display: block;
-		}
 	}
 
-	.small-link:hover,
-	.small-button:hover {
+	.small-link:hover {
 		color: var(--ink);
 		text-decoration: underline;
 		text-underline-offset: 3px;
-	}
-
-	.tools form {
-		display: none;
-		margin: 0;
 	}
 
 	.menu-button {
@@ -306,21 +281,5 @@
 
 	.mobile-links a.active {
 		color: var(--green);
-	}
-
-	.mobile-links form {
-		margin: 0;
-	}
-
-	.mobile-lock {
-		width: 100%;
-		padding: 10px var(--gutter);
-		border: 0;
-		border-bottom: 1px solid var(--line);
-		background: transparent;
-		color: var(--muted);
-		font-size: 12px;
-		text-align: left;
-		cursor: pointer;
 	}
 </style>

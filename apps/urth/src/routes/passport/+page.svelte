@@ -120,7 +120,7 @@
 	async function copyResult() {
 		if (!result || !completeAnswers) return;
 		const url = shareUrlFor(completeAnswers, window.location.origin, window.location.pathname);
-		const text = `${buildShareSummary(result)}\n${url}\n(Private preview — password required.)`;
+		const text = `${buildShareSummary(result)}\n${url}`;
 		try {
 			await copyText(text);
 			copied = true;
@@ -143,12 +143,7 @@
 	title="Urth Passport — a starting sheet for Urth"
 	description="Five questions that point to places and roles in Urth. No signup, no nation required."
 	url="https://urth.tep.one/passport"
-	noindex={true}
 />
-
-<div class="notice-bar">
-	Preview edition · Urth Passport runs in your browser · not an official document or canon ruling
-</div>
 
 <UrthHeader active="/passport" />
 
@@ -171,13 +166,13 @@
 						<span class="sheet-mark">Urth Passport</span>
 						<span class="small-caps">Five questions · about two minutes</span>
 					</div>
-					<ol class="sheet-preview">
-						<li><span>1</span>What pulls you into a world first?</li>
-						<li><span>2</span>Where do you feel most at home?</li>
-						<li><span>3</span>What pace sounds right?</li>
-						<li><span>4</span>What kind of role sounds most like you?</li>
-						<li><span>5</span>How do you want to arrive?</li>
-					</ol>
+					<ul class="sheet-preview">
+						<li>What pulls you into a world first?</li>
+						<li>Where do you feel most at home?</li>
+						<li>What pace sounds right?</li>
+						<li>What kind of role sounds most like you?</li>
+						<li>How do you want to arrive?</li>
+					</ul>
 					<p class="sheet-note">
 						No signup. No nation required. Nothing to write. Your answers and optional name stay in
 						this browser; shared links include only your choices.
@@ -207,7 +202,7 @@
 					</p>
 					<p>
 						<strong>Not sure you want a Passport yet?</strong>
-						<a class="text-link" href="/snapshot/review">Browse Snapshot Review</a> or
+						<a class="text-link" href="/snapshot/check">Check a TEPwiki page</a> or
 						<a class="text-link" href="/how-it-works">read how these tools work</a>.
 					</p>
 				</section>
@@ -318,8 +313,7 @@
 				</div>
 				{#if copied}
 					<p class="copy-note" role="status">
-						Copied. The link carries only your quiz choices, not your name. It still needs the
-						preview password while the site is gated.
+						Copied. The link carries only your quiz choices, not your name.
 					</p>
 				{/if}
 				{#if copyFailed}
@@ -462,21 +456,12 @@
 	}
 
 	.sheet-preview li {
-		display: flex;
-		gap: 10px;
 		padding: 5px 0;
 		border-bottom: 1px dotted var(--line);
 	}
 
 	.sheet-preview li:last-child {
 		border-bottom: 0;
-	}
-
-	.sheet-preview span {
-		flex: 0 0 16px;
-		color: var(--green);
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 	}
 
 	.sheet-note {
@@ -886,7 +871,6 @@
 	}
 
 	@media print {
-		:global(.notice-bar),
 		:global(header.masthead),
 		:global(footer.footer),
 		.name-field,

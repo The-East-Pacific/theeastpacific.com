@@ -295,7 +295,7 @@ function drawSignature(
 	if (facts.length === 0) {
 		drawFitted(
 			ctx,
-			'No usable pilot data for this page yet.',
+			'No usable infobox data on this page.',
 			22,
 			96,
 			W - 44,
@@ -315,7 +315,7 @@ function drawSignature(
 	ctx.stroke();
 	drawFitted(
 		ctx,
-		'Pilot data from public TEPwiki · awaiting Snapshot Review',
+		'Public TEPwiki data · Snapshot Check',
 		22,
 		H - 12,
 		330,
@@ -376,7 +376,7 @@ function drawProfile(
 		drawFact(ctx, fact.label, fact.value, colX[col], top + row * rowStep, colWidth, 13);
 	});
 	if (facts.length === 0) {
-		drawFitted(ctx, 'No usable pilot data for this page yet.', pad, top + 4, W - pad * 2, 13, 10, 500, FONT_BODY, COLORS.muted);
+		drawFitted(ctx, 'No usable infobox data on this page.', pad, top + 4, W - pad * 2, 13, 10, 500, FONT_BODY, COLORS.muted);
 	}
 
 	// Review notes.
@@ -393,7 +393,7 @@ function drawProfile(
 	} else {
 		drawWrapped(
 			ctx,
-			'Figures come from the pilot dataset. Nothing on this card is approved canon until Snapshot Review is complete.',
+			'Figures come from the public TEPwiki infobox. Snapshot Check flags are applied before a card is made.',
 			pad,
 			noteTop + 4,
 			W - pad * 2,
@@ -413,7 +413,7 @@ function drawProfile(
 	drawSmallCaps(ctx, 'Urth · A TEP community', pad, footY + 20, { size: 8, spacing: 1.1, color: COLORS.muted });
 	drawFitted(
 		ctx,
-		'Pilot data from public TEPwiki · not an official document',
+		'Public TEPwiki data · not an official document',
 		pad,
 		footY + 36,
 		W - pad * 2 - 86,

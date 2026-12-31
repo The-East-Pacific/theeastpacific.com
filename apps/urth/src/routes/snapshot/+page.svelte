@@ -95,14 +95,9 @@
 
 <Seo
 	title="Urth Snapshot — info cards for forum signatures"
-	description="Make a downloadable Urth Snapshot info card for a nation or territory from the pilot dataset."
+	description="Make a downloadable Urth Snapshot info card for a nation or territory from TEPwiki data."
 	url="https://urth.tep.one/snapshot"
-	noindex={true}
 />
-
-<div class="notice-bar">
-	Preview edition · cards use unreviewed pilot data · <a href="/snapshot/review">Open Snapshot Review</a>
-</div>
 
 <UrthHeader active="/snapshot" />
 
@@ -112,10 +107,9 @@
 			<span class="small-caps">Urth Snapshot · Info cards</span>
 			<h1 class="display-title">Urth Snapshot cards.</h1>
 			<p class="lede">
-				Make a small info card for a nation or territory from the pilot dataset, sized for a forum
-				signature or a profile. Download it as a PNG and use it wherever signatures are allowed.
-				Values come from public TEPwiki pages; fields with unresolved high or medium review flags are
-				left off until Snapshot Review clears them.
+				Make a small info card for a nation or territory, sized for a forum signature or a profile.
+				Download it as a PNG and use it wherever signatures are allowed. Values come from public
+				TEPwiki pages; fields with high or medium Snapshot Check flags are left off the card.
 			</p>
 		</header>
 
@@ -126,7 +120,7 @@
 					<select id="entity-select" bind:value={entityId}>
 						{#each cards.entities as entity (entity.id)}
 							<option value={entity.id} disabled={!entity.available}>
-								{entity.name}{entity.available ? '' : ' — no usable pilot data'}
+								{entity.name}{entity.available ? '' : ' — no usable infobox data'}
 							</option>
 						{/each}
 					</select>
@@ -174,8 +168,11 @@
 						</p>
 					{/if}
 					<p>
-						<a class="text-link" href="/snapshot/review#entity-{selectedEntity.id}">
-							Check this page in Snapshot Review →
+						<a
+							class="text-link"
+							href={`/snapshot/check${selectedEntity.wikiUrl ? `?url=${encodeURIComponent(selectedEntity.wikiUrl)}` : ''}`}
+						>
+							Check this page with Snapshot Check →
 						</a>
 					</p>
 					{#if selectedEntity.omittedNotes.length}
@@ -200,8 +197,8 @@
 					<canvas bind:this={canvasEl} width="1200" height="400" aria-hidden="true"></canvas>
 				</div>
 				<p class="preview-note">
-					The PNG downloads at twice the preview size. Cards use the pilot data and may change after
-					review. Missing fields are omitted rather than invented.
+					The PNG downloads at twice the preview size. Missing fields are omitted rather than
+					invented.
 				</p>
 			</section>
 		</div>
@@ -218,19 +215,19 @@
 					for profile pages, wiki user pages, or places without a signature limit.
 				</li>
 				<li>
-					<strong>Pilot data, not canon.</strong> Cards use the same eight-page pilot that Snapshot
-					Review is checking. Review flags can hide fields; nothing on a card is an official map
-					claim or canon ruling.
+					<strong>Checked fields.</strong> The card set currently covers eight TEPwiki pages. Fields
+					with high or medium Snapshot Check flags are left off until the page is cleaned up;
+					missing fields stay blank.
 				</li>
 				<li>
 					<strong>Drawn in your browser.</strong> No model and no external image service are used.
-					Choosing a card sends no request; the PNG is generated locally from the embedded pilot
-					dataset.
+					Choosing a card sends no request; the PNG is generated locally from the embedded page
+					data.
 				</li>
 			</ul>
 			<p>
-				Want to check the numbers behind a card?
-				<a class="text-link" href="/snapshot/review">Open Snapshot Review →</a>
+				Want to check a wiki page yourself?
+				<a class="text-link" href="/snapshot/check">Open Snapshot Check →</a>
 			</p>
 		</section>
 	</div>
@@ -448,7 +445,6 @@
 	}
 
 	@media print {
-		:global(.notice-bar),
 		:global(header.masthead),
 		:global(footer.footer),
 		.controls,

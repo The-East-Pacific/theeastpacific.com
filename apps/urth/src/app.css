@@ -34,22 +34,6 @@ body {
 	font-size: 11.5px;
 }
 
-.notice-bar {
-	padding: 6px 16px;
-	border-bottom: 1px solid var(--line);
-	background: #fff;
-	color: var(--muted);
-	font-size: 11px;
-	line-height: 1.5;
-	text-align: center;
-}
-
-.notice-bar a {
-	color: var(--ink);
-	text-decoration: underline;
-	text-underline-offset: 2px;
-}
-
 .small-caps {
 	font-size: 9.5px;
 	font-weight: 800;
