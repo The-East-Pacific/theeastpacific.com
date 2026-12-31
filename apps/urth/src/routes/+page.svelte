@@ -173,8 +173,9 @@
 					<li>
 						<strong>Your work stays in your browser.</strong> Character sheets and language
 						projects save in a local IndexedDB vault, with a localStorage fallback. They are not
-						uploaded, scored or shared with anyone. Export a <strong>Urth Folio</strong> for a
-						durable, publishable copy or a forum-DM restore code.
+						uploaded, scored or shared with anyone unless you opt into <strong>Urth Sync</strong>,
+						which encrypts a folio and saves it to your own secret GitHub Gist. Export a
+						<strong>Urth Folio</strong> for a durable, publishable copy or a forum-DM restore code.
 					</li>
 					<li>
 						<strong>Snapshot Check flags, it does not rewrite.</strong> It reads one public TEPwiki

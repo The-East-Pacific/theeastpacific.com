@@ -71,6 +71,14 @@ browser storage is not an archive, both expose **Urth Folio** (`src/lib/folio.ts
 publishable HTML file, JSON backup, compressed restore code, and a
 Discourse-ready forum DM pack. No server stores user folios or characters.
 
+An optional **Urth Sync** panel (`src/lib/sync.ts`,
+`src/lib/components/SyncPanel.svelte`) saves that folio as AES-GCM ciphertext in
+the user's own secret GitHub Gist and auto-syncs edits across devices using a
+share code (`URTH-SYNC-1:<gistId>:<key>`). The GitHub token lives only in the
+user's browser vault and is sent only to api.github.com. Conflicts pause sync
+until the user chooses the local or GitHub copy. See
+[`apps/urth/docs/urth-sync.md`](apps/urth/docs/urth-sync.md).
+
 The Conlang Forge dictionary blueprint is documented in
 [`apps/urth/docs/conlang-dictionary-blueprint.md`](apps/urth/docs/conlang-dictionary-blueprint.md).
 Deployment, smoke test, proxy-token environment variables, task examples and

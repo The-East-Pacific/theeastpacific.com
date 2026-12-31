@@ -4,6 +4,7 @@
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
 	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
+	import SyncPanel from '../../lib/components/SyncPanel.svelte';
 	import {
 		CHARACTER_FIELDS,
 		CHARACTER_SCHEMA_VERSION,
@@ -94,6 +95,15 @@
 			sectionId = 'information';
 		} else if (!characters.some((character) => character.id === activeId) && characters.length) {
 			activeId = characters[0].id;
+		}
+	}
+
+	function handleSyncReplace(result: { characters: CharacterRecord[] }) {
+		characters = result.characters;
+		if (!characters.some((character) => character.id === activeId)) {
+			activeId = characters[0]?.id ?? '';
+			view = 'edit';
+			sectionId = 'information';
 		}
 	}
 
@@ -309,6 +319,7 @@
 			{/if}
 
 			<FolioTransfer characters={characters} onImported={handleFolioImport} />
+			<SyncPanel characters={characters} onDataReplaced={handleSyncReplace} />
 
 			<div class="character-titlebar">
 				<div>

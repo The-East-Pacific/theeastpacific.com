@@ -63,6 +63,13 @@
 					archive, a JSON backup, or a compressed restore code/forum DM pack. The site stores none
 					of it.
 				</li>
+				<li>
+					<strong>GitHub sync is opt-in and encrypted.</strong> <strong>Urth Sync</strong> lets a
+					user save an encrypted folio to a secret GitHub Gist and sync across their own devices.
+					The archive is AES-GCM encrypted in the browser; the share code holds the key; the GitHub
+					token stays in that browser and is sent only to api.github.com. Urth has no sync server
+					and receives neither the token nor the archive.
+				</li>
 			</ul>
 		</section>
 

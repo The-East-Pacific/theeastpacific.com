@@ -66,15 +66,33 @@ export function createFolio(characters: CharacterRecord[], languages: LanguagePr
 	};
 }
 
-/** Validate a decoded folio and give every imported item a fresh local id. */
-export function normalizeFolio(raw: unknown): UrthFolio {
+/**
+ * Validate a decoded folio. By default imported items receive fresh local ids;
+ * sync uses `preserveIds: true` so the same archive keeps stable record ids
+ * across devices.
+ */
+export function normalizeFolio(raw: unknown, options: { preserveIds?: boolean } = {}): UrthFolio {
 	if (!raw || typeof raw !== 'object') throw new Error('That is not an Urth Folio.');
 	const candidate = raw as Record<string, unknown>;
 	if (candidate.format !== FOLIO_FORMAT) throw new Error('That file is not an Urth Folio archive.');
 	const rawCharacters = Array.isArray(candidate.characters) ? candidate.characters : [];
 	const rawLanguages = Array.isArray(candidate.languages) ? candidate.languages : [];
-	const characters = rawCharacters.map((item) => importCharacter(item));
-	const languages = rawLanguages.map((item) => importProject(item));
+	const characters = rawCharacters.map((item) => {
+		const character = importCharacter(item);
+		if (options.preserveIds && item && typeof item === 'object') {
+			const id = (item as Record<string, unknown>).id;
+			if (typeof id === 'string' && id.trim()) character.id = id;
+		}
+		return character;
+	});
+	const languages = rawLanguages.map((item) => {
+		const language = importProject(item);
+		if (options.preserveIds && item && typeof item === 'object') {
+			const id = (item as Record<string, unknown>).id;
+			if (typeof id === 'string' && id.trim()) language.id = id;
+		}
+		return language;
+	});
 	if (!characters.length && !languages.length && (rawCharacters.length || rawLanguages.length)) {
 		throw new Error('The folio exists but contains no readable characters or languages.');
 	}

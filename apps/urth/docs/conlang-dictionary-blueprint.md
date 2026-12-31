@@ -172,6 +172,18 @@ The panel also shows vault mode (IndexedDB or fallback), whether the browser
 granted persistent storage, the last folio export time, and a “backup
 recommended” reminder when local records changed since the last folio.
 
+### Urth Sync (optional GitHub Gist auto-sync)
+
+The **Urth Sync** panel encrypts the same folio in the browser with AES-GCM and
+saves only the ciphertext in the user's own secret GitHub Gist. A share code
+(`URTH-SYNC-1:<gistId>:<key>`) lets another device join; the key never goes to
+GitHub. The user's GitHub token is stored only in their local vault and is sent
+only to `api.github.com` (gist scope). Local edits auto-upload a few seconds
+after typing stops; GitHub is checked on load, on focus, every minute and on
+“Sync now”. If both sides changed since the last sync, auto-sync pauses and the
+user chooses which copy to keep. Full architecture and limits are in
+[`urth-sync.md`](urth-sync.md).
+
 ### Per-language exports
 
 - **Project JSON** — full profile plus dictionary; re-importable on another

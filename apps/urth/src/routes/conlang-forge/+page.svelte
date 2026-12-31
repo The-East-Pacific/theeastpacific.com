@@ -4,6 +4,7 @@
 	import SiteFooter from '../../../../../packages/ui/src/components/SiteFooter.svelte';
 	import UrthHeader from '../../lib/components/UrthHeader.svelte';
 	import FolioTransfer from '../../lib/components/FolioTransfer.svelte';
+	import SyncPanel from '../../lib/components/SyncPanel.svelte';
 	import {
 		CONLANG_SCHEMA_VERSION,
 		CONLANG_STORAGE_KEY,
@@ -138,6 +139,16 @@
 		} else if (!projects.some((project) => project.id === activeId) && projects.length) {
 			switchProject(projects[0].id);
 		}
+	}
+
+	function handleSyncReplace(result: { languages: LanguageProject[] }) {
+		const previousActive = activeId;
+		projects = result.languages;
+		resetTransient();
+		const current = projects.find((project) => project.id === previousActive) ?? projects[0] ?? null;
+		activeId = current?.id ?? '';
+		nameEnding = current?.nameEndings[0] ?? '';
+		if (!current) tab = 'desk';
 	}
 
 	const storageLabel = $derived(
@@ -512,6 +523,7 @@
 			{/if}
 
 			<FolioTransfer languages={projects} onImported={handleFolioImport} />
+			<SyncPanel languages={projects} onDataReplaced={handleSyncReplace} />
 
 			<nav class="tabs" aria-label="Workbench sections">
 				{#each TABS as item (item.id)}
