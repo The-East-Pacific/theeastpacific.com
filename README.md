@@ -41,8 +41,9 @@ Worker names and domain routes are in each app's `wrangler.jsonc`.
 ### Urth Worker and Snapshot Check
 
 `apps/urth` (urth.tep.one) is public and has no password gate. `/` is the Urth
-main page linking to the tool shelf, UrthMaps and UrthAtlas. Public tools live
-under `/tools` (`/tools/passport`, `/tools/characters`, `/tools/snapshot`,
+world portal: a map-led front page with static TEPwiki-sourced facts, the seven
+continents, and links to Urth Tools, UrthMaps, UrthAtlas, TEPwiki, the Forum and
+Discord. Public tools live under `/tools` (`/tools/passport`, `/tools/characters`, `/tools/snapshot`,
 `/tools/snapshot/check`, `/tools/founding-office`, `/tools/chronicle`,
 `/tools/conlang-forge`, `/tools/how-it-works`); legacy top-level paths 301 to
 their `/tools/...` routes in the Worker. The Worker in

@@ -26,23 +26,36 @@ File: `src/routes/+page.svelte`
 | Element | Current baseline |
 | --- | --- |
 | SEO title | Urth — A TEP community |
-| SEO description | Urth is a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps or UrthAtlas. |
-| Kicker | A TEP community |
+| SEO description | Urth is a shared world of maps, nations, languages and stories. Begin with Urth Tools, UrthMaps, UrthAtlas, TEPwiki or the Forum. |
+| Kicker | A TEP community · The world of Urth |
 | H1 / wordmark | Urth |
-| Standfirst | A shared world of maps, nations, languages and stories. |
-| Body | Urth is a collaborative worldbuilding community that began in The East Pacific roleplay and grew into its own setting and subcommunity. Writers, mapmakers, conlangers and players have built its nations, histories and places together. |
-| Key links | Open Urth Tools → · UrthMaps ↗ · UrthAtlas ↗ |
+| Standfirst | The third planet of Tep, and the setting of a shared worldbuilding community. |
+| Body | Urth began in The East Pacific roleplay and grew into its own setting and subcommunity. Writers, mapmakers, conlangers and players have built its nations, languages, histories and places together. |
+| Key links | Urth Tools → · UrthMaps ↗ · UrthAtlas ↗ |
 | Map caption | Political map of Urth. Source: UrthMaps / Urth Cartography Department. For the current map and markers, use UrthAtlas. |
-| Section label / H2 | Urth / Where to begin |
-| Intro | Urth Tools are at /tools. UrthMaps and UrthAtlas are the map sites. |
+| Routes H2 | Tools, maps, the atlas and the record. |
 | Tools row | **Urth Tools** — Passport, Character Builder, Urth Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge, with notes on how they work. *Open Urth Tools →* |
 | Maps row | **UrthMaps ↗** — Maps of Urth from the Urth Cartography Department: political maps, regional sheets and markers. *Open UrthMaps →* |
 | Atlas row | **UrthAtlas ↗** — The searchable atlas of the current map, with links to TEPwiki pages. *Open UrthAtlas →* |
+| Wiki row | **TEPwiki ↗** — The Urth encyclopedia: nations, continents, species, languages, religions, characters and history, maintained by the community. *Read about Urth on TEPwiki →* |
+| Forum row | **TEP Forum · Urth ↗** — Roleplaying, nation registration, guides and out-of-character discussion for Urth on the TEP forum. *Visit the Urth forum →* |
+| Chat row | **TEP Discord** — The community’s chat server for Urth and the rest of The East Pacific. *Join the Discord* |
+| World H2 | Urth at a glance |
+| World fact 1 | Urth is the third planet in orbit of the star Tep, in the Sombrero Galaxy. It has one natural satellite, **Olune**, and is the only body known to host intelligent life. |
+| World fact 2 | The name *Urth* comes from the Impelanzan word *Urtia*, “the place where life grows”. It was adopted into Staynish in the 1st–2nd centuries CE. |
+| World fact 3 | Sentient species include Humans, Aurians, Elves, Dwarves, Felines, Nekomimi, Lupines, Lutrynes, Ursines and Vulpines. |
+| World fact 4 | The five oceans are the Pacific, Concordian, Packilvanian, Sempiternic and Rotantic oceans. |
+| World source | World facts from the public TEPwiki Urth article, revision 78941 ↗. See also Species ↗. |
+| Continents H2 | Seven continents |
+| Continents list | **Aurora ↗** — Southern eastern hemisphere; home of the United Nations of the Auroran Continent. · **Arcturia ↗** — West of Aurora and south of Yasteria. · **Concord ↗** — West of Yasteria and northwest of Arcturia; largely taken up by South Hills. · **Gondwana ↗** — Southern western hemisphere; rainforest and the home of the Feline species. · **Novaris ↗** — Northern western hemisphere; home of the League of Novaris. · **Sempiterna ↗** — Ice-covered continent with no permanent sentient inhabitants and no sovereign claims. · **Yasteria ↗** — Largest continent by land area; includes Yasteria Major, Minor, Southeast Yasteria, Borea and Itur. |
 | Notes H2 | About this place |
 | Note 1 | **Urth is its own TEP community.** It began in The East Pacific roleplay and grew into a separate world and subcommunity. |
 | Note 2 | **Tools are at /tools.** The public tools are collected at urth.tep.one/tools. |
 | Note 3 | **Public sources only.** The tools read public TEPwiki pages and UrthMaps / UrthAtlas. No Discord messages, forum roleplay prose or private drafts. |
-| More column | How these tools work → · All tools → |
+| More column | How these tools work → · All tools → · Urth on TEPwiki ↗ |
+
+World facts on `/` are static, sourced from the public TEPwiki `Urth` article
+(revision 78941). Update the source revision if those facts are changed.
 
 ## Tools index — `/tools`
 
