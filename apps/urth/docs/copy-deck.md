@@ -251,24 +251,22 @@ Packilvanian starter lives in `src/lib/conlang/starter.ts`.
 
 File: `src/routes/tools/how-it-works/+page.svelte`
 
-This is the single page for sources, privacy, local storage, Urth Courier and AI
-policy. Its current headings are:
+This is the single page for sources, privacy, local storage, Urth Courier and the
+short optional-AI disclosure. Its current headings are:
 
 - Ground rules
 - What exists now
-- Where a model fits, and where it does not
+- Optional AI
 - What these tools do not do
 
-Keep the disclosure here (and edit in place) rather than repeating “no AI” lines
-on every tool page. The page currently includes the one-model backstage task
-recipe explanation (`snapshot.review`, `conlang.extract_lexicon`, etc.) and the
-optional-cuename note under Ground rules:
+Keep the disclosure here (and edit in place) rather than repeating AI lines on
+every tool page. The page names the optional neighbor brief as the only public
+AI task; the detailed public explanation lives in the Neighbors section above.
+The cuename.com name-suggestion note is under Ground rules:
 
-> **Optional name suggestions.** Character Builder can ask cuename.com for
-> real-world name suggestions. cuename is a procedural name API, not an AI model.
-> Only the chosen style, count and optional gender are sent; no character fields,
-> names or account details leave the browser. If the service is unavailable,
-> manual entry still works.
+> **No archive scraping.** No Ledger, Discord channels or forum roleplay threads.
+> Character Builder’s optional name suggestions use cuename.com, a procedural
+> name API; only the chosen style, count and optional gender are sent.
 
 ## Shared workbench components
 

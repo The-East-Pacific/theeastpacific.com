@@ -4,7 +4,7 @@
 
 <Seo
 	title="How these tools work — Urth"
-	description="Sources, checks, privacy and the role of AI in Urth’s community tools."
+	description="Sources, checks, privacy and local storage for Urth’s community tools."
 	url="https://urth.tep.one/tools/how-it-works"
 />
 
@@ -15,9 +15,8 @@
 			<span class="small-caps">Notes</span>
 			<h1 class="display-title">How these tools work</h1>
 			<p class="lede">
-				Urth has twenty years of maps, wiki pages and history, and a community with good reason to be
-				wary of AI. These are the rules the tools are built on: public sources, visible checks, and a
-				small enough footprint that anyone can see the work.
+				Urth has twenty years of maps, wiki pages and history. These tools make public sources easier
+				to read and check, keep working data in your browser, and leave decisions with people.
 			</p>
 		</header>
 
@@ -25,21 +24,14 @@
 			<h2 class="section-title">Ground rules</h2>
 			<ul class="rules">
 				<li>
-					<strong>Public sources only.</strong> The tools read public TEPwiki pages and Urth Atlas /
+					<strong>Public sources only.</strong> The tools read public TEPwiki pages and UrthAtlas /
 					UrthMaps. They do not read Discord messages, the community Ledger, forum roleplay prose,
-					private drafts, or member DMs.
+					private drafts or member DMs.
 				</li>
 				<li>
-					<strong>No training on community content.</strong> Community text is not used to train
-					models. If a model is used later, it will be a self-hosted open-weight model, not an
-					external AI provider, and live requests would run with zero data retention and no payload
-					logging.
-				</li>
-				<li>
-					<strong>Optional name suggestions.</strong> Character Builder can ask cuename.com for
-					real-world name suggestions. cuename is a procedural name API, not an AI model. Only the
-					chosen style, count and optional gender are sent; no character fields, names or account
-					details leave the browser. If the service is unavailable, manual entry still works.
+					<strong>No archive scraping.</strong> No Ledger, Discord channels or forum roleplay threads.
+					Character Builder’s optional name suggestions use cuename.com, a procedural name API; only
+					the chosen style, count and optional gender are sent.
 				</li>
 				<li>
 					<strong>Flag, never silently rewrite.</strong> Arithmetic and format checks raise questions
@@ -53,13 +45,6 @@
 				<li>
 					<strong>No ghostwriting or chat.</strong> These tools do not write roleplay posts, character
 					voices, constitutions or history for members. There is no chatbot and no free-form prompt.
-				</li>
-				<li>
-					<strong>Optional AI, off by default.</strong> Every tool works without any AI model. When
-					switched on, the only public AI helper is a fixed neighbor brief in Neighbors: it sends
-					selected public TEPwiki pages to our self-hosted LFM3 model and returns quoted candidates
-					for review. It cannot write prose, accept arbitrary instructions or change data
-					automatically.
 				</li>
 				<li>
 					<strong>Local vault, durable folio.</strong> Character sheets and language projects save
@@ -95,7 +80,7 @@
 						<td>Available</td>
 						<td>
 							Five-question quiz. Suggests three places and three roles. Runs entirely in the
-							browser; no account, no writing, no AI model.
+							browser; no account and no writing.
 						</td>
 					</tr>
 					<tr>
@@ -104,8 +89,7 @@
 						<td>
 							Local character sheets following the forum form, with optional additions and a sixth
 							connections section. Several characters per browser, live preview, Markdown copy,
-							JSON import/export. Optional real-world name suggestions come from cuename.com
-							(procedural API; only style, count and optional gender are sent).
+							JSON import/export. Optional real-world name suggestions come from cuename.com.
 						</td>
 					</tr>
 					<tr>
@@ -139,8 +123,7 @@
 						<td>Available</td>
 						<td>
 							Compare selected bordering nations side by side from their current public TEPwiki
-							infoboxes. When the optional AI helper is switched on, a fixed task adds a short
-							neighbor brief with exact quotes and source revisions; no chat or automatic changes.
+							infoboxes. An optional neighbor brief adds quoted context when switched on.
 						</td>
 					</tr>
 					<tr>
@@ -159,7 +142,7 @@
 							Language workbench: local projects with sound rules, grammar notes, an editable
 							dictionary of words and meanings, and a procedural name forge driven by the
 							project’s own rules. Includes a source-backed Packilvanian starter and
-							JSON/CSV/Markdown export. No AI runs in the workbench.
+							JSON/CSV/Markdown export.
 						</td>
 					</tr>
 				</tbody>
@@ -167,45 +150,29 @@
 		</section>
 
 		<section>
-			<h2 class="section-title">Where a model fits, and where it does not</h2>
+			<h2 class="section-title">Optional AI</h2>
 			<p>
-				The tools are deterministic by default. There is no chatbot and no open-ended prompt. When the
-				optional AI helper is switched on, its only public task is the fixed neighbor brief in
-				Neighbors. It returns quoted candidates for review and never changes data automatically.
-				Maintainers use the same self-hosted model for a few extra fixed recipes.
+				The tools are deterministic by default. When switched on, Neighbors has one optional neighbor
+				brief: a fixed task on our self-hosted model. It sends only the selected public TEPwiki pages
+				and returns quoted points for review. No other tool sends data to a model.
 			</p>
 			<ul class="plain-list">
 				<li>
-					<strong>Public tools are deterministic by default:</strong> parsing, card drawing, TEPwiki
-					fetching, arithmetic checks, timeline filtering, character-sheet storage and rule-based
-					name generation. Optional cuename.com suggestions in Character Builder are procedural,
-					not an AI model. Cards, character sheets, language projects and founding briefs are built
-					locally in your browser; Snapshot Check reads one public TEPwiki revision and checks it
-					in your browser. The optional Neighbors brief is the only public AI task when switched on.
+					<strong>No chat or writing.</strong> There is no free-form prompt, conversation history,
+					generated roleplay or writing helper.
 				</li>
 				<li>
-					<strong>Self-hosted model:</strong> one LFM3-1.7B model runs on our private Modal Server.
-					The public Neighbors task sends only the selected public TEPwiki pages through the site
-					Worker; the browser never receives the model URL or token. Every candidate must carry an
-					exact quote, code verifies the quote against the fetched revision and drops unverified
-					output, and the visitor chooses whether to use anything. No result is applied
-					automatically.
+					<strong>No training or automatic changes.</strong> Community text is not used to train
+					models, and model request logging is disabled. Returned points pass only if their quote is
+					found in the fetched revision; nothing is applied automatically.
 				</li>
 				<li>
-					<strong>Backstage helper (maintainer-only):</strong> the same model is shared by fixed
-					task recipes — for example `snapshot.review` for page inconsistencies or
-					`conlang.extract_lexicon` for dictionary rows from a public page. Each recipe has its own
-					instructions and strict JSON schema; callers choose a task, not an arbitrary prompt. A
-					maintainer decides what to do next. There is no chat interface, no free-form prompt
-					endpoint and no writing helper.
+					<strong>Maintainer review.</strong> The same model handles a few fixed internal tasks from
+					the command line, never public and never published automatically.
 				</li>
 				<li>
-					<strong>No member writing or Discord data:</strong> public TEPwiki text only, on
-					infrastructure we control, with no training and no retention of request payloads.
-				</li>
-				<li>
-					<strong>Community consent first:</strong> any future model-assisted public feature will
-					be disclosed here and in the tool before it appears. Nothing is added silently.
+					<strong>Community consent.</strong> Any future public model feature will be disclosed here
+					and in the tool before it appears.
 				</li>
 			</ul>
 		</section>
@@ -224,8 +191,7 @@
 			<p>
 				Urth’s tools are public and need no account. Snapshot Check reads current public TEPwiki
 				revisions; Urth Snapshot cards and checks flag inconsistencies without changing source data.
-				The optional Neighbors brief uses our self-hosted LFM3 model when switched on and also never
-				changes source data. If you have a correction or a concern, tell a maintainer.
+				If you have a correction or a concern, tell a maintainer.
 			</p>
 			<p>
 				<a class="text-link" href="/tools/passport">Take the Urth Passport →</a>
