@@ -45,7 +45,8 @@ This file records the agreed AI plan for the public Urth tools and the hidden
   check. Worker AI status currently returns `{"ok":true,"enabled":false}`.
 - Usage limits are **not implemented** (see below).
 - Public-module AI options beyond Neighbors are **planned, not wired**.
-- Draft Room is **not built** yet; this is the next focus.
+- Draft Room FAQ seed + shared ChatTEP sign-in gate are coded; no Ask/provider
+  routes yet. Awaiting ChatTEP/Urth deployment and secrets before enabling.
 - Courier live storage still needs `COURIER_GITHUB_TOKEN` (separate work).
 
 ## Public site AI plan
@@ -95,31 +96,55 @@ None of this is wired yet.
 
 ## Draft Room plan
 
-Hidden, maintainer-only worldbuilding workbench. Not in public nav, not linked
+Hidden, **ChatTEP-gated** worldbuilding workbench. Not in public nav, not linked
 from the site, `noindex`.
 
 ### Access and placement
 
-**Clarification (1 January 2027):** Draft Room is intended to be **ChatTEP for
-Urth worldbuilding** — community-facing, gated like ChatTEP (Discord sign-in
-restricted to TEP Discord members, daily credits/cooldowns), not permanently
-maintainer-only. Cloudflare Access is for staging/preview until that gate is
-built; do not treat the current 404 gate as the final access model.
+**Clarification (1 January 2027):** Draft Room is **ChatTEP for Urth
+worldbuilding** — community-facing, using ChatTEP's existing Discord sign-in and
+allowed-guild membership check. It is not maintainer-only and does not use a
+Cloudflare Access allowlist. Cloudflare Access is not part of the final gate.
 
-- Current route: `/ops/draft-room` (FAQ seed built, unlisted).
-- Current Worker gate: returns 404 unless `DRAFT_ROOM_ENABLED=true` and
-  `Cf-Access-Jwt-Assertion` is present (or `DRAFT_ROOM_ACCESS_REQUIRED=false` for
-  local testing). This is a staging safeguard only.
-- Final gate TBD: reuse ChatTEP Discord sign-in/session and membership check, or
-  replicate it. Credits/cooldowns may be shared with ChatTEP or separate; confirm
-  before implementation.
-- If community prompts are accepted, update data rules: explicit disclosure of
-  provider data terms, no private/community-secret data, no server-side prompt
-  retention unless agreed, FAQ/wiki context only where possible.
+Shared gate design (ChatTEP as identity provider, no shared long-lived cookie):
+
+- ChatTEP owns Discord OAuth and the `ALLOWED_GUILD_IDS` membership check.
+- Draft Room sends signed-out visitors to `https://chat.tep.one/auth/draft-room`.
+- ChatTEP signs a short-lived (120s) handoff token with
+  `DRAFT_ROOM_SSO_SECRET`, audience `urth-draft-room`, and redirects to
+  `https://urth.tep.one/api/draft-room/auth/callback?token=...`.
+- Urth verifies the token, consumes its nonce in `DRAFT_ROOM_KV`, and sets a
+  host-only `urth_draft_room_session` cookie (7 days by default). ChatTEP's own
+  `chattep_session` cookie stays host-only, and its `SESSION_SECRET` is not
+  shared with Urth.
+- If the ChatTEP session already exists, `/auth/draft-room` returns immediately
+  without another Discord prompt. If not, ChatTEP's normal OAuth flow runs and
+  returns to Draft Room; it also sets the normal ChatTEP cookie.
+- Draft Room has no Discord client secret and needs no new Discord OAuth
+  redirect URI. Auth errors redirect back to `/ops/draft-room?auth_error=...`,
+  which shows a safe retry page without serving the FAQ.
+- `DRAFT_ROOM_ENABLED` remains the deploy switch: when unset/false, all Draft
+  Room page and API paths return 404. When true, signed-out pages redirect to
+  ChatTEP; `/api/draft-room/me` returns 401.
+
+Urth Worker secrets/bindings needed:
+`DRAFT_ROOM_SSO_SECRET` (same value in both Workers),
+`DRAFT_ROOM_SESSION_SECRET` (Urth only), and KV binding `DRAFT_ROOM_KV`.
+Optional: `CHATTEP_AUTH_URL` override, `DRAFT_ROOM_SESSION_DAYS` (default 7).
+ChatTEP needs `DRAFT_ROOM_SSO_SECRET` and optional `DRAFT_ROOM_ORIGIN`.
+
+Credits/cooldowns are **separate** from ChatTEP's 150/day bucket and must use a
+Draft Room ledger keyed by Discord user ID in `DRAFT_ROOM_KV` (not yet wired).
+
+Data/capacity rules still apply:
+
+- Community prompts need explicit disclosure of provider data terms, no
+  private/community-secret data, no server-side prompt retention unless agreed,
+  FAQ/wiki context only where possible.
 - Capacity check required: Aion 20K tokens/day and CLōD 50 requests/day are
   shared provider-account limits; per-user credits and global caps must fit
   within them or more provider capacity/paid fallback is needed.
-- No member accounts, no public access, no auto-publishing.
+- No public anonymous access and no auto-publishing.
 
 ### Features
 
@@ -208,11 +233,15 @@ labeled experiments if ever used).
 
 ### Draft Room architecture (planned)
 
-- Hidden Svelte page, Cloudflare Access protected; no public nav links.
+- Hidden Svelte page, ChatTEP-gated; no public nav links.
 - Worker API routes, e.g.:
-  - `GET /api/draft-room/status` — which providers are configured; no keys.
-  - `POST /api/draft-room/ask` — fixed server-side prompt + FAQ context +
-    selected provider; no browser keys; no stored prompt history.
+  - `GET /api/draft-room/status` — **implemented**; enabled/auth/signedIn state
+    plus provider status later; no keys.
+  - `GET /api/draft-room/me` — **implemented**; signed-in Discord identity.
+  - `GET /api/draft-room/auth/login`, `GET /api/draft-room/auth/callback`,
+    `POST /api/draft-room/auth/logout` — **implemented** shared ChatTEP gate.
+  - `POST /api/draft-room/ask` — planned; fixed server-side prompt + FAQ
+    context + selected provider; no browser keys; no stored prompt history.
 - Provider adapter table in Worker for OpenAI-compatible chat endpoints:
   - Aion `https://api.aionlabs.ai/v1` (`AION_API_KEY`, configurable model)
   - CLōD `https://api.clod.io/v1` (`CLOD_API_KEY`)
@@ -230,16 +259,21 @@ labeled experiments if ever used).
 
 1. **FAQ data + hidden FAQ browser** — **done** (`/ops/draft-room` with 12 seed
    entries, search and category filters; Worker gate keeps it 404 until enabled).
-2. Cloudflare Access setup + `DRAFT_ROOM_ENABLED=true`, then `status` route.
+2. **Shared ChatTEP SSO gate + status/me routes** — **coded and tested locally**
+   (ChatTEP `/auth/draft-room` + handoff; Urth `worker/draft-room.js`,
+   `worker/draft-room.test.mjs`). Pending: set secrets in both Workers, deploy
+   ChatTEP, deploy Urth, then set `DRAFT_ROOM_ENABLED=true`.
 3. Ask mode: CLōD (ZDR) default, Aion creative option, AxForge reserve, OVH
-   fallback; FAQ context and citations.
+   fallback; FAQ context and citations; Draft Room credit ledger/cooldowns.
 4. Climate guided mode using FAQ entries and structured follow-up fields.
 5. Draft templates / rework / checks.
 6. Model bench; optional Modal `worldbuilding.faq` proposal job.
 
 ### Open items before/while building Draft Room
 
-- Confirm Cloudflare Access setup and exact hidden route.
+- Deploy ChatTEP `/auth/draft-room` and set `DRAFT_ROOM_SSO_SECRET` in both
+  Workers; set `DRAFT_ROOM_SESSION_SECRET` in Urth; deploy Urth; verify signed
+  out and signed in flows, then set `DRAFT_ROOM_ENABLED=true`.
 - Create provider accounts/keys; confirm Aion card verification and model IDs.
 - Finalise initial FAQ source list and seed entries.
 - Decide whether FAQ JSON lives in the public site repo or a private repo.
@@ -249,6 +283,11 @@ labeled experiments if ever used).
 
 - Public AI Worker: `apps/urth/worker/ai.js`, `worker/wiki.js`,
   `worker/index.js`, `worker/ai.test.mjs`
+- Draft Room Worker gate/SSO: `apps/urth/worker/draft-room.js`,
+  `worker/draft-room.test.mjs`, `worker/index.js`
+- Draft Room FAQ seed: `apps/urth/src/routes/ops/draft-room/+page.svelte`,
+  `apps/urth/src/lib/data/worldbuilding-faq.json`
+- ChatTEP shared sign-in: `chattep` repo `src/web.ts` (`/auth/draft-room`)
 - Neighbors page: `apps/urth/src/routes/tools/neighbors/+page.svelte`
 - Modal app/tasks/CLI: `apps/urth/modal/app.py`, `modal/tasks.py`,
   `modal/backstage.py`, `modal/README.md`

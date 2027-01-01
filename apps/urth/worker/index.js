@@ -10,13 +10,22 @@
  *     prompts, no chat, no request-body logging, no stored outputs.
  * - /api/courier/* — invite-gated, encrypted community archive storage
  *     handled in worker/courier.js. No plaintext is stored by the Worker.
+ * - /ops/draft-room + /api/draft-room/* — hidden Draft Room using ChatTEP
+ *     sign-in (see draft-room.js). Returns 404 unless DRAFT_ROOM_ENABLED=true.
  * - Everything else is served from the static build via the ASSETS binding.
  *
- * No password gate and no request-body logging.
+ * No request-body logging.
  */
 
 import { handleCourier } from './courier.js';
 import { handleAi } from './ai.js';
+import {
+	draftRoomEnabled,
+	draftRoomNotFound,
+	draftRoomPageGate,
+	handleDraftRoom,
+	isDraftRoomPath
+} from './draft-room.js';
 import { json, parseWikiTarget, fetchWikiPage } from './wiki.js';
 
 const LEGACY_TOOL_REDIRECTS = new Map([
@@ -30,19 +39,6 @@ const LEGACY_TOOL_REDIRECTS = new Map([
 	['/conlang-forge', '/tools/conlang-forge'],
 	['/how-it-works', '/tools/how-it-works']
 ]);
-
-function isDraftRoomPath(pathname) {
-	return pathname.startsWith('/ops/draft-room') || pathname.startsWith('/api/draft-room');
-}
-
-function draftRoomBlocked(request, env, url) {
-	if (!isDraftRoomPath(url.pathname)) return false;
-	// Keep hidden until a maintainer explicitly enables it after configuring
-	// Cloudflare Access on both the page and API paths.
-	if (String(env.DRAFT_ROOM_ENABLED ?? '') !== 'true') return true;
-	if (String(env.DRAFT_ROOM_ACCESS_REQUIRED ?? 'true') === 'false') return false;
-	return !(request.headers.get('Cf-Access-Jwt-Assertion') ?? '').trim();
-}
 
 function legacyToolRedirect(url) {
 	const normalized = url.pathname.replace(/\/+$/, '') || '/';
@@ -80,14 +76,13 @@ export default {
 		if (url.pathname === '/api/ai' || url.pathname.startsWith('/api/ai/')) {
 			return handleAi(request, env, url);
 		}
-		if (draftRoomBlocked(request, env, url)) {
-			if (url.pathname.startsWith('/api/')) {
-				return json({ ok: false, error: 'not_found', message: 'Not found.' }, 404);
+		if (isDraftRoomPath(url.pathname)) {
+			if (!draftRoomEnabled(env)) return draftRoomNotFound(url.pathname);
+			if (url.pathname.startsWith('/api/draft-room')) {
+				return handleDraftRoom(request, env, url);
 			}
-			return new Response('Not found', {
-				status: 404,
-				headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-			});
+			const blocked = await draftRoomPageGate(request, env, url);
+			if (blocked) return blocked;
 		}
 		if (url.pathname === '/api/courier' || url.pathname.startsWith('/api/courier/')) {
 			return handleCourier(request, env, url);

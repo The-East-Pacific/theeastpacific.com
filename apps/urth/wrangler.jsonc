@@ -16,5 +16,11 @@
 			"pattern": "urth.tep.one",
 			"custom_domain": true
 		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "DRAFT_ROOM_KV",
+			"id": "0e61d072e3724eb4819620f1d3531291"
+		}
 	]
 }
