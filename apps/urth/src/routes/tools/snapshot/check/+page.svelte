@@ -144,6 +144,10 @@
 		<header class="page-head">
 			<span class="small-caps">Snapshot Check</span>
 			<h1 class="display-title">Snapshot Check</h1>
+			<p class="lede">
+				Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers.
+				Results link back to the revision they came from.
+			</p>
 		</header>
 
 		<form class="check-form" onsubmit={submit}>
@@ -270,6 +274,10 @@
 					{/if}
 				</section>
 
+				<p class="result-note">
+					Snapshot Check reads the current public TEPwiki infobox and runs arithmetic and format
+					checks. Values are shown as written; nothing is auto-corrected.
+				</p>
 			</article>
 		{/if}
 
@@ -584,6 +592,14 @@
 		font-size: 10px;
 	}
 
+	.result-note {
+		margin: 20px 0 0;
+		padding-top: 12px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.65;
+	}
 
 
 

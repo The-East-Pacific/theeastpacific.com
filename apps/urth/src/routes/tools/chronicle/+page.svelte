@@ -72,6 +72,11 @@
 		<header class="page-head">
 			<span class="small-caps">The Chronicle</span>
 			<h1 class="display-title">The Chronicle</h1>
+			<p class="lede">
+				A timeline from public TEPwiki pages: foundings, unions, revolutions and transitions, with
+				every entry linked to the revision it came from. {data.events.length} entries from
+				{data.sourceCount} pages.
+			</p>
 		</header>
 
 		<form class="filters" onsubmit={(event) => event.preventDefault()}>
@@ -318,5 +323,6 @@
 		text-underline-offset: 2px;
 		cursor: pointer;
 	}
+
 
 </style>

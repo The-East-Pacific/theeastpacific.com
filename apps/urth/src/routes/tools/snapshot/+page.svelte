@@ -196,6 +196,11 @@
 		<header class="page-head">
 			<span class="small-caps">Urth Snapshot · Info cards</span>
 			<h1 class="display-title">Urth Snapshot</h1>
+			<p class="lede">
+				Paste any TEPwiki article link or page title to read its current infobox and make an info
+				card for a forum signature or profile. Download it as a PNG. Fields flagged high or medium by
+				Snapshot Check are left off the card.
+			</p>
 		</header>
 
 		<div class="maker-grid">
@@ -304,6 +309,10 @@
 					>
 						<canvas bind:this={canvasEl} width="1200" height="400" aria-hidden="true"></canvas>
 					</div>
+					<p class="preview-note">
+						The PNG downloads at twice the preview size. Missing fields are omitted rather than
+						invented.
+					</p>
 				{:else if entity}
 					<div class="preview-empty">
 						<p>
@@ -318,6 +327,7 @@
 				{/if}
 			</section>
 		</div>
+
 	</div>
 </main>
 
@@ -566,6 +576,12 @@
 		max-width: 340px;
 	}
 
+	.preview-note {
+		margin: 8px 0 0;
+		color: var(--muted);
+		font-size: 11px;
+		line-height: 1.55;
+	}
 
 
 
@@ -574,7 +590,8 @@
 		:global(header.masthead),
 		:global(footer.footer),
 		.controls,
-		.preview-head {
+		.preview-head,
+		.preview-note {
 			display: none !important;
 		}
 

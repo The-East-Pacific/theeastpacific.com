@@ -595,7 +595,9 @@
 	</div>
 
 	<p class="courier-note">
-		Encrypted archive for verified members. The archive never sees your Waybill key or plaintext.
+		Urth Courier keeps an encrypted copy of your Folio in the community GitHub archive and syncs it across
+		your devices. Only members verified by a maintainer invite code can save. Everyone can still use the
+		local tools and export a Urth Folio. The archive never sees your Waybill key or plaintext.
 	</p>
 
 	{#if !ready}

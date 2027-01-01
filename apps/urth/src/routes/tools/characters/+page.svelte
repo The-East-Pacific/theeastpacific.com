@@ -263,6 +263,11 @@
 		<header class="page-head">
 			<span class="small-caps">Character Builder · Urth</span>
 			<h1 class="display-title">Character Builder</h1>
+			<p class="lede">
+				A character sheet for Urth: identity, appearance, personality, gear, history and connections.
+				Keep multiple characters; everything saves in this browser. Export a sheet as Markdown or JSON
+				when you need it.
+			</p>
 		</header>
 
 		{#if !loaded}
@@ -362,12 +367,17 @@
 								</button>
 							{/each}
 						</nav>
+						<p class="rail-note">
+							Filled fields save as you type. Empty fields are simply left off the preview and
+							copied sheet.
+						</p>
 					</aside>
 
 					<section class="form-section" aria-labelledby="section-heading">
 						<header class="form-head">
 							<span class="small-caps">Section {section.roman} of VI</span>
 							<h3 id="section-heading" class="section-title">{section.title}</h3>
+							<p class="section-intro">{section.intro}</p>
 						</header>
 						{#if sectionId === 'information'}
 							<NameSuggestions onPick={(name) => updateField('name', name)} />
@@ -471,6 +481,10 @@
 			</div>
 		{/if}
 
+		<p class="source-note">
+			Character sheets are saved in this browser (IndexedDB with a localStorage fallback) until you
+			export them. Fields follow the community forum character form, with a few optional additions.
+		</p>
 	</div>
 </main>
 
@@ -720,6 +734,13 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	.rail-note {
+		margin: 12px 0 0;
+		color: var(--muted);
+		font-size: 10.5px;
+		line-height: 1.6;
+	}
+
 	.form-section {
 		min-width: 0;
 	}
@@ -732,6 +753,14 @@
 
 	.form-head .section-title {
 		margin-top: 4px;
+	}
+
+	.section-intro {
+		max-width: 620px;
+		margin: 0;
+		color: var(--muted);
+		font-size: 12.5px;
+		line-height: 1.65;
 	}
 
 	.field-list {
@@ -946,12 +975,22 @@
 		white-space: nowrap;
 	}
 
+	.source-note {
+		margin-top: 30px;
+		padding-top: 13px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.65;
+	}
+
 	@media print {
 		:global(header.masthead),
 		:global(footer.footer),
 		.workbar,
 		.character-titlebar,
 		.sheet-toolbar,
+		.source-note,
 		.page-head {
 			display: none !important;
 		}

@@ -310,6 +310,13 @@
 		{/if}
 	</div>
 
+	<p class="folio-note">
+		Characters and languages save in this browser’s local vault, but browser storage is not an archive.
+		Export a folio to back up or move your work. One file carries every character and language, opens
+		offline as a document and can be imported back. A restore code can also be kept in a forum DM or
+		trusted archive.
+	</p>
+
 	{#if ready && !health.persistent && health.supported}
 		<p class="persist-row">
 			<button class="link-button" type="button" onclick={askForPersistence}>
@@ -343,6 +350,11 @@
 
 	<details class="restore-details">
 		<summary>Restore or receive a folio</summary>
+		<p class="restore-note">
+			Choose a folio file (`.html`, `.json` or `.txt`) or paste a restore code from a forum DM. Restored
+			items are added alongside what is already here; nothing is overwritten. Imported entries are local
+			copies, not automatic canon.
+		</p>
 		<div class="restore-actions">
 			<button class="btn btn-light btn-sm" type="button" onclick={triggerFile} disabled={busy}>
 				Choose folio file
@@ -376,8 +388,10 @@
 	</details>
 
 	<p class="folio-foot">
-		The folio leaves this browser only when you copy or download it.
-		<a class="text-link" href="https://forum.theeastpacific.com/new-message" target="_blank" rel="noopener">New forum message ↗</a>
+		After copying a forum pack, open a
+		<a class="text-link" href="https://forum.theeastpacific.com/new-message" target="_blank" rel="noopener">new forum message ↗</a>
+		and paste it into a message to yourself or a trusted archivist. The folio leaves this browser only when
+		you copy or download it; no server stores it.
 	</p>
 </section>
 
@@ -442,6 +456,13 @@
 		}
 	}
 
+	.folio-note {
+		max-width: 860px;
+		margin: 9px 0 10px;
+		color: var(--muted);
+		font-size: 12.5px;
+		line-height: 1.65;
+	}
 
 	.persist-row {
 		margin: 0 0 10px;
@@ -504,6 +525,13 @@
 		cursor: pointer;
 	}
 
+	.restore-note {
+		max-width: 820px;
+		margin: 8px 0 9px;
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.6;
+	}
 
 	.restore-actions {
 		margin-bottom: 10px;

@@ -13,6 +13,10 @@
 		<div class="wrap">
 			<span class="small-caps">Urth · Tools index</span>
 			<h1 class="display-title">Urth Tools</h1>
+			<p class="lede">
+				Public tools for the world of Urth, all collected under <strong>/tools</strong>. No account is
+				needed.
+			</p>
 		</div>
 	</section>
 
@@ -110,6 +114,29 @@
 			</div>
 
 			<aside class="margin-col" aria-label="Notes">
+				<div class="margin-note">
+					<h3>Access</h3>
+					<p>
+						Every tool is public and needs no account. Local work stays in your browser; export or
+						save it when you choose.
+					</p>
+				</div>
+				<div class="margin-note">
+					<h3>Local work</h3>
+					<p>
+						Character Builder and Conlang Forge save in this browser’s vault. Export a
+						<a href="/tools/characters">Urth Folio</a> to back up or move your work.
+					</p>
+				</div>
+				<div class="margin-note">
+					<h3>Community archive</h3>
+					<p>
+						Members with a maintainer invite code can use <strong>Urth Courier</strong> to save an
+						encrypted archive in the community GitHub and reopen it with a Waybill. No personal
+						GitHub account is needed. See
+						<a href="/tools/how-it-works">how it works</a>.
+					</p>
+				</div>
 				<div class="margin-note">
 					<h3>Elsewhere on Urth</h3>
 					<p>

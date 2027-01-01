@@ -351,6 +351,11 @@
 		<header class="page-head">
 			<span class="small-caps">Neighbors · Compare and brief</span>
 			<h1 class="display-title">Neighbors</h1>
+			<p class="lede">
+				Compare the nations bordering a planned one using their current public TEPwiki pages. The
+				table is built in your browser from their infoboxes; an optional neighbor brief adds short,
+				quoted context from the same pages.
+			</p>
 		</header>
 
 		<form class="neighbor-form" onsubmit={loadNeighbors}>
@@ -368,6 +373,7 @@
 				<button class="btn btn-yellow" type="submit" disabled={loading}>
 					{loading ? 'Reading pages…' : 'Compare neighbors'}
 				</button>
+				<span class="form-hint">No account required. Nothing is stored.</span>
 			</div>
 		</form>
 
@@ -436,6 +442,11 @@
 					</table>
 				</div>
 
+				<p class="table-note">
+					Values come from the current public infoboxes. Density is calculated from the latest listed
+					population and km² area when both are present; missing fields stay blank. Links go to the
+					exact revisions read.
+				</p>
 				{#if copyStatus}
 					<p class="status-msg" role="status">{copyStatus}</p>
 				{/if}
@@ -527,6 +538,7 @@
 				</section>
 			{/if}
 		{/if}
+
 	</div>
 </main>
 
@@ -739,6 +751,12 @@
 		overflow-wrap: anywhere;
 	}
 
+	.table-note {
+		margin: 8px 0 0;
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.55;
+	}
 
 	.status-msg {
 		margin: 9px 0 0;

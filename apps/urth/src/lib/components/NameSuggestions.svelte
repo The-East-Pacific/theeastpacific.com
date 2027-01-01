@@ -90,7 +90,9 @@
 		<span class="suggest-source">cuename.com · procedural, not AI</span>
 	</div>
 	<p class="suggest-note">
-		Optional. Only the style, count and optional gender are sent to cuename.com.
+		Optional. Choose a name style and an optional gender, then pick a name to fill the Name field.
+		Only the style, count and optional gender are sent to cuename.com; no character details leave
+		this browser.
 	</p>
 	<div class="suggest-controls">
 		<div class="suggest-field grow">
@@ -143,7 +145,8 @@
 	{/if}
 
 	<p class="suggest-credit">
-		Name data from <a href="https://cuename.com" target="_blank" rel="noopener">cuename.com ↗</a>.
+		Name data from <a href="https://cuename.com" target="_blank" rel="noopener">cuename.com ↗</a>. If
+		the service is unavailable, type a name manually.
 	</p>
 </section>
 

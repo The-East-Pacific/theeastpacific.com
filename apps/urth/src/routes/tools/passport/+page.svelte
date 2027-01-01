@@ -151,6 +151,10 @@
 				<header class="page-head">
 					<span class="small-caps">Urth Passport · Starting sheet</span>
 					<h1 class="display-title">Urth Passport</h1>
+					<p class="lede">
+						Five questions about what you enjoy, then three places to read about and three roles
+						to try. Results are suggestions, not a test or a rule.
+					</p>
 				</header>
 
 				<div class="sheet">
@@ -165,9 +169,13 @@
 						<li>What kind of role sounds most like you?</li>
 						<li>How do you want to arrive?</li>
 					</ul>
-					<p class="sheet-note">No signup. No nation required. Nothing to write.</p>
+					<p class="sheet-note">
+						No signup. No nation required. Nothing to write. Your answers and optional name stay in
+						this browser; shared links include only your choices.
+					</p>
 					<button class="btn btn-yellow" type="button" onclick={startQuiz}>Begin the sheet</button>
 				</div>
+
 			</div>
 		</section>
 	{:else if stage === 'quiz'}
@@ -214,7 +222,10 @@
 					</div>
 				</div>
 
-				<p class="privacy-note">Answers stay in this browser tab.</p>
+				<p class="privacy-note">
+					Nothing here is sent to a server or saved to an account. Your answers stay in this browser
+					tab.
+				</p>
 			</div>
 		</section>
 	{:else if result}
@@ -223,6 +234,10 @@
 				<header class="page-head result-head">
 					<span class="small-caps">Urth Passport · Result</span>
 					<h1 class="display-title">Your result</h1>
+					<p class="lede">
+						Three places to read about, three roles to try and some first steps. Nothing here
+						obliges you to join, claim or write anything.
+					</p>
 					{#if startedFromLink}
 						<p class="linked-note">Loaded from a shared link. Take the sheet again to change your answers.</p>
 					{/if}
@@ -279,6 +294,10 @@
 
 				<section class="result-block">
 					<h2 class="section-title">Places to read first</h2>
+					<p class="block-note">
+						Matched from your choices, not from a ranking. Blurbs are drawn from the linked public
+						TEPwiki pages.
+					</p>
 					<div class="place-list">
 						{#each result.places as match, index (match.place.id)}
 							<article class="place-entry" class:top-match={index === 0}>
@@ -303,6 +322,9 @@
 
 				<section class="result-block">
 					<h2 class="section-title">Roles to try</h2>
+					<p class="block-note">
+						Starting points, not rules. Ask a nation’s players what they need before settling on one.
+					</p>
 					<div class="role-list">
 						{#each result.roles as suggestion (suggestion.role.id)}
 							<article class="role-entry" class:primary-role={suggestion.primary}>
@@ -335,6 +357,11 @@
 					</ol>
 				</section>
 
+				<p class="footnote">
+					Urth Passport is a keepsake and orientation sheet, not an official document, map claim or
+					canon ruling. Descriptions come from public TEPwiki pages linked above. The sheet runs
+					entirely in your browser.
+				</p>
 			</div>
 		</section>
 	{/if}
@@ -670,6 +697,13 @@
 		border-top: 1px solid var(--ink);
 	}
 
+	.block-note {
+		max-width: 680px;
+		margin: 0 0 8px;
+		color: var(--muted);
+		font-size: 12.5px;
+		line-height: 1.65;
+	}
 
 	.place-entry,
 	.role-entry {
@@ -780,6 +814,14 @@
 		line-height: 1.65;
 	}
 
+	.footnote {
+		margin-top: 24px;
+		padding-top: 13px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.65;
+	}
 
 	@media print {
 		:global(header.masthead),
@@ -787,6 +829,7 @@
 		.name-field,
 		.result-actions,
 		.copy-note,
+		.footnote,
 		.result-head .small-caps {
 			display: none !important;
 		}

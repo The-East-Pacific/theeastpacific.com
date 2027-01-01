@@ -471,6 +471,11 @@
 		<header class="page-head">
 			<span class="small-caps">Conlang Forge</span>
 			<h1 class="display-title">Conlang Forge</h1>
+			<p class="lede">
+				Set out sounds and spelling, keep a dictionary of words and meanings, write grammar notes
+				and generate names from your own rules. Start with a blank language or the Packilvanian
+				starter. Work saves in this browser; export JSON, CSV or Markdown when you need a copy.
+			</p>
 		</header>
 
 		{#if !loaded}
@@ -535,6 +540,10 @@
 						<span class="small-caps">Language profile</span>
 						<h2 class="section-title">Language profile</h2>
 					</header>
+					<p class="panel-note">
+						Keep the name, purpose and source of this language here. The other tabs hold the working
+						parts: sounds, dictionary, grammar notes, name forge and exports.
+					</p>
 					<div class="form-grid">
 						<div class="work-field">
 							<label for="lang-name">Language name</label>
@@ -638,6 +647,11 @@
 						<span class="small-caps">Sounds &amp; spelling</span>
 						<h2 class="section-title">Sound rules</h2>
 					</header>
+					<p class="panel-note">
+						The name generator uses these lists to build new names. Separate sounds with commas or spaces;
+						digraphs such as <em>sh</em> or <em>th</em> count as one item. These are working rules for
+						your language, not a claim about real-world linguistics.
+					</p>
 					<div class="form-grid">
 						<div class="work-field">
 							<label for="sound-onsets">Onsets <span>sounds that begin a syllable</span></label>
@@ -719,6 +733,12 @@
 						<span class="small-caps">Dictionary</span>
 						<h2 class="section-title">Dictionary</h2>
 					</header>
+					<p class="panel-note">
+						Keep the language’s vocabulary here: words, phrases, affixes and names you want to
+						remember. Source-backed entries cite a page and revision; drafts are your own notes;
+						reviewed entries have been checked by a conlanger. Nothing here is automatic canon.
+					</p>
+
 					<div class="dict-toolbar">
 						<div class="work-field grow">
 							<label for="dict-search">Search dictionary</label>
@@ -978,6 +998,10 @@
 						<span class="small-caps">Grammar &amp; notes</span>
 						<h2 class="section-title">Grammar and notes</h2>
 					</header>
+					<p class="panel-note">
+						A few starters for the shape of the language. Keep notes short or long; this is your
+						working notebook, not a finished reference grammar.
+					</p>
 					<div class="form-grid">
 						<div class="work-field">
 							<label for="grammar-word-order">Basic word order</label>
@@ -1045,6 +1069,10 @@
 						<span class="small-caps">Name forge</span>
 						<h2 class="section-title">Name generator</h2>
 					</header>
+					<p class="panel-note">
+						Names are generated from this language’s onset, vowel, coda and ending rules. They are
+						suggestions, not attested words; keep one as a draft dictionary entry if it fits.
+					</p>
 					<div class="names-layout">
 						<div class="name-controls">
 							<fieldset class="radio-fieldset">
@@ -1128,6 +1156,10 @@
 							{:else}
 								<p class="empty-note">Generate a batch to see suggestions.</p>
 							{/if}
+							<p class="name-footnote">
+								Names follow the rules on the Sounds tab. They are not checked against TEPwiki, and
+								generated names are not dictionary entries until you keep them.
+							</p>
 						</div>
 					</div>
 				</section>
@@ -1137,6 +1169,11 @@
 						<span class="small-caps">Export, import &amp; blueprint</span>
 						<h2 class="section-title">Export and import</h2>
 					</header>
+					<p class="panel-note">
+						These exports cover this language project: JSON includes the profile and full dictionary,
+						while CSV and Markdown are for reading, sharing or moving words into a spreadsheet. For one
+						archive of every character and language, use the Urth Folio panel above.
+					</p>
 					<div class="export-actions">
 						<button class="btn btn-yellow" type="button" onclick={downloadProject}>Download project JSON</button>
 						<button class="btn btn-light" type="button" onclick={downloadCsv}>Download dictionary CSV</button>
@@ -1156,6 +1193,7 @@
 					{#if importError}
 						<p class="inline-error" role="alert">{importError}</p>
 					{/if}
+
 				</section>
 			{/if}
 		{:else}
@@ -1164,6 +1202,14 @@
 				<button class="btn btn-yellow" type="button" onclick={createProject}>Start a new language</button>
 			</div>
 		{/if}
+
+		<p class="source-note">
+			Built-in starter source:
+			<a class="text-link" href="https://tep.wiki/wiki/Packilvanian_language" target="_blank" rel="noopener">
+				Packilvanian language on TEPwiki, revision 86085 ↗
+			</a>. User-created words stay in this browser’s local vault (IndexedDB with localStorage
+			fallback) until you export a Urth Folio.
+		</p>
 	</div>
 </main>
 
@@ -1823,6 +1869,15 @@
 		overflow: hidden;
 		clip: rect(0 0 0 0);
 		white-space: nowrap;
+	}
+
+	.source-note {
+		margin-top: 30px;
+		padding-top: 13px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11.5px;
+		line-height: 1.65;
 	}
 
 	@media print {
