@@ -62,8 +62,14 @@ their `/tools/...` routes in the Worker. The Worker in
   stored. The browser never receives the Modal URL or token.
 - `/api/courier/*` — invite-gated, encrypted Urth Courier archive routes
   (`apps/urth/worker/courier.js`); no personal GitHub tokens.
+- `/ops/draft-room` and `/api/draft-room/*` — hidden Draft Room gated by shared
+  ChatTEP Discord sign-in (`apps/urth/worker/draft-room.js`). Returns 404 unless
+  `DRAFT_ROOM_ENABLED=true`; uses `DRAFT_ROOM_SSO_SECRET` (same value in the
+  ChatTEP Worker), `DRAFT_ROOM_SESSION_SECRET`, and KV binding `DRAFT_ROOM_KV`.
+  Signed-out visitors are redirected to `https://chat.tep.one/auth/draft-room`.
 
-All other requests are served from the static build via the `ASSETS` binding.
+All other requests are served from the static build via the `ASSETS` binding,
+except Draft Room page requests, which require a valid Draft Room session first.
 
 ### Urth AI tasks (optional; self-hosted LFM3 on Modal)
 

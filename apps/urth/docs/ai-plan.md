@@ -45,8 +45,10 @@ This file records the agreed AI plan for the public Urth tools and the hidden
   check. Worker AI status currently returns `{"ok":true,"enabled":false}`.
 - Usage limits are **not implemented** (see below).
 - Public-module AI options beyond Neighbors are **planned, not wired**.
-- Draft Room FAQ seed + shared ChatTEP sign-in gate are coded; no Ask/provider
-  routes yet. Awaiting ChatTEP/Urth deployment and secrets before enabling.
+- Draft Room FAQ seed + shared ChatTEP sign-in gate are **live**:
+  `/ops/draft-room` redirects signed-out visitors to ChatTEP;
+  `/api/draft-room/status` reports configured/enabled. No Ask/provider routes
+  yet. Real Discord login should be checked by a maintainer.
 - Courier live storage still needs `COURIER_GITHUB_TOKEN` (separate work).
 
 ## Public site AI plan
@@ -259,10 +261,12 @@ labeled experiments if ever used).
 
 1. **FAQ data + hidden FAQ browser** — **done** (`/ops/draft-room` with 12 seed
    entries, search and category filters; Worker gate keeps it 404 until enabled).
-2. **Shared ChatTEP SSO gate + status/me routes** — **coded and tested locally**
-   (ChatTEP `/auth/draft-room` + handoff; Urth `worker/draft-room.js`,
-   `worker/draft-room.test.mjs`). Pending: set secrets in both Workers, deploy
-   ChatTEP, deploy Urth, then set `DRAFT_ROOM_ENABLED=true`.
+2. **Shared ChatTEP SSO gate + status/me routes** — **live** (ChatTEP
+   `/auth/draft-room` + handoff; Urth `worker/draft-room.js`,
+   `worker/draft-room.test.mjs`). ChatTEP version `c77bb887-a99d-4870-8807-2b0ffc818cd8`,
+   Urth version `1e5ccbae-a7a4-487e-bae5-1cdfff7fe67f` before enabling, then
+   `DRAFT_ROOM_ENABLED=true`. Signed-out checks pass; real Discord login check
+   pending a maintainer.
 3. Ask mode: CLōD (ZDR) default, Aion creative option, AxForge reserve, OVH
    fallback; FAQ context and citations; Draft Room credit ledger/cooldowns.
 4. Climate guided mode using FAQ entries and structured follow-up fields.
@@ -271,9 +275,9 @@ labeled experiments if ever used).
 
 ### Open items before/while building Draft Room
 
-- Deploy ChatTEP `/auth/draft-room` and set `DRAFT_ROOM_SSO_SECRET` in both
-  Workers; set `DRAFT_ROOM_SESSION_SECRET` in Urth; deploy Urth; verify signed
-  out and signed in flows, then set `DRAFT_ROOM_ENABLED=true`.
+- Real Discord login test on `/ops/draft-room` (signed out/redirected flow is
+  verified live; ChatTEP `/auth/draft-room` redirects to Discord OAuth with
+  `redirect_uri=https://chat.tep.one/auth/discord/callback`).
 - Create provider accounts/keys; confirm Aion card verification and model IDs.
 - Finalise initial FAQ source list and seed entries.
 - Decide whether FAQ JSON lives in the public site repo or a private repo.
