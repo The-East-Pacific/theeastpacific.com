@@ -351,11 +351,6 @@
 		<header class="page-head">
 			<span class="small-caps">Neighbors · Compare and brief</span>
 			<h1 class="display-title">Neighbors</h1>
-			<p class="lede">
-				Compare the nations bordering a planned one using their current public TEPwiki pages. The
-				table is built in your browser from their infoboxes; an optional neighbor brief adds short,
-				quoted context from the same pages.
-			</p>
 		</header>
 
 		<form class="neighbor-form" onsubmit={loadNeighbors}>
@@ -373,7 +368,6 @@
 				<button class="btn btn-yellow" type="submit" disabled={loading}>
 					{loading ? 'Reading pages…' : 'Compare neighbors'}
 				</button>
-				<span class="form-hint">No account required. Nothing is stored.</span>
 			</div>
 		</form>
 
@@ -442,11 +436,6 @@
 					</table>
 				</div>
 
-				<p class="table-note">
-					Values come from the current public infoboxes. Density is calculated from the latest listed
-					population and km² area when both are present; missing fields stay blank. Links go to the
-					exact revisions read.
-				</p>
 				{#if copyStatus}
 					<p class="status-msg" role="status">{copyStatus}</p>
 				{/if}
@@ -538,30 +527,6 @@
 				</section>
 			{/if}
 		{/if}
-
-		<section class="about-neighbors">
-			<h2 class="section-title">How this works</h2>
-			<ul class="plain-list">
-				<li>
-					<strong>Current public revisions.</strong> Each neighbor is read through the public TEPwiki
-					API. Nothing is stored by this site.
-				</li>
-				<li>
-					<strong>Choose the neighbors.</strong> The tool does not draw borders or guess which nations
-					are adjacent; you select the pages that matter to your plan.
-				</li>
-				<li>
-					<strong>Optional AI brief.</strong> When switched on, one fixed task asks our self-hosted
-					LFM3 model for short quoted points from each selected page. No chat, no writing help and no
-					automatic changes. Unquoted suggestions are dropped.
-				</li>
-				<li>
-					<strong>Related tools:</strong> <a class="text-link" href="/tools/founding-office">Founding Office</a>,
-					<a class="text-link" href="/tools/snapshot/check">Snapshot Check</a> and
-					<a class="text-link" href="/tools/how-it-works">how these tools work</a>.
-				</li>
-			</ul>
-		</section>
 	</div>
 </main>
 
@@ -774,12 +739,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	.table-note {
-		margin: 8px 0 0;
-		color: var(--muted);
-		font-size: 11.5px;
-		line-height: 1.55;
-	}
 
 	.status-msg {
 		margin: 9px 0 0;
@@ -891,15 +850,7 @@
 		color: var(--ink);
 	}
 
-	.about-neighbors {
-		margin-top: 26px;
-		padding-top: 20px;
-		border-top: 1px solid var(--ink);
-	}
 
-	.about-neighbors .plain-list {
-		margin-top: 10px;
-	}
 
 	@media print {
 		:global(header.masthead),
@@ -908,7 +859,6 @@
 		.neighbor-form,
 		.table-actions,
 		.ai-panel,
-		.about-neighbors,
 		.status-msg,
 		.error-box {
 			display: none !important;

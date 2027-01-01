@@ -6,7 +6,6 @@
 	import {
 		CONLANG_SCHEMA_VERSION,
 		CONLANG_STORAGE_KEY,
-		DICTIONARY_BLUEPRINT,
 		ENTRY_KINDS,
 		ENTRY_KIND_HELP,
 		ENTRY_STATUSES,
@@ -48,7 +47,7 @@
 		{ id: 'dictionary', label: 'Dictionary' },
 		{ id: 'grammar', label: 'Grammar & notes' },
 		{ id: 'names', label: 'Name generator' },
-		{ id: 'export', label: 'Export & blueprint' }
+		{ id: 'export', label: 'Export & import' }
 	];
 
 	let loaded = $state(false);
@@ -472,11 +471,6 @@
 		<header class="page-head">
 			<span class="small-caps">Conlang Forge</span>
 			<h1 class="display-title">Conlang Forge</h1>
-			<p class="lede">
-				Set out sounds and spelling, keep a dictionary of words and meanings, write grammar notes
-				and generate names from your own rules. Start with a blank language or the Packilvanian
-				starter. Work saves in this browser; export JSON, CSV or Markdown when you need a copy.
-			</p>
 		</header>
 
 		{#if !loaded}
@@ -541,10 +535,6 @@
 						<span class="small-caps">Language profile</span>
 						<h2 class="section-title">Language profile</h2>
 					</header>
-					<p class="panel-note">
-						Keep the name, purpose and source of this language here. The other tabs hold the working
-						parts: sounds, dictionary, grammar notes, name forge and exports.
-					</p>
 					<div class="form-grid">
 						<div class="work-field">
 							<label for="lang-name">Language name</label>
@@ -648,11 +638,6 @@
 						<span class="small-caps">Sounds &amp; spelling</span>
 						<h2 class="section-title">Sound rules</h2>
 					</header>
-					<p class="panel-note">
-						The name generator uses these lists to build new names. Separate sounds with commas or spaces;
-						digraphs such as <em>sh</em> or <em>th</em> count as one item. These are working rules for
-						your language, not a claim about real-world linguistics.
-					</p>
 					<div class="form-grid">
 						<div class="work-field">
 							<label for="sound-onsets">Onsets <span>sounds that begin a syllable</span></label>
@@ -734,12 +719,6 @@
 						<span class="small-caps">Dictionary</span>
 						<h2 class="section-title">Dictionary</h2>
 					</header>
-					<p class="panel-note">
-						Keep the language’s vocabulary here: words, phrases, affixes and names you want to
-						remember. Source-backed entries cite a page and revision; drafts are your own notes;
-						reviewed entries have been checked by a conlanger. Nothing here is automatic canon.
-					</p>
-
 					<div class="dict-toolbar">
 						<div class="work-field grow">
 							<label for="dict-search">Search dictionary</label>
@@ -999,10 +978,6 @@
 						<span class="small-caps">Grammar &amp; notes</span>
 						<h2 class="section-title">Grammar and notes</h2>
 					</header>
-					<p class="panel-note">
-						A few starters for the shape of the language. Keep notes short or long; this is your
-						working notebook, not a finished reference grammar.
-					</p>
 					<div class="form-grid">
 						<div class="work-field">
 							<label for="grammar-word-order">Basic word order</label>
@@ -1070,10 +1045,6 @@
 						<span class="small-caps">Name forge</span>
 						<h2 class="section-title">Name generator</h2>
 					</header>
-					<p class="panel-note">
-						Names are generated from this language’s onset, vowel, coda and ending rules. They are
-						suggestions, not attested words; keep one as a draft dictionary entry if it fits.
-					</p>
 					<div class="names-layout">
 						<div class="name-controls">
 							<fieldset class="radio-fieldset">
@@ -1157,10 +1128,6 @@
 							{:else}
 								<p class="empty-note">Generate a batch to see suggestions.</p>
 							{/if}
-							<p class="name-footnote">
-								Names follow the rules on the Sounds tab. They are not checked against TEPwiki, and
-								generated names are not dictionary entries until you keep them.
-							</p>
 						</div>
 					</div>
 				</section>
@@ -1170,11 +1137,6 @@
 						<span class="small-caps">Export, import &amp; blueprint</span>
 						<h2 class="section-title">Export and import</h2>
 					</header>
-					<p class="panel-note">
-						These exports cover this language project: JSON includes the profile and full dictionary,
-						while CSV and Markdown are for reading, sharing or moving words into a spreadsheet. For one
-						archive of every character and language, use the Urth Folio panel above.
-					</p>
 					<div class="export-actions">
 						<button class="btn btn-yellow" type="button" onclick={downloadProject}>Download project JSON</button>
 						<button class="btn btn-light" type="button" onclick={downloadCsv}>Download dictionary CSV</button>
@@ -1194,58 +1156,6 @@
 					{#if importError}
 						<p class="inline-error" role="alert">{importError}</p>
 					{/if}
-
-					<section class="blueprint-section">
-						<h3 class="blueprint-title">Dictionary blueprint</h3>
-						<p class="panel-note">
-							Every entry in the Dictionary tab uses the same fields, whether you type it, import
-							it or later have a backstage recipe propose a source-backed row for review.
-						</p>
-						<div class="table-scroll">
-							<table class="plain-table blueprint-table">
-								<thead>
-									<tr>
-										<th scope="col">Field</th>
-										<th scope="col">Required</th>
-										<th scope="col">What goes in it</th>
-									</tr>
-								</thead>
-								<tbody>
-									{#each DICTIONARY_BLUEPRINT as row (row.field)}
-										<tr>
-											<td><strong>{row.field}</strong></td>
-											<td>{row.required ? 'Yes' : 'No'}</td>
-											<td>{row.note}</td>
-										</tr>
-									{/each}
-								</tbody>
-							</table>
-						</div>
-
-						<div class="blueprint-columns">
-							<div>
-								<h4>Statuses</h4>
-								<ul class="blueprint-list">
-									{#each ENTRY_STATUSES as status (status)}
-										<li><strong>{status}</strong> — {ENTRY_STATUS_HELP[status]}</li>
-									{/each}
-								</ul>
-							</div>
-							<div>
-								<h4>Entry kinds</h4>
-								<ul class="blueprint-list">
-									{#each ENTRY_KINDS as kind (kind)}
-										<li><strong>{kind}</strong> — {ENTRY_KIND_HELP[kind]}</li>
-									{/each}
-								</ul>
-							</div>
-						</div>
-						<p class="blueprint-footnote">
-							Source-backed entries carry a page label, URL and revision. Drafts are the user’s own
-							working words. The written blueprint lives in
-							<code>apps/urth/docs/conlang-dictionary-blueprint.md</code>.
-						</p>
-					</section>
 				</section>
 			{/if}
 		{:else}
@@ -1254,14 +1164,6 @@
 				<button class="btn btn-yellow" type="button" onclick={createProject}>Start a new language</button>
 			</div>
 		{/if}
-
-		<p class="source-note">
-			Built-in starter source:
-			<a class="text-link" href="https://tep.wiki/wiki/Packilvanian_language" target="_blank" rel="noopener">
-				Packilvanian language on TEPwiki, revision 86085 ↗
-			</a>. User-created words stay in this browser’s local vault (IndexedDB with localStorage
-			fallback) until you export a Urth Folio.
-		</p>
 	</div>
 </main>
 
@@ -1914,85 +1816,6 @@
 		overflow-x: auto;
 	}
 
-	.plain-table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 12px;
-		line-height: 1.55;
-	}
-
-	.plain-table th {
-		padding: 7px 12px 7px 0;
-		border-bottom: 1px solid var(--ink);
-		color: var(--ink);
-		font-size: 9.5px;
-		font-weight: 800;
-		letter-spacing: 0.09em;
-		text-align: left;
-		text-transform: uppercase;
-	}
-
-	.plain-table td {
-		padding: 8px 12px 8px 0;
-		border-bottom: 1px solid var(--line);
-		color: var(--muted);
-		vertical-align: top;
-	}
-
-	.plain-table td:first-child {
-		color: var(--ink);
-		width: 20%;
-	}
-
-	.plain-table td:nth-child(2) {
-		width: 12%;
-	}
-
-	.blueprint-columns {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 18px 32px;
-		margin-top: 18px;
-	}
-
-	@media (min-width: 680px) {
-		.blueprint-columns {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	.blueprint-columns h4 {
-		margin: 0 0 5px;
-		font-family: var(--font-body);
-		font-size: 12px;
-		font-weight: 700;
-	}
-
-	.blueprint-list {
-		margin: 0;
-		padding-left: 1.1rem;
-		color: var(--muted);
-		font-size: 11.5px;
-		line-height: 1.6;
-	}
-
-	.blueprint-list strong {
-		color: var(--ink);
-	}
-
-	.blueprint-footnote {
-		margin: 16px 0 0;
-		color: var(--muted);
-		font-size: 11px;
-		line-height: 1.6;
-	}
-
-	.blueprint-footnote code {
-		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-		font-size: 10.5px;
-		color: var(--ink);
-	}
-
 	.visually-hidden {
 		position: absolute;
 		width: 1px;
@@ -2000,15 +1823,6 @@
 		overflow: hidden;
 		clip: rect(0 0 0 0);
 		white-space: nowrap;
-	}
-
-	.source-note {
-		margin-top: 30px;
-		padding-top: 13px;
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 11.5px;
-		line-height: 1.65;
 	}
 
 	@media print {

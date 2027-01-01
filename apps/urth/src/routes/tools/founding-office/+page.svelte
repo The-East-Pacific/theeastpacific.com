@@ -294,11 +294,7 @@
 		<header class="page-head">
 			<span class="small-caps">Founding Office · Urth</span>
 			<h1 class="display-title">Founding Office</h1>
-			<p class="lede">
-				A planning worksheet for a nation before making a claim. Enter a tentative area, compare it
-				with nations from public TEPwiki infoboxes, and download a brief. This is not a claim,
-				application or approval; claims remain with the Cartographers.
-			</p>
+			<p class="lede">Planning worksheet only. Claims remain with the Cartographers.</p>
 		</header>
 
 		<section class="office-section">
@@ -328,7 +324,6 @@
 						bind:value={areaInput}
 						placeholder="e.g. 150000"
 					/>
-					<small>Measure with Urth Atlas before treating this as your claim area.</small>
 				</div>
 				<div class="form-field">
 					<label for="office-population">Expected population <span>optional</span></label>
@@ -341,7 +336,6 @@
 						bind:value={populationInput}
 						placeholder="e.g. 24000000"
 					/>
-					<small>Leave blank to work from the comparator density band.</small>
 				</div>
 				<div class="form-field">
 					<label for="office-currency">Currency <span>as you would write it</span></label>
@@ -368,7 +362,6 @@
 							<option value={option}></option>
 						{/each}
 					</datalist>
-					<small>Descriptions in the datalist are copied from the comparator pages.</small>
 				</div>
 			</div>
 		</section>
@@ -384,11 +377,6 @@
 					<button class="btn btn-light btn-sm" type="button" onclick={clearComparators}>Clear</button>
 				</div>
 			</div>
-			<p class="section-note">
-				Density is computed from the latest valid population and area in each public TEPwiki
-				infobox. GDP per capita is shown as reported on the page; units are not converted. Links
-				go to the page and the exact revision used.
-			</p>
 			<div class="table-scroll">
 				<table class="comparator-table">
 					<thead>
@@ -518,39 +506,15 @@
 
 		<section class="office-section">
 			<div class="section-heading">
-				<span class="small-caps">Checklist</span>
-				<h2 class="section-title">Before posting a claim</h2>
-			</div>
-			<ol class="claim-checklist">
-				{#each checklist as item (item.title)}
-					<li><strong>{item.title}</strong> {item.detail}</li>
-				{/each}
-			</ol>
-			<p class="section-note">
-				Useful places: <a class="text-link" href="https://atlas.urthmaps.com" target="_blank" rel="noopener">Urth Atlas ↗</a>
-				and <a class="text-link" href="/tools/snapshot/check">Snapshot Check</a>. Claims and map decisions
-				belong with the Cartographers.
-			</p>
-		</section>
-
-		<section class="office-section">
-			<div class="section-heading">
 				<span class="small-caps">Brief</span>
 				<h2 class="section-title">Brief</h2>
 			</div>
-			<p class="section-note">
-				Everything below is built in your browser from the fields above and the public figures
-				in the comparison table. Nothing you type is sent anywhere.
-			</p>
 			<textarea class="brief-preview" readonly rows="15" value={brief} aria-label="Founding brief"></textarea>
 			<div class="brief-actions">
 				<button class="btn btn-yellow" type="button" onclick={copyBrief}>{copied ? 'Copied' : 'Copy brief'}</button>
 				<button class="btn btn-light" type="button" onclick={downloadBrief}>Download .md</button>
 				<button class="btn btn-light" type="button" onclick={() => window.print()}>Print</button>
 			</div>
-			<p class="source-note">
-				{data.note}
-			</p>
 		</section>
 	</div>
 </main>
@@ -607,13 +571,6 @@
 		gap: 8px;
 	}
 
-	.section-note {
-		max-width: 780px;
-		margin: 0 0 12px;
-		color: var(--muted);
-		font-size: 12.5px;
-		line-height: 1.7;
-	}
 
 	.form-grid {
 		display: grid;
@@ -672,11 +629,6 @@
 		outline-offset: 1px;
 	}
 
-	.form-field small {
-		color: var(--muted);
-		font-size: 10.5px;
-		line-height: 1.5;
-	}
 
 	.table-scroll {
 		overflow-x: auto;
@@ -869,38 +821,9 @@
 		font-size: 12px;
 	}
 
-	.claim-checklist {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		counter-reset: checklist;
-		border-top: 1px solid var(--line);
-	}
 
-	.claim-checklist li {
-		position: relative;
-		padding: 9px 0 10px 30px;
-		border-bottom: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 12.5px;
-		line-height: 1.65;
-		counter-increment: checklist;
-	}
 
-	.claim-checklist li::before {
-		content: counter(checklist, decimal-leading-zero);
-		position: absolute;
-		left: 0;
-		top: 10px;
-		color: var(--green);
-		font-size: 10px;
-		font-weight: 800;
-		letter-spacing: 0.04em;
-	}
 
-	.claim-checklist strong {
-		color: var(--ink);
-	}
 
 	.brief-preview {
 		display: block;
@@ -925,14 +848,6 @@
 		margin-top: 10px;
 	}
 
-	.source-note {
-		margin-top: 18px;
-		padding-top: 12px;
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 11.5px;
-		line-height: 1.65;
-	}
 
 	@media print {
 		:global(header.masthead),

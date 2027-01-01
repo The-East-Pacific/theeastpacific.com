@@ -196,11 +196,6 @@
 		<header class="page-head">
 			<span class="small-caps">Urth Snapshot · Info cards</span>
 			<h1 class="display-title">Urth Snapshot</h1>
-			<p class="lede">
-				Paste any TEPwiki article link or page title to read its current infobox and make an info
-				card for a forum signature or profile. Download it as a PNG. Fields flagged high or medium by
-				Snapshot Check are left off the card.
-			</p>
 		</header>
 
 		<div class="maker-grid">
@@ -309,10 +304,6 @@
 					>
 						<canvas bind:this={canvasEl} width="1200" height="400" aria-hidden="true"></canvas>
 					</div>
-					<p class="preview-note">
-						The PNG downloads at twice the preview size. Missing fields are omitted rather than
-						invented.
-					</p>
 				{:else if entity}
 					<div class="preview-empty">
 						<p>
@@ -327,33 +318,6 @@
 				{/if}
 			</section>
 		</div>
-
-		<section class="notes-section">
-			<h2 class="section-title">Card formats and data</h2>
-			<ul class="plain-list">
-				<li>
-					<strong>Forum signatures.</strong> The signature card is 600 × 200 (downloaded at
-					1200 × 400). It fits forum signature blocks that allow images.
-				</li>
-				<li>
-					<strong>Profile cards.</strong> The profile card is 480 × 600 (downloaded at 960 × 1200)
-					for profile pages, wiki user pages, or places without a signature limit.
-				</li>
-				<li>
-					<strong>Any page with an Infobox.</strong> Paste any TEPwiki article link or title. Facts
-					come from the page’s current Infobox template; fields with high or medium Snapshot Check
-					flags are hidden.
-				</li>
-				<li>
-					<strong>Drawn in your browser.</strong> The PNG is generated locally from the page data;
-					no image is uploaded or stored.
-				</li>
-			</ul>
-			<p>
-				You can inspect the full checks for any page with
-				<a class="text-link" href="/tools/snapshot/check">Snapshot Check →</a>
-			</p>
-		</section>
 	</div>
 </main>
 
@@ -602,37 +566,15 @@
 		max-width: 340px;
 	}
 
-	.preview-note {
-		margin: 8px 0 0;
-		color: var(--muted);
-		font-size: 11px;
-		line-height: 1.55;
-	}
 
-	.notes-section {
-		margin-top: 32px;
-		padding-top: 22px;
-		border-top: 1px solid var(--ink);
-	}
 
-	.notes-section .plain-list {
-		margin-top: 10px;
-	}
 
-	.notes-section > p {
-		margin: 13px 0 0;
-		color: var(--muted);
-		font-size: 12.5px;
-		line-height: 1.65;
-	}
 
 	@media print {
 		:global(header.masthead),
 		:global(footer.footer),
 		.controls,
-		.preview-head,
-		.preview-note,
-		.notes-section {
+		.preview-head {
 			display: none !important;
 		}
 

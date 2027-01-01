@@ -72,11 +72,6 @@
 		<header class="page-head">
 			<span class="small-caps">The Chronicle</span>
 			<h1 class="display-title">The Chronicle</h1>
-			<p class="lede">
-				A timeline from public TEPwiki pages: foundings, unions, revolutions and transitions, with
-				every entry linked to the revision it came from. {data.events.length} entries from
-				{data.sourceCount} pages.
-			</p>
 		</header>
 
 		<form class="filters" onsubmit={(event) => event.preventDefault()}>
@@ -147,24 +142,6 @@
 			</p>
 		{/if}
 
-		<section class="about-chronicle">
-			<h2 class="section-title">About this timeline</h2>
-			<ul class="plain-list">
-				<li>
-					<strong>Where the dates come from:</strong> the “established” fields in public TEPwiki
-					infoboxes, plus two dated diplomatic milestones from the Christie Island article. Each
-					entry links to the page and revision it came from.
-				</li>
-				<li>
-					<strong>Dates are shown as written.</strong> Approximate and century dates are marked with
-					“c.” and placed in the era of their earliest likely year.
-				</li>
-				<li>
-					<strong>Not a complete history.</strong> This is a starting chronology that can grow as
-					more pages are added. It includes only events that appear on the linked pages.
-				</li>
-			</ul>
-		</section>
 	</div>
 </main>
 
@@ -342,13 +319,4 @@
 		cursor: pointer;
 	}
 
-	.about-chronicle {
-		margin-top: 32px;
-		padding-top: 20px;
-		border-top: 1px solid var(--ink);
-	}
-
-	.about-chronicle .plain-list {
-		margin-top: 10px;
-	}
 </style>

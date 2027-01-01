@@ -144,10 +144,6 @@
 		<header class="page-head">
 			<span class="small-caps">Snapshot Check</span>
 			<h1 class="display-title">Snapshot Check</h1>
-			<p class="lede">
-				Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers.
-				Results link back to the revision they came from.
-			</p>
 		</header>
 
 		<form class="check-form" onsubmit={submit}>
@@ -274,35 +270,9 @@
 					{/if}
 				</section>
 
-				<p class="result-note">
-					Snapshot Check reads the current public TEPwiki infobox and runs arithmetic and format
-					checks. Values are shown as written; nothing is auto-corrected.
-				</p>
 			</article>
 		{/if}
 
-		<section class="about-check">
-			<h2 class="section-title">How this check works</h2>
-			<ul class="plain-list">
-				<li>
-					<strong>Reads one current revision.</strong> The link is resolved through the public
-					TEPwiki API; nothing is stored by this site.
-				</li>
-				<li>
-					<strong>Checks the numbers.</strong> Area conversions, population density, GDP total
-					versus per-capita × population, population fields that look like years, Gini and HDI
-					ranges, currency code format and missing core infobox fields.
-				</li>
-				<li>
-					<strong>Flags are questions, not verdicts.</strong> Missing fields stay blank and nothing
-					is rewritten. A clean pass means only that no rule tripped.
-				</li>
-				<li>
-					<strong>Related tools:</strong> <a class="text-link" href="/tools/snapshot">Urth Snapshot</a>
-					cards, and <a class="text-link" href="/tools/how-it-works">how these tools work</a>.
-				</li>
-			</ul>
-		</section>
 	</div>
 </main>
 
@@ -614,24 +584,8 @@
 		font-size: 10px;
 	}
 
-	.result-note {
-		margin: 20px 0 0;
-		padding-top: 12px;
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 11.5px;
-		line-height: 1.65;
-	}
 
-	.about-check {
-		margin-top: 24px;
-		padding-top: 22px;
-		border-top: 1px solid var(--ink);
-	}
 
-	.about-check .plain-list {
-		margin-top: 10px;
-	}
 
 	@media (max-width: 600px) {
 		td:first-child {
