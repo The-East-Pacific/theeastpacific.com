@@ -9,6 +9,18 @@ the same files and can stay neutral unless you want to change them too.
 Baseline tone: plain descriptions, tool names as headings, no slogans, and AI /
 source policy kept in one place — `/tools/how-it-works`.
 
+## Rewrite working files
+
+All public copy is in rewrite scope, including buttons, labels, messages and
+public API error strings. The files for the rewrite are:
+
+- [`copy-inventory.md`](./copy-inventory.md) — source-linked inventory of every
+  public string (Part A), with long data tables in appendices.
+- [`copy-rewrite-draft.md`](./copy-rewrite-draft.md) — complete first-draft
+  rewrite for review (Part B). Live pages stay on this baseline until sections
+  are approved.
+- This deck — quick reference for editorial copy and dynamic-copy locations.
+
 ## Shared
 
 - **Brand tagline (under Urth in the header):** Worldbuilding
