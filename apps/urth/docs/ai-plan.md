@@ -100,14 +100,25 @@ from the site, `noindex`.
 
 ### Access and placement
 
-- Route: `/ops/draft-room` (FAQ seed built). Keep it outside public navigation.
-- Must be protected by **Cloudflare Access** (real auth, not just an unlisted
-  URL). Protect both the page (`/ops/draft-room*`) and Worker API routes
-  (`/api/draft-room*`).
-- Worker gate: Draft Room returns 404 unless `DRAFT_ROOM_ENABLED=true`; even then
-  it expects `Cf-Access-Jwt-Assertion` unless `DRAFT_ROOM_ACCESS_REQUIRED=false`
-  (local testing only). Configure Access before setting `DRAFT_ROOM_ENABLED`.
-  Do not enable provider keys before Access is in place.
+**Clarification (1 January 2027):** Draft Room is intended to be **ChatTEP for
+Urth worldbuilding** — community-facing, gated like ChatTEP (Discord sign-in
+restricted to TEP Discord members, daily credits/cooldowns), not permanently
+maintainer-only. Cloudflare Access is for staging/preview until that gate is
+built; do not treat the current 404 gate as the final access model.
+
+- Current route: `/ops/draft-room` (FAQ seed built, unlisted).
+- Current Worker gate: returns 404 unless `DRAFT_ROOM_ENABLED=true` and
+  `Cf-Access-Jwt-Assertion` is present (or `DRAFT_ROOM_ACCESS_REQUIRED=false` for
+  local testing). This is a staging safeguard only.
+- Final gate TBD: reuse ChatTEP Discord sign-in/session and membership check, or
+  replicate it. Credits/cooldowns may be shared with ChatTEP or separate; confirm
+  before implementation.
+- If community prompts are accepted, update data rules: explicit disclosure of
+  provider data terms, no private/community-secret data, no server-side prompt
+  retention unless agreed, FAQ/wiki context only where possible.
+- Capacity check required: Aion 20K tokens/day and CLōD 50 requests/day are
+  shared provider-account limits; per-user credits and global caps must fit
+  within them or more provider capacity/paid fallback is needed.
 - No member accounts, no public access, no auto-publishing.
 
 ### Features
