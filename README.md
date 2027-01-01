@@ -111,6 +111,8 @@ All public page and workbench copy, with source file locations for rewriting, is
 indexed in [`apps/urth/docs/copy-deck.md`](apps/urth/docs/copy-deck.md).
 Deployment, smoke test, proxy-token environment variables, task examples and
 cost notes are in [`apps/urth/modal/README.md`](apps/urth/modal/README.md).
+The broader public-AI and hidden Draft Room plan is recorded in
+[`apps/urth/docs/ai-plan.md`](apps/urth/docs/ai-plan.md).
 
 To publish `urth.tep.one`, the `Deploy Urth` workflow needs `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` repository secrets for the TEP Cloudflare account that owns the
@@ -120,9 +122,19 @@ DNS and the certificate are created on deploy.
 
 ## Content
 
-- News posts: `apps/news/src/content/blog` (synced from the forum)
+- News posts: `apps/news/src/content/blog` (synced from the forum, plus hand-written Markdown posts)
 - Latest forum topics: `apps/news/src/data/latest-topics.json`
-- Portal docs: `apps/portal/src/content/docs`
+- Portal docs: `apps/portal/src/content/docs` (Markdown world and community pages)
+
+Anyone can add a page by copying a template from [`templates/`](templates/README.md) into the matching folder and editing it in GitHub's web editor. The full walkthrough, frontmatter reference and Markdown basics are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+```bash
+npm run templates       # list every page template
+npm run check:content   # check titles, dates and leftover placeholders
+npm run new -- world urth nation aurora-republic --title "Aurora Republic"
+```
+
+New Markdown files add their page, route and sidebar entry automatically. World and community pages read `title`, `description`, `navLabel`, `order`, `updated`, `draft` and `hidden` from their frontmatter; see `CONTRIBUTING.md`.
 
 Refresh content:
 

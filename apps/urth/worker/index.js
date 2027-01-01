@@ -31,6 +31,19 @@ const LEGACY_TOOL_REDIRECTS = new Map([
 	['/how-it-works', '/tools/how-it-works']
 ]);
 
+function isDraftRoomPath(pathname) {
+	return pathname.startsWith('/ops/draft-room') || pathname.startsWith('/api/draft-room');
+}
+
+function draftRoomBlocked(request, env, url) {
+	if (!isDraftRoomPath(url.pathname)) return false;
+	// Keep hidden until a maintainer explicitly enables it after configuring
+	// Cloudflare Access on both the page and API paths.
+	if (String(env.DRAFT_ROOM_ENABLED ?? '') !== 'true') return true;
+	if (String(env.DRAFT_ROOM_ACCESS_REQUIRED ?? 'true') === 'false') return false;
+	return !(request.headers.get('Cf-Access-Jwt-Assertion') ?? '').trim();
+}
+
 function legacyToolRedirect(url) {
 	const normalized = url.pathname.replace(/\/+$/, '') || '/';
 	const target = LEGACY_TOOL_REDIRECTS.get(normalized);
@@ -66,6 +79,15 @@ export default {
 		}
 		if (url.pathname === '/api/ai' || url.pathname.startsWith('/api/ai/')) {
 			return handleAi(request, env, url);
+		}
+		if (draftRoomBlocked(request, env, url)) {
+			if (url.pathname.startsWith('/api/')) {
+				return json({ ok: false, error: 'not_found', message: 'Not found.' }, 404);
+			}
+			return new Response('Not found', {
+				status: 404,
+				headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+			});
 		}
 		if (url.pathname === '/api/courier' || url.pathname.startsWith('/api/courier/')) {
 			return handleCourier(request, env, url);

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "climate-latitude",
+    "category": "Climate & biomes",
+    "question": "How does latitude shape a region’s climate?",
+    "shortAnswer": "Latitude sets the baseline amount of solar energy a region receives, which drives temperature bands and large-scale circulation.",
+    "details": "Equatorial regions receive strong sun year-round and tend to be warm and humid where moisture is available. Subtropical belts around 20–35° often contain deserts on the western sides of continents because dry air sinks there. Mid-latitudes around 35–60° usually have more variable weather and prevailing westerlies. High latitudes have low sun angles, cold winters and polar or subpolar conditions. Elevation, oceans, currents and mountains can shift local conditions far from the latitude baseline.",
+    "examples": [
+      "A coastal region at 45°N may be milder and wetter than an inland region at the same latitude.",
+      "A west-coast desert near 25°N is plausible where cold offshore water and sinking dry air meet."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "climate-rain-shadow",
+    "category": "Climate & biomes",
+    "question": "How do mountains create rain shadows?",
+    "shortAnswer": "Moist air rises over a mountain range, cools and drops rain on the windward side; the descending air on the far side is drier.",
+    "details": "Put the wet side on the side facing the prevailing wind. The leeward side can become dry steppe, desert or dry basin country depending on how much moisture was lost and how far inland the region sits. Rain shadows also affect rivers, farmland and settlement patterns, so trace them together instead of placing a desert and a rainforest at random.",
+    "examples": [
+      "Westerly winds striking a north–south mountain range can make the west slope wet and the east slope dry.",
+      "A dry interior behind a coastal range is more plausible than an isolated dry pocket on a wet coast."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "climate-ocean-currents",
+    "category": "Climate & biomes",
+    "question": "How do ocean currents and coasts change a climate?",
+    "shortAnswer": "Oceans moderate temperatures near coasts, while warm and cold currents can make a coast warmer or cooler and wetter or drier than its latitude alone suggests.",
+    "details": "Warm currents moving toward higher latitudes tend to warm and moisten the coasts they reach. Cold currents moving toward lower latitudes cool nearby air and can encourage fog and dry coastal conditions. Coastal regions generally have smaller seasonal temperature swings than interiors at the same latitude. Islands and peninsulas are often moderate but can also be windy and storm-prone.",
+    "examples": [
+      "A high-latitude west coast with a warm current can support a mild, wet climate.",
+      "A low-latitude west coast with a cold current may be cooler and drier than an east coast at the same latitude."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "climate-continentality",
+    "category": "Climate & biomes",
+    "question": "Why do inland places have more extreme seasons?",
+    "shortAnswer": "Land heats and cools faster than water, so places far from the ocean swing more between summer heat and winter cold and often receive less rainfall.",
+    "details": "Continentality increases with distance from the sea and with the size of the landmass upwind. Dry inland air can make daytime temperatures hotter and nighttime temperatures colder. Major mountain barriers can block maritime air entirely. Settlement, farming and transport in continental interiors often depend on rivers, lakes or groundwater rather than reliable rain.",
+    "examples": [
+      "Two towns at the same latitude can differ sharply if one is on a coast and the other is deep inland.",
+      "A wet coastal strip and a dry interior steppe make sense if a mountain barrier sits between them."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "climate-seasons",
+    "category": "Climate & biomes",
+    "question": "What causes seasons, and how do hemispheres differ?",
+    "shortAnswer": "Seasons come from the planet’s axial tilt as it orbits its star, not from distance to the star. Opposite hemispheres have opposite seasons.",
+    "details": "When the northern hemisphere tilts toward the sun it receives more direct light and longer days, giving northern summer while the southern hemisphere has winter. Near the equator days change less and temperatures vary less, but rainfall seasons and monsoons can still dominate. A worldbuilding tip: if you describe a northern winter, remember that a southern region at comparable latitude should be in summer.",
+    "examples": [
+      "A southern-hemisphere port may celebrate a harvest festival in what the north would call February.",
+      "Monsoon climates can matter more than temperature for farming calendars."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "biomes-region",
+    "category": "Climate & biomes",
+    "question": "How should I choose biomes for a region?",
+    "shortAnswer": "Start with latitude, rainfall and temperature, then layer in soil, rivers, mountains and disturbances like storms or fire.",
+    "details": "A simple order helps: (1) latitude and hemisphere; (2) distance from the sea; (3) prevailing winds and rain shadows; (4) temperature and rainfall; (5) rivers, lakes and groundwater; (6) soil quality and terrain; (7) recurring disturbances such as storms, floods or seasonal drought. Then place the biomes and the settlements, farms, roads and trade routes that follow them. A region should have a reason for each wet, dry, hot or cold pocket.",
+    "examples": [
+      "Tropical rainforest needs sustained moisture; a nearby dry belt needs a reason such as rain shadow or continental sinking air.",
+      "Grasslands can separate wetter forests from drier interior country."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "geography-rivers",
+    "category": "Geography",
+    "question": "How do rivers shape settlement and borders?",
+    "shortAnswer": "Rivers provide water, transport, fertile soil and defensive lines, so cities and borders often cluster along them.",
+    "details": "Headwaters are usually in high ground and tributaries join downstream. Floodplains and deltas offer rich farmland but carry flood risk; crossings and confluences are natural trade and control points. Rivers can unite a region economically while also acting as borders. Use terrain and rainfall to decide where rivers begin and flow; do not make a river run uphill or cross a dry desert without a plausible source and course.",
+    "examples": [
+      "A city at a narrow crossing point can grow rich by controlling trade.",
+      "A river delta can be densely farmed and difficult to govern as one unit."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "settlement-city-sites",
+    "category": "Population & cities",
+    "question": "What makes a plausible city site?",
+    "shortAnswer": "Water, food, transport, resources and defensibility are the usual anchors; most cities need at least one strong reason to be there.",
+    "details": "Look for a river crossing, harbour, natural spring, fertile plain, resource deposit, defensible hill or road junction. A capital may sit inland for defence and administration while a port handles trade. Avoid putting every city on a coast: river valleys, inland crossroads, mining towns, pilgrimage sites and agricultural centres are common too. The surrounding countryside must be able to feed the city or import enough food.",
+    "examples": [
+      "A river confluence with a hill fort makes a natural regional capital.",
+      "A dry inland city needs a reliable water source and a reason to exist, such as mining or a crossroads."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "population-density",
+    "category": "Population & cities",
+    "question": "What population density is plausible for a country?",
+    "shortAnswer": "There is no single correct number; density should follow arable land, water, climate, technology and how much of the country is actually habitable.",
+    "details": "Calculate density from the inhabited or arable portion as well as the total area, and compare with public examples at similar technology and geography. Mountain, desert and polar regions often have very low density while river plains and coasts can be much higher. A nomadic population, oasis towns, irrigated river valleys or a heavily urbanised island can all produce very different figures. Explain outliers with a concrete reason rather than inventing a number.",
+    "examples": [
+      "A desert country with one river valley may have low national density but high density along the river.",
+      "A small island with intensive fishing and trade can support a surprisingly dense population compared with its land area."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "economy-trade",
+    "category": "Economy & trade",
+    "question": "How do I make a country’s economy and trade plausible?",
+    "shortAnswer": "Start with what the land and people can produce reliably, then add transport, skills, demand and trade partners.",
+    "details": "List resources from the climate and geology: farmland, timber, fish, minerals, energy, crafts or services. Consider what is scarce and must be imported, and where the ports, roads, rivers or passes are. Trade routes follow lower transport cost and reliable security. A small state can specialise in a niche, banking, repair, shipping or a resource while importing staples. Keep currency values in the units reported on the page; do not invent exchange rates or currency conversions.",
+    "examples": [
+      "A mountain state with rich ore and a good pass may export metal and import grain.",
+      "A desert trading hub around an oasis can make money from caravan trade, water and protection."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "government-history",
+    "category": "Government & history",
+    "question": "How do I design a government that fits a country?",
+    "shortAnswer": "Fit institutions to the country’s geography, economy, history and legitimacy rather than treating every government as interchangeable.",
+    "details": "A coastline with many ports may need customs, naval and trade administration; a large river valley may need irrigation and flood management; a hereditary monarchy needs a succession story; a young republic needs its founding settlement. Ask who governs, who pays, who enforces and who can challenge a decision. No form of government is automatically stable: names alone do not explain how power works.",
+    "examples": [
+      "A city-state league may emerge where coastal cities share trade interests.",
+      "A frontier state may give local commanders power that its capital later struggles to take back."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  },
+  {
+    "id": "maps-scale",
+    "category": "Cartography & maps",
+    "question": "How can I check distances and areas on a map?",
+    "shortAnswer": "Use a scale bar and measure carefully; for areas compare the measured shape against a simple known area before accepting a number.",
+    "details": "Measure a route as a series of short segments following the road or river rather than a straight line. For an area, check the scale bar in both directions and make sure the unit is consistent. A country ten degrees wide in latitude is much larger in kilometres near the equator than near the poles. Record the projection or map source and keep the scale bar with the image so a claim or registration can be checked later.",
+    "examples": [
+      "Measure a border in several segments if it bends around mountains or coastlines.",
+      "Compare a claimed area with a nearby public nation on the same map rather than relying on visual size alone."
+    ],
+    "sources": [],
+    "updated": "2027-01-01",
+    "reviewed": "starter"
+  }
+]
