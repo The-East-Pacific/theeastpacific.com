@@ -28,7 +28,7 @@ public API error strings. The files for the rewrite are:
 - **Header:** Home · Tools · How it works · UrthMaps ↗ · UrthAtlas ↗
   - `src/lib/components/UrthHeader.svelte`
 - **Tools sub-navigation:** Tools index · Passport · Characters · Snapshot ·
-  Check · Founding Office · Chronicle · Conlang Forge · How it works
+  Check · Founding Office · Neighbors · Chronicle · Conlang Forge · How it works
   - `src/lib/components/ToolsNav.svelte`
 - **Footer:** shared TEP footer from `packages/ui/src/components/SiteFooter.svelte`
   (not Urth-specific).
@@ -77,7 +77,7 @@ File: `src/routes/tools/+page.svelte`
 
 | Element | Current baseline |
 | --- | --- |
-| SEO title / description | Urth Tools / Public tools for the world of Urth: Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge. |
+| SEO title / description | Urth Tools / Public tools for the world of Urth: Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, Neighbors, The Chronicle and Conlang Forge. |
 | Kicker | Urth · Tools index |
 | H1 | Urth Tools |
 | Lede | Public tools for the world of Urth, all collected under /tools. No account is needed. |
@@ -87,6 +87,7 @@ File: `src/routes/tools/+page.svelte`
 | Snapshot blurb | Make an info card for a nation or territory, sized for a forum signature or a profile. Download the PNG from your browser. |
 | Check blurb | Paste a TEPwiki article link to read its infobox facts and run basic checks on the numbers. Results link back to the revision they came from. |
 | Founding Office blurb | A worksheet for sketching a nation before making a claim: tentative area, comparator nations from public TEPwiki infoboxes, population and GDP ranges, and a downloadable brief for the Cartographers. Claims remain with the Cartographers. |
+| Neighbors blurb | Compare bordering nations side by side from their current TEPwiki infoboxes, with an optional quoted neighbor brief. |
 | Chronicle blurb | A timeline of foundings, unions, revolutions and transitions from public TEPwiki pages. Filter by era, nation or text; entries link to their source revisions. |
 | Conlang Forge blurb | A language workspace for sounds, spelling, grammar notes, a personal dictionary and rule-based names. Includes a source-backed Packilvanian starter; exports JSON, CSV or Markdown. |
 | How it works blurb | Sources, checks, privacy, local storage, Urth Courier and AI policy for the tools. |
@@ -190,6 +191,26 @@ Comparator figures and their source revisions live in `src/lib/data/founding.jso
 | Checklist | Six items: measure the area; read the map and registration guides; look at the neighbours; keep the numbers defensible; sketch the page before the claim; post the claim with the Cartographers. (Full text in the page’s `checklist` array.) |
 | Brief note | Everything below is built in your browser from the fields above and the public figures in the comparison table. Nothing you type is sent anywhere. |
 | Source note | Pulled from `founding.json` `note`: population density from latest valid infobox population/area; GDP per capita as reported, units not converted; planning references, not canon. |
+
+## Neighbors — `/tools/neighbors`
+
+File: `src/routes/tools/neighbors/+page.svelte`  
+AI task copy lives in `worker/ai.js` and `modal/tasks.py` (`neighbors.brief`).
+
+| Element | Current baseline |
+| --- | --- |
+| SEO title / description | Neighbors — Urth / Compare bordering nations side by side from their current public TEPwiki pages, with an optional quoted neighbor brief. |
+| Kicker / H1 | Neighbors · Compare and brief / Neighbors |
+| Lede | Compare the nations bordering a planned one using their current public TEPwiki pages. The table is built in your browser from their infoboxes; an optional neighbor brief adds short, quoted context from the same pages. |
+| Form label / hint | Neighboring nations / Paste one TEPwiki link or page title per line. Up to five. |
+| Form button | Compare neighbors · Reading pages… |
+| Comparison header | Side by side / Neighbor comparison · Copy Markdown · Download .md · Print |
+| Table rows | Government · Capital · Population · Area · Density · GDP (nominal) · GDP per capita · Currency · ISO code |
+| Table note | Values come from the current public infoboxes. Density is calculated from the latest listed population and km² area when both are present; missing fields stay blank. Links go to the exact revisions read. |
+| Optional AI header / note | Optional AI brief · self-hosted / Neighbor brief / Uses one fixed task to summarise each selected public page. Only the selected TEPwiki pages are sent to our self-hosted LFM3 model. No chat, no stored prompt history and no training. Every point must carry an exact quote; unsupported points are dropped. |
+| Optional AI button / status | Create neighbor brief · Creating brief… / Brief created from the current revisions. Check each quote before using anything. |
+| Optional AI fields | Government · Geography and borders · Population and economy · Context |
+| About H2 / list | How this works / **Current public revisions.** Each neighbor is read through the public TEPwiki API. Nothing is stored by this site. · **Choose the neighbors.** The tool does not draw borders or guess which nations are adjacent; you select the pages that matter to your plan. · **Optional AI brief.** When switched on, one fixed task asks our self-hosted LFM3 model for short quoted points from each selected page. No chat, no writing help and no automatic changes. Unquoted suggestions are dropped. · **Related tools:** Founding Office, Snapshot Check and how these tools work. |
 
 ## The Chronicle — `/tools/chronicle`
 

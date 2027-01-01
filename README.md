@@ -8,7 +8,7 @@ SvelteKit monorepo for TEP's main websites.
 - `apps/portal` - tep.one (TEP Hub)
 - `apps/network` - tep.network (Tep Network)
 - `apps/ledger` - ledger.theeastpacific.com (public Discord archive)
-- `apps/urth` - urth.tep.one (Urth Passport, Urth Snapshot cards and Snapshot Check)
+- `apps/urth` - urth.tep.one (Urth world portal and tools including Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, Neighbors, The Chronicle and Conlang Forge)
 - `packages/ui` - shared colors, fonts and site components
 
 Brand colors and typography: https://tep.one/brand
@@ -44,7 +44,7 @@ Worker names and domain routes are in each app's `wrangler.jsonc`.
 world portal: a map-led front page with static TEPwiki-sourced facts, the seven
 continents, and links to Urth Tools, UrthMaps, UrthAtlas, TEPwiki, the Forum and
 Discord. Public tools live under `/tools` (`/tools/passport`, `/tools/characters`, `/tools/snapshot`,
-`/tools/snapshot/check`, `/tools/founding-office`, `/tools/chronicle`,
+`/tools/snapshot/check`, `/tools/founding-office`, `/tools/neighbors`, `/tools/chronicle`,
 `/tools/conlang-forge`, `/tools/how-it-works`); legacy top-level paths 301 to
 their `/tools/...` routes in the Worker. The Worker in
 `apps/urth/worker/index.js` exposes these API routes:
@@ -54,23 +54,33 @@ their `/tools/...` routes in the Worker. The Worker in
   Only `tep.wiki` / `www.tep.wiki` article links are accepted; the Worker never
   fetches arbitrary URLs and does not store requests. The browser parses the
   infobox and runs the checks in `src/lib/checker.ts`.
+- `GET /api/ai/status` and `POST /api/ai/neighbors/brief` — optional public
+  fixed-task AI helper for Neighbors (`apps/urth/worker/ai.js`). Disabled unless
+  the Worker has `MODAL_AI_URL`, `MODAL_PROXY_TOKEN_ID` and
+  `MODAL_PROXY_TOKEN_SECRET`; only selected public TEPwiki pages are sent,
+  candidates are quote-verified against the fetched revision and nothing is
+  stored. The browser never receives the Modal URL or token.
 - `/api/courier/*` — invite-gated, encrypted Urth Courier archive routes
   (`apps/urth/worker/courier.js`); no personal GitHub tokens.
 
 All other requests are served from the static build via the `ASSETS` binding.
 
-### Urth backstage AI tasks (maintainer-only)
+### Urth AI tasks (optional; self-hosted LFM3 on Modal)
 
-The public tools use no AI model. The optional backstage helper lives outside the
-website and is run by a maintainer from the command line through
-`apps/urth/modal/backstage.py`. One self-hosted `LiquidAI/LFM3-1.7B` vLLM server
-on Modal (`apps/urth/modal/app.py`) serves fixed recipes from
-`apps/urth/modal/tasks.py` — for example `snapshot.review`,
-`conlang.extract_lexicon`, `chronicle.extract_events` and `founding.review`.
-Each recipe has its own instructions, strict JSON schema and source-quote
-verifier; callers send structured input and public TEPwiki pages, never arbitrary
-system prompts. Unverified candidates are dropped, and nothing is applied or
-published automatically. There is no public AI endpoint.
+The tools are deterministic by default. The optional public AI helper is the
+fixed neighbor brief in Neighbors (`neighbors.brief`), served through the Worker
+and disabled unless the Modal secrets above are configured. It accepts only
+selected public TEPwiki page titles, sends one page per model call, requires
+exact quotes and drops unverified fields. There is no chat, prompt field,
+conversation history or automatic data change.
+
+The same self-hosted `LiquidAI/LFM3-1.7B` vLLM server on Modal
+(`apps/urth/modal/app.py`) also serves maintainer-only recipes from
+`apps/urth/modal/tasks.py` through `apps/urth/modal/backstage.py`:
+`snapshot.review`, `conlang.extract_lexicon`, `chronicle.extract_events`,
+`founding.review` and `neighbors.brief`. Each recipe has fixed instructions, a
+strict JSON schema and a source-quote verifier. Nothing is applied or published
+automatically.
 
 Character Builder and Conlang Forge keep their working data in a browser
 IndexedDB vault (`src/lib/vault.ts`) with a localStorage fallback. Because

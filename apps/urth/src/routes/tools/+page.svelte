@@ -4,7 +4,7 @@
 
 <Seo
 	title="Urth Tools"
-	description="Public tools for the world of Urth: Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge."
+	description="Public tools for the world of Urth: Passport, Character Builder, Snapshot, Snapshot Check, Founding Office, Neighbors, The Chronicle and Conlang Forge."
 	url="https://urth.tep.one/tools"
 />
 
@@ -72,6 +72,15 @@
 							A worksheet for sketching a nation before making a claim: tentative area, comparator
 							nations from public TEPwiki infoboxes, population and GDP ranges, and a downloadable
 							brief for the Cartographers. Claims remain with the Cartographers.
+						</p>
+					</li>
+					<li>
+						<div class="toc-head">
+							<h3><a href="/tools/neighbors">Neighbors</a></h3>
+						</div>
+						<p>
+							Compare bordering nations side by side from their current TEPwiki infoboxes, with an
+							optional quoted neighbor brief.
 						</p>
 					</li>
 					<li>

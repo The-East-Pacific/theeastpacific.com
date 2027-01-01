@@ -58,8 +58,8 @@
 					<div class="route-body">
 						<h3><a href="/tools">Urth Tools</a></h3>
 						<p>
-							Passport, Character Builder, Urth Snapshot, Snapshot Check, Founding Office, The
-							Chronicle and Conlang Forge, with notes on how they work.
+							Passport, Character Builder, Urth Snapshot, Snapshot Check, Founding Office, Neighbors,
+							The Chronicle and Conlang Forge, with notes on how they work.
 						</p>
 						<a class="text-link" href="/tools">Open Urth Tools →</a>
 					</div>

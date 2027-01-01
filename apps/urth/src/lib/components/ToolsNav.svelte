@@ -8,6 +8,7 @@
 		{ href: '/tools/snapshot', label: 'Snapshot' },
 		{ href: '/tools/snapshot/check', label: 'Check' },
 		{ href: '/tools/founding-office', label: 'Founding Office' },
+		{ href: '/tools/neighbors', label: 'Neighbors' },
 		{ href: '/tools/chronicle', label: 'Chronicle' },
 		{ href: '/tools/conlang-forge', label: 'Conlang Forge' },
 		{ href: '/tools/how-it-works', label: 'How it works' }

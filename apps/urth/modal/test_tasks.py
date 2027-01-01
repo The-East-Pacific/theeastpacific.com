@@ -27,7 +27,13 @@ class RecipeRegistryTests(unittest.TestCase):
     def test_known_recipes_are_registered(self):
         self.assertEqual(
             set(tasks.RECIPES),
-            {"snapshot.review", "conlang.extract_lexicon", "chronicle.extract_events", "founding.review"},
+            {
+                "snapshot.review",
+                "conlang.extract_lexicon",
+                "chronicle.extract_events",
+                "founding.review",
+                "neighbors.brief",
+            },
         )
 
     def test_unknown_recipe_is_rejected(self):
@@ -167,6 +173,28 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual(len(result["events"]), 1)
         self.assertEqual(result["events"][0]["year"], 1999)
         self.assertEqual(dropped, 1)
+
+    def test_neighbors_brief_requires_verified_quotes(self):
+        parsed = {
+            "government": {
+                "value": "A federal republic.",
+                "quote": "The Test Nation is a monarchy.",
+            },
+            "geography": {
+                "value": "Borders a warm sea.",
+                "quote": "borders a warm sea to the south",
+            },
+            "populationEconomy": {
+                "value": "Population of 10 million.",
+                "quote": "population of 10 million",
+            },
+            "context": {"value": "", "quote": ""},
+        }
+        result, dropped = tasks.verify_output("neighbors.brief", {}, SOURCES, parsed)
+        self.assertEqual(result["government"]["value"], "")
+        self.assertEqual(result["populationEconomy"]["value"], "Population of 10 million.")
+        self.assertEqual(result["context"]["value"], "")
+        self.assertEqual(dropped, 2)
 
     def test_founding_verification_drops_unquoted_notes(self):
         parsed = {

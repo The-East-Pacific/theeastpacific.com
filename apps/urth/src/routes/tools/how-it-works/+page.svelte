@@ -51,13 +51,15 @@
 					official canon because a tool produced it.
 				</li>
 				<li>
-					<strong>No ghostwriting.</strong> These tools do not write roleplay posts, character
-					voices, constitutions or history for members.
+					<strong>No ghostwriting or chat.</strong> These tools do not write roleplay posts, character
+					voices, constitutions or history for members. There is no chatbot and no free-form prompt.
 				</li>
 				<li>
-					<strong>Works with the model switched off.</strong> Urth Passport, Character Builder,
-					Urth Snapshot, Snapshot Check, Founding Office, The Chronicle and Conlang Forge are
-					deterministic code and call no language model at all.
+					<strong>Optional AI, off by default.</strong> Every tool works without any AI model. When
+					switched on, the only public AI helper is a fixed neighbor brief in Neighbors: it sends
+					selected public TEPwiki pages to our self-hosted LFM3 model and returns quoted candidates
+					for review. It cannot write prose, accept arbitrary instructions or change data
+					automatically.
 				</li>
 				<li>
 					<strong>Local vault, durable folio.</strong> Character sheets and language projects save
@@ -133,6 +135,15 @@
 						</td>
 					</tr>
 					<tr>
+						<td><a class="text-link" href="/tools/neighbors">Neighbors</a></td>
+						<td>Available</td>
+						<td>
+							Compare selected bordering nations side by side from their current public TEPwiki
+							infoboxes. When the optional AI helper is switched on, a fixed task adds a short
+							neighbor brief with exact quotes and source revisions; no chat or automatic changes.
+						</td>
+					</tr>
+					<tr>
 						<td><a class="text-link" href="/tools/chronicle">The Chronicle</a></td>
 						<td>Available</td>
 						<td>
@@ -158,26 +169,35 @@
 		<section>
 			<h2 class="section-title">Where a model fits, and where it does not</h2>
 			<p>
-				The public tools use no AI model. That is deliberate. The optional AI helper runs only for
-				maintainers, from the command line, and its output is never published automatically.
+				The tools are deterministic by default. There is no chatbot and no open-ended prompt. When the
+				optional AI helper is switched on, its only public task is the fixed neighbor brief in
+				Neighbors. It returns quoted candidates for review and never changes data automatically.
+				Maintainers use the same self-hosted model for a few extra fixed recipes.
 			</p>
 			<ul class="plain-list">
 				<li>
-					<strong>Public tools are deterministic:</strong> parsing, card drawing, TEPwiki fetching,
-					arithmetic checks, timeline filtering, character-sheet storage and rule-based name
-					generation. Optional cuename.com suggestions in Character Builder are procedural, not an
-					AI model. Cards, character sheets, language projects and founding briefs are built
+					<strong>Public tools are deterministic by default:</strong> parsing, card drawing, TEPwiki
+					fetching, arithmetic checks, timeline filtering, character-sheet storage and rule-based
+					name generation. Optional cuename.com suggestions in Character Builder are procedural,
+					not an AI model. Cards, character sheets, language projects and founding briefs are built
 					locally in your browser; Snapshot Check reads one public TEPwiki revision and checks it
-					in your browser.
+					in your browser. The optional Neighbors brief is the only public AI task when switched on.
 				</li>
 				<li>
-					<strong>Backstage helper (maintainer-only):</strong> one self-hosted LFM3-1.7B model on
-					Modal is shared by fixed task recipes — for example `snapshot.review` for page
-					inconsistencies or `conlang.extract_lexicon` for dictionary rows from a public page.
-					Each recipe has its own instructions and strict JSON schema; callers choose a task, not
-					an arbitrary prompt. Every candidate must carry an exact quote and source id, code
-					verifies them and drops unverified output, and a maintainer decides what to do next.
-					There is no public AI endpoint and no AI button on the site.
+					<strong>Self-hosted model:</strong> one LFM3-1.7B model runs on our private Modal Server.
+					The public Neighbors task sends only the selected public TEPwiki pages through the site
+					Worker; the browser never receives the model URL or token. Every candidate must carry an
+					exact quote, code verifies the quote against the fetched revision and drops unverified
+					output, and the visitor chooses whether to use anything. No result is applied
+					automatically.
+				</li>
+				<li>
+					<strong>Backstage helper (maintainer-only):</strong> the same model is shared by fixed
+					task recipes — for example `snapshot.review` for page inconsistencies or
+					`conlang.extract_lexicon` for dictionary rows from a public page. Each recipe has its own
+					instructions and strict JSON schema; callers choose a task, not an arbitrary prompt. A
+					maintainer decides what to do next. There is no chat interface, no free-form prompt
+					endpoint and no writing helper.
 				</li>
 				<li>
 					<strong>No member writing or Discord data:</strong> public TEPwiki text only, on
@@ -204,7 +224,8 @@
 			<p>
 				Urth’s tools are public and need no account. Snapshot Check reads current public TEPwiki
 				revisions; Urth Snapshot cards and checks flag inconsistencies without changing source data.
-				If you have a correction or a concern, tell a maintainer.
+				The optional Neighbors brief uses our self-hosted LFM3 model when switched on and also never
+				changes source data. If you have a correction or a concern, tell a maintainer.
 			</p>
 			<p>
 				<a class="text-link" href="/tools/passport">Take the Urth Passport →</a>
@@ -216,6 +237,8 @@
 				<a class="text-link" href="/tools/snapshot/check">Check a TEPwiki page →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/tools/founding-office">Founding Office →</a>
+				<span class="dot">·</span>
+				<a class="text-link" href="/tools/neighbors">Neighbors →</a>
 				<span class="dot">·</span>
 				<a class="text-link" href="/tools/chronicle">The Chronicle →</a>
 				<span class="dot">·</span>
