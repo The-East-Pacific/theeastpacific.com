@@ -391,6 +391,50 @@ test('provider fallback skips failures and refunds failed provider token reserva
 	);
 });
 
+test('SiliconFlow .com is the final fallback and uses its own token budget', async () => {
+	const env = makeEnv({
+		CLOD_API_KEY: 'clod-key',
+		CLOD_MODEL: 'clod-model',
+		AXFORGE_API_KEY: 'axforge-key',
+		AXFORGE_MODEL: 'axforge-model',
+		SILICONFLOW_API_KEY: 'sf-key',
+		SILICONFLOW_MODEL: 'sf-model'
+	});
+	const calls = [];
+	await withFetch(
+		(url, init) => {
+			calls.push({ url, ...parseProviderRequest(init) });
+			if (url.includes('api.clod.io') || url.includes('api.axforge.ai')) return providerFailure(503);
+			return providerResponse('SiliconFlow fallback answer. [climate-latitude]', 640);
+		},
+		async () => {
+			const response = await call(env, '/api/draft-room/ask', {
+				method: 'POST',
+				cookie: sessionCookie(),
+				body: { question: QUESTION }
+			});
+			assert.equal(response.status, 200);
+			const payload = await response.json();
+			assert.equal(payload.provider.id, 'siliconflow');
+			assert.equal(payload.provider.label, 'SiliconFlow');
+			assert.equal(calls.length, 3);
+			assert.equal(calls[2].url, 'https://api.siliconflow.com/v1/chat/completions');
+			assert.equal(calls[2].headers.Authorization, 'Bearer sf-key');
+			assert.equal(calls[2].body.model, 'sf-model');
+			const day = dayKey();
+			assert.equal(
+				env.DRAFT_ROOM_KV.store.get(`draft-room:provider:siliconflow:${day}:tokens`),
+				'640'
+			);
+			const month = new Date().toISOString().slice(0, 7);
+			assert.equal(
+				env.DRAFT_ROOM_KV.store.get(`draft-room:provider:siliconflow:period:${month}:tokens`),
+				'640'
+			);
+		}
+	);
+});
+
 test('all provider failures refund user and global fair-use counters', async () => {
 	const env = withProviders();
 	const calls = [];

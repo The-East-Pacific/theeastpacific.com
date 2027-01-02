@@ -154,6 +154,8 @@ Provider daily sub-budgets (shared across all users, enforced in Worker):
 - Aion Labs: 20K tokens/day (creative)
 - AxForge: 95K tokens/day + 2.85M tokens/UTC month (keeps the 3M/30-day pool
   spread across the period; 5% safety buffer)
+- SiliconFlow (global `.com`): default 50K tokens/day + 1.5M tokens/UTC month,
+  env-configurable until the account's actual quota is confirmed
 - Reserve estimated tokens before a call, reconcile with provider usage after,
   refund failed attempts to the next provider, skip exhausted providers
 - If both configured providers in a mode are exhausted or fail, return the
@@ -227,30 +229,35 @@ Provider keys are Worker secrets; browser never sees them. Provider picker is
 explicit; no free-tier multi-account evasion. Review terms again before use;
 free tiers change.
 
-Routing in Ask v1: Standard = CLōD -> AxForge; Creative = Aion -> AxForge.
-Aion is reserved for creative mode; AxForge is the shared reserve with a 95K
-token/day sub-budget. OVHcloud was removed from the lineup (anonymous 2 RPM per
-IP is too limited/unpredictable as a shared fallback). Provider keys and model
-IDs still need to be added before Ask becomes live.
+Routing in Ask v1: Standard = CLōD -> AxForge -> SiliconFlow; Creative =
+Aion -> AxForge -> SiliconFlow. Aion is reserved for creative mode; AxForge is
+the shared reserve with a 95K token/day sub-budget; SiliconFlow is the final
+fallback on the global `.com` endpoint (`https://api.siliconflow.com/v1`).
+SiliconFlow `.cn` is not used; its free tier requires China phone/real-name
+verification, and keys/terms differ from `.com`. Provider keys and model IDs
+still need to be added before Ask becomes live.
 
 Tuning env vars (defaults): `DRAFT_ROOM_DAILY_AI_LIMIT` (75),
 `DRAFT_ROOM_GLOBAL_DAILY_LIMIT` (150), `DRAFT_ROOM_COOLDOWN_SECONDS` (5),
 `DRAFT_ROOM_MAX_OUTPUT_TOKENS` (300), `CLOD_DAILY_REQUESTS` (50),
 `CLOD_DAILY_TOKENS` (200000), `AION_DAILY_TOKENS` (20000),
-`AXFORGE_DAILY_TOKENS` (95000), `AXFORGE_PERIOD_TOKENS` (2850000).
+`AXFORGE_DAILY_TOKENS` (95000), `AXFORGE_PERIOD_TOKENS` (2850000),
+`SILICONFLOW_DAILY_TOKENS` (50000), `SILICONFLOW_PERIOD_TOKENS` (1500000).
 
 | Provider | Role | Free tier | Key terms |
 | --- | --- | --- | --- |
 | **Aion Labs** | Creative/roleplay worldbuilding | 20K tokens/day, 15 RPM; card verification via Stripe, never charged; one card = one account | No training; API prompts/responses not stored; DPA says not written to DB/logs after request; metadata only; EU provider; adults-only/mature content service; free use can change |
 | **CLōD** | Default general Q&A | 50 requests + 200K tokens/day; no card; 8K input / 2K output cap | No training; **enable project Zero Data Retention**; ZDR routes only to no-retention providers; metadata retained |
 | **AxForge** | Privacy-max/EU reserve | 3M tokens/30 days; card verification | No training; prompts/completions never written to disk/logs/backups; in-memory only; EU; token metadata for billing |
+| **SiliconFlow (global .com)** | Final fallback/reserve | Account-dependent free/credits; exact limits not yet confirmed; use budget envs | Global `.com` terms: interaction data used only to provide the service, no obligation to store; no explicit no-training clause or DPA; keys separate from `.cn`; maintainer reviewed and accepted Jan 2027 |
 | **Vaaya** | ChatTEP fallback replacement | 200K tokens/day, 30 RPM; GitHub ≥90 days; no card | No training; upstream doesn't keep prompts; metadata + system prompt hash + scrubbed first 200 chars of first user message retained by Vaaya; flagged accounts full request 7 days |
 
 Not for Draft Room: OVHcloud AI Endpoints (anonymous 2 RPM per IP is too limited
 and unpredictable as a shared fallback; removed from the lineup), Google Gemini
 free (prompts improve products outside EEA/UK/CH), OpenRouter free (providers
 may train/log), NVIDIA NIM (trial; no confidential data; logged), Kilo Code
-(routes may log), ModelScope/SiliconFlow (real-name/China access),
+(routes may log), ModelScope (real-name/China access), SiliconFlow `.cn`
+(real-name/China access; use approved global `.com` only),
 deRouter/LLM7/FLOPMesh/Gonka (unknown/undocumented or decentralized hosts),
 Runcrate/InferDex/Cohere (upstream/terms caveats; only labeled experiments if
 ever used).
@@ -286,6 +293,8 @@ ever used).
   - Aion `https://api.aionlabs.ai/v1` (`AION_API_KEY` + `AION_MODEL`)
   - CLōD `https://api.clod.io/v1` (`CLOD_API_KEY` + `CLOD_MODEL`)
   - AxForge `https://api.axforge.ai/v1` (`AXFORGE_API_KEY` + `AXFORGE_MODEL`)
+  - SiliconFlow `https://api.siliconflow.com/v1` (`SILICONFLOW_API_KEY` +
+    `SILICONFLOW_MODEL`)
   - Base URLs can be overridden with `*_BASE_URL` env vars.
 - Prompt/output caps: max question 800 chars, top 3 FAQ entries, details trimmed
   to 320 chars, output max 300 tokens; output labelled AI draft/not canon; copy
@@ -316,7 +325,8 @@ ever used).
 ### Open items before/while building Draft Room
 
 - Add provider keys and model IDs; confirm Aion card verification and model
-  IDs; enable and test CLōD (with ZDR project), then Aion/AxForge.
+  IDs; enable and test CLōD (with ZDR project), then Aion/AxForge/SiliconFlow
+  (`.com` only). Set SiliconFlow model ID and confirm/adjust its token budgets.
 - Deploy Ask v1 Worker + page build; verify `/ops/draft-room` Ask UI appears and
   test live provider answer.
 - Finalise initial FAQ source list and seed entries.

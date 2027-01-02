@@ -11,6 +11,7 @@
  *   - CLōD: 50 requests + 200K tokens/day
  *   - Aion Labs: 20K tokens/day (creative)
  *   - AxForge: 95K tokens/day and 2.85M tokens/UTC month
+ *   - SiliconFlow (.com): configurable, defaults 50K tokens/day and 1.5M/UTC month
  *
  * No prompt or answer text is stored; only aggregate counters in KV.
  */
@@ -262,6 +263,19 @@ function providerConfigs(env) {
 				dailyTokens: intEnv(env, 'AXFORGE_DAILY_TOKENS', 95000, 0, 10000000),
 				periodTokens: intEnv(env, 'AXFORGE_PERIOD_TOKENS', 2850000, 0, 100000000)
 			}
+		},
+		siliconflow: {
+			id: 'siliconflow',
+			label: 'SiliconFlow',
+			mode: 'both',
+			requiresKey: true,
+			apiKey: trimmed(env, 'SILICONFLOW_API_KEY'),
+			model: trimmed(env, 'SILICONFLOW_MODEL'),
+			baseUrl: trimBaseUrl(env?.SILICONFLOW_BASE_URL) || 'https://api.siliconflow.com/v1',
+			limits: {
+				dailyTokens: intEnv(env, 'SILICONFLOW_DAILY_TOKENS', 50000, 0, 10000000),
+				periodTokens: intEnv(env, 'SILICONFLOW_PERIOD_TOKENS', 1500000, 0, 100000000)
+			}
 		}
 	};
 }
@@ -272,8 +286,8 @@ function providerConfigured(config) {
 
 function modeChains() {
 	return {
-		standard: ['clod', 'axforge'],
-		creative: ['aion', 'axforge']
+		standard: ['clod', 'axforge', 'siliconflow'],
+		creative: ['aion', 'axforge', 'siliconflow']
 	};
 }
 

@@ -70,7 +70,8 @@ their `/tools/...` routes in the Worker. The Worker in
   `POST /api/draft-room/ask` adds FAQ-grounded Standard/Creative AI answers with
   fair usage (75/day/account, 5s cooldown, 150/day global guard). Provider keys
   and models are Worker secrets/vars: `CLOD_API_KEY` + `CLOD_MODEL`,
-  `AION_API_KEY` + `AION_MODEL`, and `AXFORGE_API_KEY` + `AXFORGE_MODEL`;
+  `AION_API_KEY` + `AION_MODEL`, `AXFORGE_API_KEY` + `AXFORGE_MODEL`, and
+  `SILICONFLOW_API_KEY` + `SILICONFLOW_MODEL` (global `.com` endpoint);
   optional `*_BASE_URL` and budget envs are documented in
   `apps/urth/docs/ai-plan.md`.
 
