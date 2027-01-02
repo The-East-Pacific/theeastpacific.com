@@ -48,8 +48,9 @@ This file records the agreed AI plan for the public Urth tools and the hidden
 - Draft Room FAQ seed + shared ChatTEP sign-in gate are **live**:
   `/ops/draft-room` redirects signed-out visitors to ChatTEP; real Discord login
   was confirmed. Ask v1 (fair-use ledger, FAQ retrieval, provider adapters, UI)
-  is coded and tested with mocks; provider keys/models are not configured yet, so
-  the page shows Ask as unavailable until secrets are added.
+  is **deployed** (Urth version `98fe3cc6-cc40-4196-8bd4-b5f06af75a2d`);
+  provider keys/models are not configured yet, so the page shows Ask as
+  unavailable until secrets are added.
 - Courier live storage still needs `COURIER_GITHUB_TOKEN` (separate work).
 
 ## Public site AI plan
@@ -314,10 +315,11 @@ ever used).
    `worker/draft-room.test.mjs`). ChatTEP version `c77bb887-a99d-4870-8807-2b0ffc818cd8`,
    Urth version `1e5ccbae-a7a4-487e-bae5-1cdfff7fe67f` before enabling, then
    `DRAFT_ROOM_ENABLED=true`. Real Discord login confirmed by maintainer.
-3. **Ask v1** — **implemented and tested with mocks** (fair-use ledger,
-   cooldown, global guard, provider budgets/fallback, FAQ retrieval/citations,
-   Ask UI). Pending: add provider secrets/model IDs, deploy Worker/UI, run a
-   live provider test. This replaces visible credits with fair usage.
+3. **Ask v1** — **deployed** as Urth version
+   `98fe3cc6-cc40-4196-8bd4-b5f06af75a2d` (fair-use ledger, cooldown, global
+   guard, provider budgets/fallback, FAQ retrieval/citations, Ask UI). Pending:
+   add provider secrets/model IDs and run a live provider test. This replaces
+   visible credits with fair usage.
 4. Climate guided mode using FAQ entries and structured follow-up fields.
 5. Draft templates / rework / checks.
 6. Model bench; optional Modal `worldbuilding.faq` proposal job.
@@ -327,8 +329,8 @@ ever used).
 - Add provider keys and model IDs; confirm Aion card verification and model
   IDs; enable and test CLōD (with ZDR project), then Aion/AxForge/SiliconFlow
   (`.com` only). Set SiliconFlow model ID and confirm/adjust its token budgets.
-- Deploy Ask v1 Worker + page build; verify `/ops/draft-room` Ask UI appears and
-  test live provider answer.
+- Verify `/ops/draft-room` Ask UI appears once at least one provider is
+  configured, then test a live provider answer.
 - Finalise initial FAQ source list and seed entries.
 - Decide whether FAQ JSON lives in the public site repo or a private repo.
 - Climate guided mode next; pasted notes later with settled privacy wording.
