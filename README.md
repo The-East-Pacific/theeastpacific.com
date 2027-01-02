@@ -74,7 +74,9 @@ their `/tools/...` routes in the Worker. The Worker in
   `SILICONFLOW_API_KEY` + `SILICONFLOW_MODEL` (global `.com` endpoint);
   optional `*_BASE_URL` and budget envs are documented in
   `apps/urth/docs/ai-plan.md`. Set `URTH_PRIVATE_MODE=true` to gate the entire
-  site behind ChatTEP sign-in while modules are private.
+  site while modules are private; with `URTH_PRIVATE_ACCESS_CODE` set, visitors
+  enter that code (`/api/private/unlock`), otherwise the gate uses ChatTEP
+  sign-in. Draft Room still requires ChatTEP after the code is entered.
 
 All other requests are served from the static build via the `ASSETS` binding,
 except Draft Room page requests, which require a valid Draft Room session first.

@@ -13,9 +13,9 @@
  * - /ops/draft-room + /api/draft-room/* — Draft Room using ChatTEP sign-in
  *     (see draft-room.js). Returns 404 unless DRAFT_ROOM_ENABLED=true.
  * - Everything else is served from the static build via the ASSETS binding.
- * - Setting URTH_PRIVATE_MODE=true gates the entire site (pages, APIs, assets)
- *     behind the same ChatTEP session. Optional URTH_PRIVATE_ALLOWED_IDS limits
- *     access to a comma/space-separated list of Discord user IDs.
+ * - Setting URTH_PRIVATE_MODE=true gates the entire site (pages, APIs, assets).
+ *     If URTH_PRIVATE_ACCESS_CODE is set, visitors must enter that code; otherwise
+ *     the gate uses the ChatTEP session (with optional URTH_PRIVATE_ALLOWED_IDS).
  *
  * No request-body logging.
  */
@@ -32,6 +32,12 @@ import {
 	handleDraftRoom,
 	isDraftRoomPath
 } from './draft-room.js';
+import {
+	handlePrivateUnlock,
+	hasPrivateAccess,
+	privateCodeConfigured,
+	privateGateResponse
+} from './private-access.js';
 import { json, parseWikiTarget, fetchWikiPage } from './wiki.js';
 
 const LEGACY_TOOL_REDIRECTS = new Map([
@@ -138,31 +144,40 @@ export default {
 		const url = new URL(request.url);
 		const privateMode = privateModeEnabled(env);
 		if (privateMode) {
-			const authBypass =
-				url.pathname === '/api/draft-room/auth/callback' ||
-				url.pathname === '/api/draft-room/auth/login';
-			if (!authBypass) {
-				const session = await getDraftRoomSession(request, env);
-				if (!session) {
-					if (url.pathname.startsWith('/api/')) {
-						return json(
-							{ ok: false, error: 'not_logged_in', message: 'Sign in to access Urth.' },
-							401
-						);
-					}
-					const authError = url.searchParams.get('auth_error');
-					if (authError) return draftRoomAuthErrorPage(authError);
-					if (request.method === 'GET' || request.method === 'HEAD') {
-						return privateRedirect(draftRoomLoginUrl(env, `${url.pathname}${url.search}`));
-					}
-					return new Response('Unauthorized', {
-						status: 401,
-						headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
-					});
+			if (privateCodeConfigured(env)) {
+				if (url.pathname === '/api/private/unlock') {
+					return handlePrivateUnlock(request, env, url);
 				}
-				const allowed = privateAllowedIds(env);
-				if (allowed.length > 0 && !allowed.includes(session.uid)) {
-					return privateForbiddenResponse(url.pathname);
+				if (!(await hasPrivateAccess(request, env))) {
+					return privateGateResponse(request, env, url);
+				}
+			} else {
+				const authBypass =
+					url.pathname === '/api/draft-room/auth/callback' ||
+					url.pathname === '/api/draft-room/auth/login';
+				if (!authBypass) {
+					const session = await getDraftRoomSession(request, env);
+					if (!session) {
+						if (url.pathname.startsWith('/api/')) {
+							return json(
+								{ ok: false, error: 'not_logged_in', message: 'Sign in to access Urth.' },
+								401
+							);
+						}
+						const authError = url.searchParams.get('auth_error');
+						if (authError) return draftRoomAuthErrorPage(authError);
+						if (request.method === 'GET' || request.method === 'HEAD') {
+							return privateRedirect(draftRoomLoginUrl(env, `${url.pathname}${url.search}`));
+						}
+						return new Response('Unauthorized', {
+							status: 401,
+							headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+						});
+					}
+					const allowed = privateAllowedIds(env);
+					if (allowed.length > 0 && !allowed.includes(session.uid)) {
+						return privateForbiddenResponse(url.pathname);
+					}
 				}
 			}
 		}

@@ -136,24 +136,38 @@ Shared gate design (ChatTEP as identity provider, no shared long-lived cookie):
 ### Temporary private mode (Jan 2027)
 
 While modules are being built, `URTH_PRIVATE_MODE=true` gates the **entire Urth
-site** behind the same ChatTEP session, including pages, APIs and static assets.
-**Enabled live on 2 Jan 2027** (Urth version `0579d44d-c01b-422e-a920-7e10d595169b`;
-ChatTEP version `a8c808d5-29fb-4b02-a76e-d0611cee4939` carries `next` through
-the handoff). No allowlist is set yet, so any successful ChatTEP sign-in can
-enter; set `URTH_PRIVATE_ALLOWED_IDS` to restrict to specific Discord IDs.
+site** including pages, APIs and static assets. **Enabled live on 2 Jan 2027**
+(Urth version `0579d44d-c01b-422e-a920-7e10d595169b`; ChatTEP version
+`a8c808d5-29fb-4b02-a76e-d0611cee4939` carries `next` through the handoff).
 
-- Signed-out page requests redirect to
-  `https://chat.tep.one/auth/draft-room?next=<current path and query>`.
-- ChatTEP validates `next` as a same-origin relative path, carries it in the
-  signed handoff token, and Urth redirects there after setting the session.
-- Signed-out API requests return `401 not_logged_in`; all responses get
-  `X-Robots-Tag: noindex, nofollow`.
-- Optional `URTH_PRIVATE_ALLOWED_IDS` (comma/space-separated Discord user IDs)
-  further restricts access to specific accounts; other signed-in ChatTEP users
-  get a 403 private page.
-- ChatTEP itself (`chat.tep.one`) remains public; only `urth.tep.one` is locked.
-- Unset `URTH_PRIVATE_MODE` (or set to anything other than `true`) to reopen the
-  site. Default is off.
+There are two private-mode variants:
+
+1. **Access code (active when `URTH_PRIVATE_ACCESS_CODE` is set)**
+   - Visitors see an inline code form; `POST /api/private/unlock` with the code
+     sets a signed host-only `urth_private_access` cookie (7 days by default).
+   - The cookie payload includes a hash of the current code, so changing the
+     secret invalidates old cookies.
+   - Unauthenticated API requests return `401 private_access_required`.
+   - Wrong codes are rate limited per hashed client IP (15 failures per 15 min
+     by default, configurable with `URTH_PRIVATE_CODE_MAX_FAILURES`).
+   - `URTH_PRIVATE_SESSION_SECRET` optionally signs the cookie; falls back to
+     `DRAFT_ROOM_SESSION_SECRET`. `URTH_PRIVATE_ACCESS_DAYS` defaults to 7.
+   - Draft Room still keeps its separate ChatTEP sign-in gate after the code is
+     entered; public modules do not need ChatTEP.
+2. **ChatTEP sign-in (used only when `URTH_PRIVATE_ACCESS_CODE` is not set)**
+   - Signed-out page requests redirect to
+     `https://chat.tep.one/auth/draft-room?next=<current path and query>`.
+   - ChatTEP validates `next` as a same-origin relative path, carries it in the
+     signed handoff token, and Urth redirects there after setting the session.
+   - Signed-out API requests return `401 not_logged_in`.
+   - Optional `URTH_PRIVATE_ALLOWED_IDS` (comma/space-separated Discord user IDs)
+     restricts access to specific accounts; other signed-in ChatTEP users get a
+     403 private page.
+
+All private-mode responses get `X-Robots-Tag: noindex, nofollow`. ChatTEP itself
+(`chat.tep.one`) remains public; only `urth.tep.one` is locked. Unset
+`URTH_PRIVATE_MODE` (or set it to anything other than `true`) to reopen the site.
+Default is off.
 
 Urth Worker secrets/bindings needed:
 `DRAFT_ROOM_SSO_SECRET` (same value in both Workers),
