@@ -12,15 +12,22 @@
  *   GET  /api/draft-room/auth/login
  *   GET  /api/draft-room/auth/callback
  *   POST /api/draft-room/auth/logout
+ *   POST /api/draft-room/ask
  *
  * Secrets / vars:
  *   DRAFT_ROOM_ENABLED             "true" to enable, otherwise 404
  *   DRAFT_ROOM_SSO_SECRET          shared with ChatTEP, verifies handoff tokens
  *   DRAFT_ROOM_SESSION_SECRET      HMAC key for Draft Room session cookies
  *   DRAFT_ROOM_SESSION_DAYS        optional, default 7
- *   DRAFT_ROOM_KV                  KV binding for one-time handoff nonces
+ *   DRAFT_ROOM_KV                  KV binding for nonces, usage and provider budgets
  *   CHATTEP_AUTH_URL               optional, default https://chat.tep.one/auth/draft-room
  */
+
+import {
+	getDraftRoomAiStatus,
+	getDraftRoomUsageState,
+	handleDraftRoomAsk
+} from './draft-room-ask.js';
 
 const SESSION_COOKIE = 'urth_draft_room_session';
 const HANDOFF_AUDIENCE = 'urth-draft-room';
@@ -386,13 +393,16 @@ async function handleMe(request, env) {
 	if (!session) {
 		return json({ ok: false, error: 'not_logged_in', message: 'Sign in with ChatTEP first.' }, 401);
 	}
+	const usage = await getDraftRoomUsageState(env, session.uid);
 	return json({
 		ok: true,
 		user: {
 			id: session.uid,
 			username: session.username,
 			avatarUrl: session.avatarUrl
-		}
+		},
+		usage,
+		ai: getDraftRoomAiStatus(env)
 	});
 }
 
@@ -404,7 +414,8 @@ async function handleStatus(request, env) {
 		enabled: true,
 		auth: 'chattep',
 		authConfigured: authConfigured(env),
-		signedIn: Boolean(session)
+		signedIn: Boolean(session),
+		ai: getDraftRoomAiStatus(env)
 	});
 }
 
@@ -420,5 +431,12 @@ export async function handleDraftRoom(request, env, url) {
 	}
 	if (path === '/api/draft-room/auth/callback') return handleAuthCallback(request, env, url);
 	if (path === '/api/draft-room/auth/logout') return handleLogout(request, env, url);
+	if (path === '/api/draft-room/ask') {
+		const session = await getDraftRoomSession(request, env);
+		if (!session) {
+			return json({ ok: false, error: 'not_logged_in', message: 'Sign in with ChatTEP first.' }, 401);
+		}
+		return handleDraftRoomAsk(request, env, url, session);
+	}
 	return json({ ok: false, error: 'not_found', message: 'Not found.' }, 404);
 }

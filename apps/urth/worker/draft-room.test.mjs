@@ -121,9 +121,14 @@ test('handoff callback sets a host-only session cookie and rejects replays', asy
 
 	const me = await call(env, '/api/draft-room/me', { headers: { Cookie: cookie } });
 	assert.equal(me.status, 200);
-	assert.deepEqual(await me.json(), {
-		ok: true,
-		user: { id: UID, username: USERNAME, avatarUrl: AVATAR }
+	const meJson = await me.json();
+	assert.deepEqual(meJson.user, { id: UID, username: USERNAME, avatarUrl: AVATAR });
+	assert.equal(meJson.usage.limit, 75);
+	assert.equal(meJson.usage.used, 0);
+	assert.equal(meJson.usage.remaining, 75);
+	assert.deepEqual(meJson.ai, {
+		configured: false,
+		modes: { standard: false, creative: false }
 	});
 
 	const status = await call(env, '/api/draft-room/status', { headers: { Cookie: cookie } });
@@ -132,7 +137,8 @@ test('handoff callback sets a host-only session cookie and rejects replays', asy
 		enabled: true,
 		auth: 'chattep',
 		authConfigured: true,
-		signedIn: true
+		signedIn: true,
+		ai: { configured: false, modes: { standard: false, creative: false } }
 	});
 
 	const replay = await call(env, callbackPath);
@@ -179,7 +185,8 @@ test('missing auth configuration returns 503 instead of redirecting', async () =
 		enabled: true,
 		auth: 'chattep',
 		authConfigured: false,
-		signedIn: false
+		signedIn: false,
+		ai: { configured: false, modes: { standard: false, creative: false } }
 	});
 });
 

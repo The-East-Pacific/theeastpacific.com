@@ -67,6 +67,12 @@ their `/tools/...` routes in the Worker. The Worker in
   `DRAFT_ROOM_ENABLED=true`; uses `DRAFT_ROOM_SSO_SECRET` (same value in the
   ChatTEP Worker), `DRAFT_ROOM_SESSION_SECRET`, and KV binding `DRAFT_ROOM_KV`.
   Signed-out visitors are redirected to `https://chat.tep.one/auth/draft-room`.
+  `POST /api/draft-room/ask` adds FAQ-grounded Standard/Creative AI answers with
+  fair usage (75/day/account, 5s cooldown, 150/day global guard). Provider keys
+  and models are Worker secrets/vars: `CLOD_API_KEY` + `CLOD_MODEL`,
+  `AION_API_KEY` + `AION_MODEL`, `AXFORGE_API_KEY` + `AXFORGE_MODEL`, and
+  `OVH_MODEL` (anonymous); optional `*_BASE_URL` and budget envs are documented
+  in `apps/urth/docs/ai-plan.md`.
 
 All other requests are served from the static build via the `ASSETS` binding,
 except Draft Room page requests, which require a valid Draft Room session first.

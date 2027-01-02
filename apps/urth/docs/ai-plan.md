@@ -46,9 +46,10 @@ This file records the agreed AI plan for the public Urth tools and the hidden
 - Usage limits are **not implemented** (see below).
 - Public-module AI options beyond Neighbors are **planned, not wired**.
 - Draft Room FAQ seed + shared ChatTEP sign-in gate are **live**:
-  `/ops/draft-room` redirects signed-out visitors to ChatTEP;
-  `/api/draft-room/status` reports configured/enabled. No Ask/provider routes
-  yet. Real Discord login should be checked by a maintainer.
+  `/ops/draft-room` redirects signed-out visitors to ChatTEP; real Discord login
+  was confirmed. Ask v1 (fair-use ledger, FAQ retrieval, provider adapters, UI)
+  is coded and tested with mocks; provider keys/models are not configured yet, so
+  the page shows Ask as unavailable until secrets are added.
 - Courier live storage still needs `COURIER_GITHUB_TOKEN` (separate work).
 
 ## Public site AI plan
@@ -135,17 +136,35 @@ Urth Worker secrets/bindings needed:
 Optional: `CHATTEP_AUTH_URL` override, `DRAFT_ROOM_SESSION_DAYS` (default 7).
 ChatTEP needs `DRAFT_ROOM_SSO_SECRET` and optional `DRAFT_ROOM_ORIGIN`.
 
-Credits/cooldowns are **separate** from ChatTEP's 150/day bucket and must use a
-Draft Room ledger keyed by Discord user ID in `DRAFT_ROOM_KV` (not yet wired).
+Draft Room uses **fair usage**, not visible credits, and its counters are
+separate from ChatTEP's 150/day bucket. All counters live in `DRAFT_ROOM_KV`
+keyed by Discord user ID (or provider/day):
+
+- 75 AI answers/day per account (`DRAFT_ROOM_DAILY_AI_LIMIT`), resets 00:00 UTC
+- 5 second per-user cooldown (`DRAFT_ROOM_COOLDOWN_SECONDS`)
+- 150 AI answers/day global guard (`DRAFT_ROOM_GLOBAL_DAILY_LIMIT`)
+- FAQ browsing, FAQ direct matches and deterministic tools are free
+- No visible credit balance; show only a near-limit note and clear limit/capacity
+  messages with reset time
+- Client-facing 429 errors: `fair_use_limit`, `capacity_reached`, `cooldown`
+
+Provider daily sub-budgets (shared across all users, enforced in Worker):
+
+- CLōD: 50 requests + 200K tokens/day
+- Aion Labs: 20K tokens/day (creative)
+- AxForge: 95K tokens/day + 2.85M tokens/UTC month (keeps the 3M/30-day pool
+  spread across the period; 5% safety buffer)
+- OVHcloud: 2 requests/minute anonymous fallback
+- Reserve estimated tokens before a call, reconcile with provider usage after,
+  refund failed attempts to the next provider, skip exhausted providers
 
 Data/capacity rules still apply:
 
 - Community prompts need explicit disclosure of provider data terms, no
   private/community-secret data, no server-side prompt retention unless agreed,
   FAQ/wiki context only where possible.
-- Capacity check required: Aion 20K tokens/day and CLōD 50 requests/day are
-  shared provider-account limits; per-user credits and global caps must fit
-  within them or more provider capacity/paid fallback is needed.
+- Ask v1 is FAQ + typed question only; pasted notes are deferred until privacy
+  wording is settled.
 - No public anonymous access and no auto-publishing.
 
 ### Features
@@ -153,8 +172,9 @@ Data/capacity rules still apply:
 1. **Worldbuilding FAQ / Codex** — curated FAQ entries, searchable, grouped by
    category. This is the grounding source for Ask and Climate modes.
 2. **Worldbuilding Ask** — worldbuilding questions answered by an optional
-   cloud AI using selected FAQ entries plus optional pasted notes/public wiki
-   context; answers cite FAQ IDs/sources.
+   cloud AI using the top 3 matching FAQ entries; answers cite FAQ IDs/sources.
+   v1 is FAQ + typed question only, with Standard and Creative modes; pasted
+   notes/public wiki context are deferred.
 3. **Climate guided mode** — ask a climate/worldbuilding question; prompt for
    missing geography inputs and produce a cited climate profile, not a canon
    ruling.
@@ -206,6 +226,18 @@ Provider keys are Worker secrets; browser never sees them. Provider picker is
 explicit; no free-tier multi-account evasion. Review terms again before use;
 free tiers change.
 
+Routing in Ask v1: Standard = CLōD -> AxForge -> OVH; Creative = Aion ->
+AxForge -> OVH. Aion is reserved for creative mode; AxForge is the shared
+reserve with a 95K token/day sub-budget; OVH is burst fallback only. Provider
+keys and model IDs still need to be added before Ask becomes live.
+
+Tuning env vars (defaults): `DRAFT_ROOM_DAILY_AI_LIMIT` (75),
+`DRAFT_ROOM_GLOBAL_DAILY_LIMIT` (150), `DRAFT_ROOM_COOLDOWN_SECONDS` (5),
+`DRAFT_ROOM_MAX_OUTPUT_TOKENS` (300), `CLOD_DAILY_REQUESTS` (50),
+`CLOD_DAILY_TOKENS` (200000), `AION_DAILY_TOKENS` (20000),
+`AXFORGE_DAILY_TOKENS` (95000), `AXFORGE_PERIOD_TOKENS` (2850000),
+`OVH_REQUESTS_PER_MINUTE` (2).
+
 | Provider | Role | Free tier | Key terms |
 | --- | --- | --- | --- |
 | **Aion Labs** | Creative/roleplay worldbuilding | 20K tokens/day, 15 RPM; card verification via Stripe, never charged; one card = one account | No training; API prompts/responses not stored; DPA says not written to DB/logs after request; metadata only; EU provider; adults-only/mature content service; free use can change |
@@ -233,27 +265,34 @@ labeled experiments if ever used).
 - Do **not** share ChatTEP keys/quotas with Draft Room; each service gets its
   own key and provider allocation. No duplicate accounts to evade free limits.
 
-### Draft Room architecture (planned)
+### Draft Room architecture (implemented)
 
-- Hidden Svelte page, ChatTEP-gated; no public nav links.
-- Worker API routes, e.g.:
-  - `GET /api/draft-room/status` — **implemented**; enabled/auth/signedIn state
-    plus provider status later; no keys.
-  - `GET /api/draft-room/me` — **implemented**; signed-in Discord identity.
+- Hidden Svelte page, ChatTEP-gated; no public nav links. Ask panel appears only
+  when at least one provider mode is configured.
+- Worker API routes:
+  - `GET /api/draft-room/status` — **implemented**; enabled/auth/signedIn, plus
+    AI mode availability; no keys.
+  - `GET /api/draft-room/me` — **implemented**; signed-in Discord identity,
+    fair-use state and AI mode availability.
   - `GET /api/draft-room/auth/login`, `GET /api/draft-room/auth/callback`,
     `POST /api/draft-room/auth/logout` — **implemented** shared ChatTEP gate.
-  - `POST /api/draft-room/ask` — planned; fixed server-side prompt + FAQ
-    context + selected provider; no browser keys; no stored prompt history.
-- Provider adapter table in Worker for OpenAI-compatible chat endpoints:
-  - Aion `https://api.aionlabs.ai/v1` (`AION_API_KEY`, configurable model)
-  - CLōD `https://api.clod.io/v1` (`CLOD_API_KEY`)
-  - AxForge `https://api.axforge.ai/v1` (`AXFORGE_API_KEY`)
-  - OVH `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1` (anonymous; test
-    2 RPM/IP from Worker egress)
-- Rate/size caps in Worker; output labelled draft/not canon; copy/download
-  only; no server-side conversation storage.
-- FAQ lookup can be client-side keyword/category matching; send only the
-  matched FAQ entries as context. Later optional embeddings/search if needed.
+  - `POST /api/draft-room/ask` — **implemented**; session required, fixed
+    server-side prompt + top 3 FAQ excerpts + mode (`standard`/`creative`); no
+    browser keys; no stored prompts/answers.
+- Provider adapters in `worker/draft-room-ask.js` for OpenAI-compatible chat
+  endpoints:
+  - Aion `https://api.aionlabs.ai/v1` (`AION_API_KEY` + `AION_MODEL`)
+  - CLōD `https://api.clod.io/v1` (`CLOD_API_KEY` + `CLOD_MODEL`)
+  - AxForge `https://api.axforge.ai/v1` (`AXFORGE_API_KEY` + `AXFORGE_MODEL`)
+  - OVH `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1` (`OVH_MODEL`;
+    anonymous, 2 RPM guard)
+  - Base URLs can be overridden with `*_BASE_URL` env vars.
+- Prompt/output caps: max question 800 chars, top 3 FAQ entries, details trimmed
+  to 320 chars, output max 300 tokens; output labelled AI draft/not canon; copy
+  and download Markdown; no server-side conversation storage.
+- FAQ retrieval is local keyword/category scoring in the Worker; no embeddings
+  yet. Unmatched questions return a deterministic FAQ suggestion without
+  calling a provider or consuming fair use.
 - “Fine tuning” means FAQ curation, few-shot examples, retrieval and fixed
   prompts — not training weights on community content.
 
@@ -265,23 +304,24 @@ labeled experiments if ever used).
    `/auth/draft-room` + handoff; Urth `worker/draft-room.js`,
    `worker/draft-room.test.mjs`). ChatTEP version `c77bb887-a99d-4870-8807-2b0ffc818cd8`,
    Urth version `1e5ccbae-a7a4-487e-bae5-1cdfff7fe67f` before enabling, then
-   `DRAFT_ROOM_ENABLED=true`. Signed-out checks pass; real Discord login check
-   pending a maintainer.
-3. Ask mode: CLōD (ZDR) default, Aion creative option, AxForge reserve, OVH
-   fallback; FAQ context and citations; Draft Room credit ledger/cooldowns.
+   `DRAFT_ROOM_ENABLED=true`. Real Discord login confirmed by maintainer.
+3. **Ask v1** — **implemented and tested with mocks** (fair-use ledger,
+   cooldown, global guard, provider budgets/fallback, FAQ retrieval/citations,
+   Ask UI). Pending: add provider secrets/model IDs, deploy Worker/UI, run a
+   live provider test. This replaces visible credits with fair usage.
 4. Climate guided mode using FAQ entries and structured follow-up fields.
 5. Draft templates / rework / checks.
 6. Model bench; optional Modal `worldbuilding.faq` proposal job.
 
 ### Open items before/while building Draft Room
 
-- Real Discord login test on `/ops/draft-room` (signed out/redirected flow is
-  verified live; ChatTEP `/auth/draft-room` redirects to Discord OAuth with
-  `redirect_uri=https://chat.tep.one/auth/discord/callback`).
-- Create provider accounts/keys; confirm Aion card verification and model IDs.
+- Add provider keys and model IDs; confirm Aion card verification and model
+  IDs; enable and test CLōD (with ZDR project), then Aion/AxForge/OVH.
+- Deploy Ask v1 Worker + page build; verify `/ops/draft-room` Ask UI appears and
+  test live provider answer.
 - Finalise initial FAQ source list and seed entries.
 - Decide whether FAQ JSON lives in the public site repo or a private repo.
-- Add Worker/API tests with mocked providers before enabling keys.
+- Climate guided mode next; pasted notes later with settled privacy wording.
 
 ## Key files
 
@@ -289,6 +329,8 @@ labeled experiments if ever used).
   `worker/index.js`, `worker/ai.test.mjs`
 - Draft Room Worker gate/SSO: `apps/urth/worker/draft-room.js`,
   `worker/draft-room.test.mjs`, `worker/index.js`
+- Draft Room Ask/fair-use/providers: `apps/urth/worker/draft-room-ask.js`,
+  `worker/draft-room-ask.test.mjs`
 - Draft Room FAQ seed: `apps/urth/src/routes/ops/draft-room/+page.svelte`,
   `apps/urth/src/lib/data/worldbuilding-faq.json`
 - ChatTEP shared sign-in: `chattep` repo `src/web.ts` (`/auth/draft-room`)
