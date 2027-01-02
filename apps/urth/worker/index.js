@@ -10,9 +10,12 @@
  *     prompts, no chat, no request-body logging, no stored outputs.
  * - /api/courier/* — invite-gated, encrypted community archive storage
  *     handled in worker/courier.js. No plaintext is stored by the Worker.
- * - /ops/draft-room + /api/draft-room/* — hidden Draft Room using ChatTEP
- *     sign-in (see draft-room.js). Returns 404 unless DRAFT_ROOM_ENABLED=true.
+ * - /ops/draft-room + /api/draft-room/* — Draft Room using ChatTEP sign-in
+ *     (see draft-room.js). Returns 404 unless DRAFT_ROOM_ENABLED=true.
  * - Everything else is served from the static build via the ASSETS binding.
+ * - Setting URTH_PRIVATE_MODE=true gates the entire site (pages, APIs, assets)
+ *     behind the same ChatTEP session. Optional URTH_PRIVATE_ALLOWED_IDS limits
+ *     access to a comma/space-separated list of Discord user IDs.
  *
  * No request-body logging.
  */
@@ -20,9 +23,12 @@
 import { handleCourier } from './courier.js';
 import { handleAi } from './ai.js';
 import {
+	draftRoomAuthErrorPage,
 	draftRoomEnabled,
+	draftRoomLoginUrl,
 	draftRoomNotFound,
 	draftRoomPageGate,
+	getDraftRoomSession,
 	handleDraftRoom,
 	isDraftRoomPath
 } from './draft-room.js';
@@ -49,6 +55,66 @@ function legacyToolRedirect(url) {
 	return Response.redirect(destination.toString(), 301);
 }
 
+function privateModeEnabled(env) {
+	return String(env.URTH_PRIVATE_MODE ?? '') === 'true';
+}
+
+function privateAllowedIds(env) {
+	return String(env.URTH_PRIVATE_ALLOWED_IDS ?? '')
+		.split(/[\s,]+/)
+		.map((id) => id.trim())
+		.filter((id) => /^\d+$/.test(id));
+}
+
+function privateRedirect(url) {
+	return new Response(null, {
+		status: 302,
+		headers: {
+			Location: url,
+			'Cache-Control': 'no-store',
+			'Referrer-Policy': 'no-referrer',
+			'X-Robots-Tag': 'noindex, nofollow'
+		}
+	});
+}
+
+function privateForbiddenResponse(pathname) {
+	if (pathname.startsWith('/api/')) {
+		return json(
+			{ ok: false, error: 'forbidden', message: 'Urth is private while it is being updated.' },
+			403
+		);
+	}
+	return new Response(
+		`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Urth - Private</title>
+</head>
+<body>
+<main>
+<h1>Urth is private while it is being updated.</h1>
+<p>This site is limited to approved maintainers.</p>
+</main>
+</body>
+</html>`,
+		{
+			status: 403,
+			headers: {
+				'Content-Type': 'text/html; charset=utf-8',
+				'Cache-Control': 'no-store',
+				'X-Robots-Tag': 'noindex, nofollow',
+				'X-Content-Type-Options': 'nosniff',
+				'X-Frame-Options': 'DENY',
+				'Referrer-Policy': 'no-referrer'
+			}
+		}
+	);
+}
+
 async function handleCheck(request, url) {
 	if (request.method !== 'GET') {
 		return json({ ok: false, error: 'method_not_allowed', message: 'Use GET for /api/check.' }, 405);
@@ -70,6 +136,36 @@ async function handleCheck(request, url) {
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
+		const privateMode = privateModeEnabled(env);
+		if (privateMode) {
+			const authBypass =
+				url.pathname === '/api/draft-room/auth/callback' ||
+				url.pathname === '/api/draft-room/auth/login';
+			if (!authBypass) {
+				const session = await getDraftRoomSession(request, env);
+				if (!session) {
+					if (url.pathname.startsWith('/api/')) {
+						return json(
+							{ ok: false, error: 'not_logged_in', message: 'Sign in to access Urth.' },
+							401
+						);
+					}
+					const authError = url.searchParams.get('auth_error');
+					if (authError) return draftRoomAuthErrorPage(authError);
+					if (request.method === 'GET' || request.method === 'HEAD') {
+						return privateRedirect(draftRoomLoginUrl(env, `${url.pathname}${url.search}`));
+					}
+					return new Response('Unauthorized', {
+						status: 401,
+						headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+					});
+				}
+				const allowed = privateAllowedIds(env);
+				if (allowed.length > 0 && !allowed.includes(session.uid)) {
+					return privateForbiddenResponse(url.pathname);
+				}
+			}
+		}
 		if (url.pathname === '/api/check') {
 			return handleCheck(request, url);
 		}
@@ -95,6 +191,7 @@ export default {
 		response.headers.set('X-Content-Type-Options', 'nosniff');
 		response.headers.set('X-Frame-Options', 'DENY');
 		response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+		if (privateMode) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 		return response;
 	}
 };

@@ -76,6 +76,15 @@ async function call(env, path, { method = 'GET', headers = {}, body } = {}) {
 	return worker.fetch(request, env);
 }
 
+async function cookieFor(env, uid = UID) {
+	const token = signToken(handoffPayload({ uid }), SSO_SECRET);
+	const callback = await call(
+		env,
+		`/api/draft-room/auth/callback?token=${encodeURIComponent(token)}`
+	);
+	return callback.headers.get('set-cookie').split(';')[0];
+}
+
 test('Draft Room stays 404 until explicitly enabled', async () => {
 	const env = makeEnv({ DRAFT_ROOM_ENABLED: '' });
 	const page = await call(env, '/ops/draft-room');
@@ -195,7 +204,11 @@ test('tampered session cookies are rejected and logout clears the cookie', async
 	const token = signToken(handoffPayload(), SSO_SECRET);
 	const callback = await call(env, `/api/draft-room/auth/callback?token=${encodeURIComponent(token)}`);
 	const cookie = callback.headers.get('set-cookie').split(';')[0];
-	const tampered = `${cookie.slice(0, -1)}x`;
+	const prefix = 'urth_draft_room_session=';
+	const rawToken = cookie.slice(prefix.length);
+	const signatureStart = rawToken.indexOf('.') + 1;
+	const flippedChar = rawToken[signatureStart] === 'A' ? 'B' : 'A';
+	const tampered = `${prefix}${rawToken.slice(0, signatureStart)}${flippedChar}${rawToken.slice(signatureStart + 1)}`;
 
 	const me = await call(env, '/api/draft-room/me', { headers: { Cookie: tampered } });
 	assert.equal(me.status, 401);
@@ -219,4 +232,101 @@ test('tampered session cookies are rejected and logout clears the cookie', async
 	assert.equal(logout.status, 200);
 	assert.deepEqual(await logout.json(), { ok: true });
 	assert.match(logout.headers.get('set-cookie'), /^urth_draft_room_session=; Path=\/; HttpOnly; SameSite=Lax; Max-Age=0; Secure$/);
+});
+
+test('private mode gates the whole site and preserves the requested path', async () => {
+	const env = makeEnv({ URTH_PRIVATE_MODE: 'true' });
+	const page = await call(env, '/tools/neighbors?x=1');
+	assert.equal(page.status, 302);
+	assert.equal(
+		page.headers.get('location'),
+		'https://chat.tep.one/auth/draft-room?next=%2Ftools%2Fneighbors%3Fx%3D1'
+	);
+	assert.equal(page.headers.get('x-robots-tag'), 'noindex, nofollow');
+
+	const api = await call(env, '/api/draft-room/me');
+	assert.equal(api.status, 401);
+	assert.deepEqual(await api.json(), {
+		ok: false,
+		error: 'not_logged_in',
+		message: 'Sign in to access Urth.'
+	});
+
+	const ask = await call(env, '/api/draft-room/ask', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ question: 'How does latitude shape climate?' })
+	});
+	assert.equal(ask.status, 401);
+
+	const asset = await call(env, '/_app/immutable/chunk.js');
+	assert.equal(asset.status, 302);
+	assert.equal(
+		asset.headers.get('location'),
+		'https://chat.tep.one/auth/draft-room?next=%2F_app%2Fimmutable%2Fchunk.js'
+	);
+
+	const login = await call(env, '/api/draft-room/auth/login?next=%2Ftools%2Fneighbors%3Fx%3D1');
+	assert.equal(login.status, 302);
+	assert.equal(
+		login.headers.get('location'),
+		'https://chat.tep.one/auth/draft-room?next=%2Ftools%2Fneighbors%3Fx%3D1'
+	);
+
+	const authError = await call(env, '/ops/draft-room?auth_error=not_member');
+	assert.equal(authError.status, 403);
+	assert.match(await authError.text(), /TEP Discord community/);
+});
+
+test('private mode allows only allowlisted Discord IDs', async () => {
+	const env = makeEnv({
+		URTH_PRIVATE_MODE: 'true',
+		URTH_PRIVATE_ALLOWED_IDS: '999999999999999999'
+	});
+	const cookie = await cookieFor(env);
+	const page = await call(env, '/', { headers: { Cookie: cookie } });
+	assert.equal(page.status, 403);
+	assert.match(await page.text(), /private/);
+
+	const api = await call(env, '/api/draft-room/me', { headers: { Cookie: cookie } });
+	assert.equal(api.status, 403);
+	assert.deepEqual(await api.json(), {
+		ok: false,
+		error: 'forbidden',
+		message: 'Urth is private while it is being updated.'
+	});
+
+	const allowedEnv = makeEnv({
+		URTH_PRIVATE_MODE: 'true',
+		URTH_PRIVATE_ALLOWED_IDS: UID
+	});
+	const allowedCookie = await cookieFor(allowedEnv);
+	const allowedPage = await call(allowedEnv, '/', { headers: { Cookie: allowedCookie } });
+	assert.equal(allowedPage.status, 200);
+	assert.equal(allowedPage.headers.get('x-robots-tag'), 'noindex, nofollow');
+});
+
+test('handoff next redirects to the requested Urth page and rejects unsafe destinations', async () => {
+	const env = makeEnv({ URTH_PRIVATE_MODE: 'true' });
+	const token = signToken(handoffPayload({ next: '/tools/neighbors?x=1' }), SSO_SECRET);
+	const callback = await call(
+		env,
+		`/api/draft-room/auth/callback?token=${encodeURIComponent(token)}`
+	);
+	assert.equal(callback.status, 302);
+	assert.equal(callback.headers.get('location'), '/tools/neighbors?x=1');
+	const cookie = callback.headers.get('set-cookie').split(';')[0];
+
+	const page = await call(env, '/tools/neighbors?x=1', { headers: { Cookie: cookie } });
+	assert.equal(page.status, 200);
+
+	for (const next of ['//evil.example/x', 'https://evil.example/x', '/\\evil.example/x']) {
+		const unsafe = signToken(handoffPayload({ next }), SSO_SECRET);
+		const rejected = await call(
+			env,
+			`/api/draft-room/auth/callback?token=${encodeURIComponent(unsafe)}`
+		);
+		assert.equal(rejected.status, 302);
+		assert.equal(rejected.headers.get('location'), '/ops/draft-room?auth_error=handoff_invalid');
+	}
 });

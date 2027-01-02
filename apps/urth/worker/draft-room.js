@@ -140,6 +140,27 @@ function chattepAuthUrl(env) {
 	return value || DEFAULT_CHATTEP_AUTH_URL;
 }
 
+function sanitizeNextPath(value) {
+	if (typeof value !== 'string') return '';
+	const next = value.trim();
+	if (!next || next.length > 512 || !next.startsWith('/') || next.startsWith('//')) return '';
+	if (/[\u0000-\u001f\u007f\\]/.test(next)) return '';
+	try {
+		const parsed = new URL(next, 'https://urth.tep.one');
+		if (parsed.origin !== 'https://urth.tep.one') return '';
+		return `${parsed.pathname}${parsed.search}`;
+	} catch {
+		return '';
+	}
+}
+
+export function draftRoomLoginUrl(env, next = '') {
+	const url = new URL(chattepAuthUrl(env));
+	const safeNext = sanitizeNextPath(next);
+	if (safeNext) url.searchParams.set('next', safeNext);
+	return url.toString();
+}
+
 function authConfigured(env) {
 	return Boolean(sessionSecret(env) && ssoSecret(env) && env.DRAFT_ROOM_KV);
 }
@@ -258,7 +279,12 @@ async function verifyHandoffToken(env, token) {
 		if (data.iat > now + 30 || data.exp <= now) return null;
 		if (data.exp - data.iat > 300) return null;
 		if (typeof data.nonce !== 'string' || !/^[A-Za-z0-9_-]{16,64}$/.test(data.nonce)) return null;
-		return data;
+		let next = '';
+		if (data.next !== undefined) {
+			next = sanitizeNextPath(data.next);
+			if (!next) return null;
+		}
+		return { ...data, next };
 	} catch {
 		return null;
 	}
@@ -274,6 +300,10 @@ async function consumeNonce(env, nonce) {
 
 function authErrorMessage(code) {
 	return AUTH_ERROR_MESSAGES[String(code ?? '')] || 'Sign-in could not be completed. Try again.';
+}
+
+export function draftRoomAuthErrorPage(code) {
+	return authErrorPage(code);
 }
 
 function authErrorPage(code) {
@@ -371,7 +401,8 @@ async function handleAuthCallback(request, env, url) {
 	const sessionToken = await createSession(env, payload);
 	if (!sessionToken) return authCallbackRedirect('auth_unavailable');
 	const cookie = cookieHeader(request.url, sessionToken, sessionDays(env) * 86400);
-	return redirect(DRAFT_ROOM_PATH, 302, { 'Set-Cookie': cookie });
+	const destination = payload.next || DRAFT_ROOM_PATH;
+	return redirect(destination, 302, { 'Set-Cookie': cookie });
 }
 
 async function handleLogout(request, env, url) {
@@ -427,7 +458,8 @@ export async function handleDraftRoom(request, env, url) {
 		if (!authConfigured(env)) {
 			return json({ ok: false, error: 'auth_unavailable', message: 'Draft Room sign-in is not configured yet.' }, 503);
 		}
-		return redirect(chattepAuthUrl(env), 302, { 'Referrer-Policy': 'no-referrer' });
+		const next = sanitizeNextPath(url.searchParams.get('next'));
+		return redirect(draftRoomLoginUrl(env, next), 302, { 'Referrer-Policy': 'no-referrer' });
 	}
 	if (path === '/api/draft-room/auth/callback') return handleAuthCallback(request, env, url);
 	if (path === '/api/draft-room/auth/logout') return handleLogout(request, env, url);
