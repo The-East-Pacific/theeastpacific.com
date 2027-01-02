@@ -137,8 +137,10 @@ Shared gate design (ChatTEP as identity provider, no shared long-lived cookie):
 
 While modules are being built, `URTH_PRIVATE_MODE=true` gates the **entire Urth
 site** including pages, APIs and static assets. **Enabled live on 2 Jan 2027**
-(Urth version `0579d44d-c01b-422e-a920-7e10d595169b`; ChatTEP version
-`a8c808d5-29fb-4b02-a76e-d0611cee4939` carries `next` through the handoff).
+(Urth version `fd821a5b-fe33-485f-9e02-704be63d5afc` with access-code gate active;
+ChatTEP version `a8c808d5-29fb-4b02-a76e-d0611cee4939` carries `next` through
+the handoff). The access code lives only in the `URTH_PRIVATE_ACCESS_CODE`
+Worker secret, not in git.
 
 There are two private-mode variants:
 
