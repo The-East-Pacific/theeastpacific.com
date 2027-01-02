@@ -49,8 +49,9 @@ This file records the agreed AI plan for the public Urth tools and the hidden
   `/ops/draft-room` redirects signed-out visitors to ChatTEP; real Discord login
   was confirmed. Ask v1 (fair-use ledger, FAQ retrieval, provider adapters, UI)
   is **deployed** (Urth version `98fe3cc6-cc40-4196-8bd4-b5f06af75a2d`);
-  provider keys/models are not configured yet, so the page shows Ask as
-  unavailable until secrets are added.
+  CLōD (`clod/qwen3p5-9b`) and Aion (`aion-labs/aion-3.5`) keys/model IDs are
+  configured, so Standard and Creative modes report available. AxForge model and
+  SiliconFlow are pending; live Ask provider test still needed.
 - Courier live storage still needs `COURIER_GITHUB_TOKEN` (separate work).
 
 ## Public site AI plan
@@ -317,20 +318,19 @@ ever used).
    `DRAFT_ROOM_ENABLED=true`. Real Discord login confirmed by maintainer.
 3. **Ask v1** — **deployed** as Urth version
    `98fe3cc6-cc40-4196-8bd4-b5f06af75a2d` (fair-use ledger, cooldown, global
-   guard, provider budgets/fallback, FAQ retrieval/citations, Ask UI). Pending:
-   add provider secrets/model IDs and run a live provider test. This replaces
-   visible credits with fair usage.
+   guard, provider budgets/fallback, FAQ retrieval/citations, Ask UI). CLōD and
+   Aion are configured; pending: live provider smoke test, AxForge model ID, and
+   SiliconFlow keys/model later. This replaces visible credits with fair usage.
 4. Climate guided mode using FAQ entries and structured follow-up fields.
 5. Draft templates / rework / checks.
 6. Model bench; optional Modal `worldbuilding.faq` proposal job.
 
 ### Open items before/while building Draft Room
 
-- Add provider keys and model IDs; confirm Aion card verification and model
-  IDs; enable and test CLōD (with ZDR project), then Aion/AxForge/SiliconFlow
-  (`.com` only). Set SiliconFlow model ID and confirm/adjust its token budgets.
-- Verify `/ops/draft-room` Ask UI appears once at least one provider is
-  configured, then test a live provider answer.
+- Test live CLōD Standard and Aion Creative answers from `/ops/draft-room`;
+  check provider model IDs, latency, responses and fair-use counters.
+- Add AxForge model ID when confirmed; add SiliconFlow `.com` key/model ID later
+  and confirm/adjust its token budgets (defaults 50K/day, 1.5M/month).
 - Finalise initial FAQ source list and seed entries.
 - Decide whether FAQ JSON lives in the public site repo or a private repo.
 - Climate guided mode next; pasted notes later with settled privacy wording.
