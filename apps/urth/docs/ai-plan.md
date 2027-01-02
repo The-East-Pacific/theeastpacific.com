@@ -137,6 +137,10 @@ Shared gate design (ChatTEP as identity provider, no shared long-lived cookie):
 
 While modules are being built, `URTH_PRIVATE_MODE=true` gates the **entire Urth
 site** behind the same ChatTEP session, including pages, APIs and static assets.
+**Enabled live on 2 Jan 2027** (Urth version `0579d44d-c01b-422e-a920-7e10d595169b`;
+ChatTEP version `a8c808d5-29fb-4b02-a76e-d0611cee4939` carries `next` through
+the handoff). No allowlist is set yet, so any successful ChatTEP sign-in can
+enter; set `URTH_PRIVATE_ALLOWED_IDS` to restrict to specific Discord IDs.
 
 - Signed-out page requests redirect to
   `https://chat.tep.one/auth/draft-room?next=<current path and query>`.
