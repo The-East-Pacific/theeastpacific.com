@@ -11,7 +11,6 @@
  *   - CLōD: 50 requests + 200K tokens/day
  *   - Aion Labs: 20K tokens/day (creative)
  *   - AxForge: 95K tokens/day and 2.85M tokens/UTC month
- *   - OVHcloud: 2 requests/minute anonymous fallback
  *
  * No prompt or answer text is stored; only aggregate counters in KV.
  */
@@ -22,7 +21,6 @@ const DAY_MS = 86_400_000;
 const USAGE_TTL_SECONDS = 90_000;
 const PROVIDER_TTL_SECONDS = 90_000;
 const PERIOD_TTL_SECONDS = 40 * 24 * 60 * 60;
-const MINUTE_TTL_SECONDS = 120;
 const MAX_QUESTION_CHARS = 800;
 const MAX_BODY_CHARS = 8192;
 const TOP_FAQ_ENTRIES = 3;
@@ -134,10 +132,6 @@ function providerDayKey(id, field, now) {
 
 function providerPeriodKey(id, now) {
 	return `draft-room:provider:${id}:period:${monthKey(now)}:tokens`;
-}
-
-function providerMinuteKey(id, now) {
-	return `draft-room:provider:${id}:minute:${Math.floor(now / 60000)}`;
 }
 
 export async function getDraftRoomUsageState(env, uid) {
@@ -268,31 +262,18 @@ function providerConfigs(env) {
 				dailyTokens: intEnv(env, 'AXFORGE_DAILY_TOKENS', 95000, 0, 10000000),
 				periodTokens: intEnv(env, 'AXFORGE_PERIOD_TOKENS', 2850000, 0, 100000000)
 			}
-		},
-		ovh: {
-			id: 'ovh',
-			label: 'OVHcloud',
-			mode: 'both',
-			requiresKey: false,
-			apiKey: '',
-			model: trimmed(env, 'OVH_MODEL'),
-			baseUrl: trimBaseUrl(env?.OVH_BASE_URL) || 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',
-			limits: {
-				requestsPerMinute: intEnv(env, 'OVH_REQUESTS_PER_MINUTE', 2, 0, 60)
-			}
 		}
 	};
 }
 
 function providerConfigured(config) {
-	if (!config || !config.model) return false;
-	return config.requiresKey ? Boolean(config.apiKey) : true;
+	return Boolean(config && config.apiKey && config.model);
 }
 
 function modeChains() {
 	return {
-		standard: ['clod', 'axforge', 'ovh'],
-		creative: ['aion', 'axforge', 'ovh']
+		standard: ['clod', 'axforge'],
+		creative: ['aion', 'axforge']
 	};
 }
 
@@ -316,8 +297,7 @@ async function reserveProviderBudget(env, config, now, estimateTokens) {
 		estimateTokens,
 		dailyRequestsKey: '',
 		dailyTokensKey: '',
-		periodTokensKey: '',
-		minuteKey: ''
+		periodTokensKey: ''
 	};
 	let requestCount = 0;
 	if (limits.dailyRequests > 0) {
@@ -340,13 +320,6 @@ async function reserveProviderBudget(env, config, now, estimateTokens) {
 		if (periodTokensUsed + estimateTokens > limits.periodTokens) return { ok: false, reason: 'budget' };
 		reservation.periodTokensKey = key;
 	}
-	let minuteCount = 0;
-	if (limits.requestsPerMinute > 0) {
-		const key = providerMinuteKey(config.id, now);
-		minuteCount = numberOrZero(await kv.get(key));
-		if (minuteCount >= limits.requestsPerMinute) return { ok: false, reason: 'rate_limit' };
-		reservation.minuteKey = key;
-	}
 	const writes = [];
 	if (reservation.dailyRequestsKey) {
 		writes.push(
@@ -366,13 +339,6 @@ async function reserveProviderBudget(env, config, now, estimateTokens) {
 		writes.push(
 			kv.put(reservation.periodTokensKey, String(periodTokensUsed + estimateTokens), {
 				expirationTtl: PERIOD_TTL_SECONDS
-			})
-		);
-	}
-	if (reservation.minuteKey) {
-		writes.push(
-			kv.put(reservation.minuteKey, String(minuteCount + 1), {
-				expirationTtl: MINUTE_TTL_SECONDS
 			})
 		);
 	}

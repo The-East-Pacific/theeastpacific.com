@@ -61,7 +61,6 @@ function withProviders(overrides = {}) {
 		CLOD_MODEL: 'clod-model',
 		AXFORGE_API_KEY: 'axforge-key',
 		AXFORGE_MODEL: 'axforge-model',
-		OVH_MODEL: 'ovh-model',
 		...overrides
 	});
 }
@@ -409,7 +408,7 @@ test('all provider failures refund user and global fair-use counters', async () 
 			assert.equal(response.status, 503);
 			const payload = await response.json();
 			assert.equal(payload.error, 'ai_unavailable');
-			assert.equal(calls.length, 3);
+			assert.equal(calls.length, 2);
 			const day = dayKey();
 			assert.equal(env.DRAFT_ROOM_KV.store.get(`draft-room:usage:user:${UID}:${day}`), '0');
 			assert.equal(env.DRAFT_ROOM_KV.store.get(`draft-room:usage:global:${day}`), '0');
